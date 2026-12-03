@@ -5,6 +5,7 @@ from typing import Any, Dict, List
 
 from common import write_json
 from gen_openapi_pages import build_endpoint_page_groups
+from gen_skills_docs import inject_skills_navigation
 
 
 LANGUAGES = [
@@ -136,16 +137,16 @@ def _language_tab(root: Path, cfg: Dict[str, Any]) -> Dict[str, Any] | None:
         "tabs": tabs,
         "navbar": {
             "links": [
-                {"label": nav_labels.get("support", "Support"), "href": "https://www.newapi.si/about"},
-                {"label": nav_labels.get("pricing", "Pricing"), "href": "https://www.newapi.si/pricing"},
+                {"label": nav_labels.get("support", "Support"), "href": "mailto:support@aiid.edu.kg"},
+                {"label": nav_labels.get("pricing", "Pricing"), "href": "https://aiid.edu.kg/pricing"},
             ],
             "primary": {
                 "type": "button",
                 "label": nav_labels.get("console", "Console"),
-                "href": "https://www.newapi.si/dashboard/overview",
+                "href": "https://aiid.edu.kg/console",
             },
         },
-        "footer": {"socials": {}},
+        "footer": {"socials": {"telegram": "https://t.me/overseas_api"}},
     }
 
 
@@ -153,17 +154,17 @@ def generate(docs_dir: Path) -> None:
     docs = {
         "$schema": "https://mintlify.com/docs.json",
         "theme": "mint",
-        "name": "NewAPIs",
-        "description": "NewAPIs API documentation",
+        "name": "OverseasAPI",
+        "description": "Overseas API documentation",
         "colors": {"primary": "#6d28d9", "light": "#f5f3ff", "dark": "#2e1065"},
-        "favicon": {"light": "/public/assets/logo.webp", "dark": "/public/assets/logo.webp"},
+        "favicon": {"light": "/public/assets/favicon.ico", "dark": "/public/assets/favicon.ico"},
         "logo": {"light": "/public/assets/logo.webp", "dark": "/public/assets/logo.webp"},
-        "navigation": {"languages": [tab for cfg in sorted(LANGUAGES, key=lambda x: x["path"] != "cn") if (tab := _language_tab(docs_dir, cfg))]},
-        "seo": {"metatags": {"canonical": "https://docs.newapi.si"}},
+        "navigation": {"languages": [tab for cfg in LANGUAGES if (tab := _language_tab(docs_dir, cfg))]},
         "contextual": {"options": ["copy"]},
         "api": {"params": {"expanded": "all"}},
     }
     write_json(docs_dir / "docs.json", docs)
+    inject_skills_navigation(docs_dir)
 
 
 def main() -> None:

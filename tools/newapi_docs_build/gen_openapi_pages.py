@@ -7,10 +7,20 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from common import read_json, slugify, write_json, write_text
 from i18n_route_segments import get_route_segment_map
+from kling_native_docs import KLING_LEGACY_DOC_OPERATIONS, KLING_NATIVE_OPERATIONS
 
 HTTP_METHODS = ("get", "post", "put", "patch", "delete", "options", "head")
 DEFAULT_PUBLIC_PREFIXES = ("/v1", "/v1beta", "/jimeng", "/kling", "/ent")
-DEFAULT_PUBLIC_EXACT_PATHS = ()
+DEFAULT_PUBLIC_EXACT_PATHS = (
+    *KLING_NATIVE_OPERATIONS,
+    "/api/v1/services/aigc/video-generation/video-synthesis",
+    "/api/v1/tasks/{task_id}",
+    "/ent/v2/text2video",
+    "/ent/v2/img2video",
+    "/ent/v2/start-end2video",
+    "/ent/v2/reference2video",
+    "/ent/v2/tasks/{task_id}/creations",
+)
 GENERATED_ENDPOINT_FRONTMATTER = "generated: true"
 
 
@@ -28,6 +38,8 @@ def _collect_operations(
 ) -> List[Dict[str, Any]]:
     rows: List[Dict[str, Any]] = []
     for path, path_item in (spec.get("paths") or {}).items():
+        if path in KLING_LEGACY_DOC_OPERATIONS:
+            continue
         if (public_prefixes or public_exact_paths) and not _is_public_path(path, public_prefixes, public_exact_paths):
             continue
         if not isinstance(path_item, dict):

@@ -10,17 +10,19 @@ From this repository, with GitHub CLI authenticated:
 python build_docs_si.py --push
 ```
 
-Without --push, the workflow validates and uploads an artifact without publishing. Select a source revision with `--source-ref <commit-or-tag>`. Follow progress in [GitHub Actions](https://github.com/btcfoxman/newapi-si-docs/actions).
+Without --push, the workflow validates and uploads an artifact without publishing. Select a documentation repository revision with `--source-ref <commit-or-tag>`. Follow progress in [GitHub Actions](https://github.com/btcfoxman/newapi-si-docs/actions).
 
 All builds and validation run on GitHub Actions, never on the application production server. A successful publishing run commits generated output to main; Mintlify then deploys it automatically. Source changes under sources/, tools/, or build_docs_si.py also trigger generation.
 
 ## Pipeline
 
-This isolated build_docs_si pipeline adapts the existing tools/newapi_docs_build/build_docs.py approach used by new-api-docs: public OpenAPI export, CN guides, six translations with incremental per-text caches, explicit endpoint MDX, test_docs.data.js, docs.json, Mintlify validation, then GitHub publication. Existing new-api-docs scripts and output are untouched.
+The build_docs_si entry point runs the complete original `tools/newapi_docs_build/build_docs.py` and its companion generators in an isolated runner workspace. The original new-api-docs project is untouched. The captured inputs contain the reference relay specification, DTO sources and public model documentation; production configurations and credentials are not imported.
 
-The public contract comes from btcfoxman/newapi-si/docs/openapi/relay.json at the resolved source SHA recorded in build-info.json. Unimplemented operations are excluded; old-site private extensions and model presets are not imported. Examples describe protocol support; actual model availability depends on the user's account and configured channels.
+The pipeline retains public contract extraction, model/interface mapping, interface extensions, public OpenAPI export, CN guides, Skills documentation and installable packages, six translations with per-text caches, explicit endpoint MDX, test_docs.data.js, navigation and CSS. It then applies NewAPIs branding and the www.newapi.si / api.newapi.si / docs.newapi.si URLs.
 
-Edit sources/cn/, sources/api-reference/cn/, sources/assets/ and the generators. Generated language trees and api-reference/*/openapi.json are not hand-maintained. The logo is the supplied NewAPIs WebP. Retained styling and generation helpers derive from the existing new-api-docs project.
+`sources/reference-manifest.json` pins generator/input hashes and the original interface/page inventory. CI fails if an interface is added or removed, a reference guide disappears, or translated interfaces diverge. The presentation hook only shortens redundant legacy-envelope explanations outside code fences; a structural comparison ensures parameters and examples remain unchanged.
+
+The source of truth is `tools/newapi_docs_build/build_docs.py` with inputs under `sources/reference-root/`. Keep its reference snapshot and manifest together when syncing future original-generator changes. SI branding and the presentation hooks live separately in `build_docs_si.py` and `run_reference_si.py`. The supplied logo remains in `sources/assets/logo.webp`.
 
 ## CI configuration
 

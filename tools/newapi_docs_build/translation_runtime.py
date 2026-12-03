@@ -63,7 +63,6 @@ ID_FIELD_RE = r'["\']?id["\']?\s*:\s*["\']{item_id}["\']'
 BAD_KEEP_SEARCH_RE = re.compile(r"https://www\.google\.com/search\?q=%5B%5BKEEP[_-]?\d+%5D%5D", re.I)
 BAD_KEEP_GLUE_RE = re.compile(r"(?:\[\[KEEP[_-]?\d+\]\]|%5B%5BKEEP[_-]?\d+%5D%5D)\d", re.I)
 PROTECTED_TERMS = [
-    "NewAPIs",
     "OpenAI",
     "Sora",
     "HappyHorse",

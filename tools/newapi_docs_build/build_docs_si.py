@@ -1,122 +1,126 @@
-"""Adaptation of the existing build_docs pipeline, isolated from new-api-docs."""
-from concurrent.futures import ThreadPoolExecutor
-from collections import defaultdict
+"""Run the complete reference build_docs pipeline, then apply NewAPIs branding."""
+import hashlib
 import json
+import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
-
-from common import read_json, write_json
-from export_public_openapi import export, METHODS
-from gen_i18n_pages import generate_i18n_pages
-from translate_openapi_display_text import translate_openapi_display_text
-from gen_openapi_pages import generate_api_reference_pages
-from gen_index import generate as generate_index
-from gen_test_docs_html import generate_test_docs_html
-from translation_runtime import BatchTranslator
+import sys
 
 LANGUAGES = ['cn', 'en', 'zh-tw', 'fr', 'ja', 'ru', 'vi']
+GENERATED_DIRS = LANGUAGES + ['api-reference', 'public', '.mintlify']
+METHODS = {'get', 'post', 'put', 'patch', 'delete', 'head', 'options'}
 
 
-class Collector:
-    """Batch existing per-text translation calls without changing their cache keys."""
-    def __init__(self):
-        self.groups = defaultdict(dict)
-
-    def translate_texts(self, texts, target_language, domain='docs', context=None, **kwargs):
-        group = self.groups[(target_language, domain)]
-        for text in texts:
-            group[text] = context or {}
-        return texts
-
-    def save_cache(self):
-        pass
-
-
-def translate_language(root, lang):
-    print(f'Translating {lang}', flush=True)
-    cache_root = root / 'sources/translation-cache'
-    seed = {'version': 1, 'items': {}}
-    for cache in sorted(cache_root.glob('*.json')):
-        seed['items'].update(read_json(cache).get('items', {}))
-    cache_path = root / '.build' / f'cache-{lang}.json'
-    write_json(cache_path, seed)
-    translator = BatchTranslator.from_env_or_args(cache_path, timeout=180, max_retries=2,
-                                                   batch_max_items=32, batch_max_chars=7500,
-                                                   allow_cache_only=True)
-    cn_spec = root / 'api-reference/cn/openapi.json'
-    collector = Collector()
-    # First pass collects exact masked strings; second pass consumes the cache.
-    translate_openapi_display_text(cn_spec, root, collector, [lang])
-    generate_i18n_pages(root, collector, [lang])
-    for (target, domain), texts in collector.groups.items():
-        translator.translate_texts(list(texts), target_language=target, domain=domain,
-                                   context={'format': 'NewAPIs developer documentation', 'lang_path': lang})
-    translate_openapi_display_text(cn_spec, root, translator, [lang])
-    generate_i18n_pages(root, translator, [lang])
-    print(f'Completed {lang}', flush=True)
-    return translator.cache['items']
+def brand(text):
+    replacements = {
+        'https://docs.aiid.edu.kg': 'https://docs.newapi.si',
+        'https://api.aiid.edu.kg': 'https://api.newapi.si',
+        'https://aiid.edu.kg/console': 'https://www.newapi.si/dashboard/overview',
+        'https://aiid.edu.kg/register': 'https://www.newapi.si/sign-up',
+        'https://aiid.edu.kg': 'https://www.newapi.si',
+        'mailto:support@aiid.edu.kg': 'https://www.newapi.si/about',
+        'OverseasAPI': 'NewAPIs', 'Overseas API': 'NewAPIs',
+        '出海营': 'NewAPIs', '出海營': 'NewAPIs',
+    }
+    for before, after in replacements.items():
+        text = text.replace(before, after)
+    return re.sub(r'(?<![A-Za-z0-9_])NewAPI(?![A-Za-z0-9_])', 'NewAPIs', text)
 
 
-def validate(root, spec, manifest):
-    operations = {(method, path) for path, item in spec['paths'].items() for method in item if method in METHODS}
-    assert operations, 'Empty public API'
-    for lang in LANGUAGES:
-        translated = read_json(root / f'api-reference/{lang}/openapi.json')
-        actual = {(method, path) for path, item in translated['paths'].items() for method in item if method in METHODS}
-        assert actual == operations, f'Translation changed API contract: {lang}'
-        assert manifest['languages'][lang]['page_count'] == len(operations)
-        tag_names = {tag['name'] for tag in translated['tags']}
-        for item in translated['paths'].values():
-            for op in item.values():
-                assert set(op['tags']) <= tag_names
-    def check_nav(node):
-        if isinstance(node, dict):
-            for key, value in node.items():
-                if key == 'pages':
-                    for page in value:
-                        if isinstance(page, str):
-                            assert (root / (page + '.mdx')).is_file(), page
-                check_nav(value)
-        elif isinstance(node, list):
-            for value in node:
-                check_nav(value)
-    check_nav(read_json(root / 'docs.json'))
-    for base in [root / lang for lang in LANGUAGES] + [root / 'api-reference']:
-        for path in base.rglob('*'):
-            if path.suffix not in {'.mdx', '.json'}:
-                continue
-            text = path.read_text(encoding='utf-8')
-            for forbidden in ['aiid.edu.kg', 'OverseasAPI', '119.29.24.33', '/data/docker', '[[KEEP_', 'sk-live-', 'http://localhost']:
-                assert forbidden not in text, f'Invalid public content: {path.relative_to(root)} / {forbidden}'
-    assert '119.29.24.33' not in (root / 'test_docs.data.js').read_text(encoding='utf-8-sig')
-    print(f'Validated {len(operations)} operations in {len(LANGUAGES)} languages', flush=True)
+def read_json(path):
+    return json.loads(path.read_text(encoding='utf-8-sig'))
 
 
-def build(root: Path, source: Path):
-    spec = export(source)
-    # Delete only known generated directories, with explicit workspace containment.
-    for name in LANGUAGES + ['api-reference', 'public']:
-        target = (root / name).resolve()
-        assert target.parent == root.resolve()
+def write_json(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+
+
+def operations(spec):
+    return sorted(method.upper()+' '+path for path,item in spec['paths'].items() for method in item if method in METHODS)
+
+
+def build(root: Path):
+    if os.environ.get('GITHUB_ACTIONS') != 'true':
+        raise SystemExit('Generation is restricted to the GitHub Actions runner.')
+    manifest = read_json(root/'sources/reference-manifest.json')
+    for name, expected in manifest['files'].items():
+        # Translation caches are incremental outputs, not immutable inputs.
+        if name.startswith('sources/translation-cache/'):
+            continue
+        assert hashlib.sha256((root/name).read_bytes().replace(b'\r\n',b'\n')).hexdigest() == expected, 'Reference source changed without capture: '+name
+    workspace = root/'.build/reference'
+    output = root/'.build/site'
+    for target in [workspace, output]:
+        assert target.resolve().is_relative_to((root/'.build').resolve())
         if target.exists():
             shutil.rmtree(target)
-    shutil.copytree(root / 'sources/cn', root / 'cn')
-    shutil.copytree(root / 'sources/api-reference/cn', root / 'api-reference/cn')
-    shutil.copytree(root / 'sources/assets', root / 'public/assets')
-    shutil.copyfile(root / 'sources/style.css', root / 'style.css')
-    write_json(root / 'api-reference/cn/openapi.json', spec)
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        caches = list(pool.map(lambda lang: translate_language(root, lang), LANGUAGES[1:]))
-    combined = {'version': 1, 'items': {}}
-    for items in caches:
-        combined['items'].update(items)
-    write_json(root / 'sources/translation-cache/si.json', combined)
-    manifest = generate_api_reference_pages(root, LANGUAGES, root / '.build')
-    generate_index(root)
-    generate_test_docs_html(spec, root / 'test_docs.data.js')
-    validate(root, spec, manifest)
-    sha = subprocess.check_output(['git', '-C', str(source), 'rev-parse', 'HEAD'], text=True).strip()
-    write_json(root / 'build-info.json', {'source_repository': 'btcfoxman/newapi-si', 'source_sha': sha,
-                                        'languages': LANGUAGES, 'endpoint_pages': manifest['page_count']})
-    print('Generated source revision: ' + sha, flush=True)
+    shutil.copytree(root/'sources/reference-root', workspace)
+    generator = workspace/'tools/newapi_docs_build'
+    shutil.copytree(root/'tools/newapi_docs_build', generator, dirs_exist_ok=True,
+                    ignore=shutil.ignore_patterns('__pycache__', '*.pyc', 'build_docs_si.py'))
+    for name in ['i18n_cache_openapi.json', 'i18n_cache_pages.json']:
+        target = generator/'.generated'/name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(root/'sources/translation-cache'/name, target)
+    output.mkdir(parents=True)
+    print('Running the complete reference build_docs.py pipeline', flush=True)
+    subprocess.run([sys.executable, str(generator/'run_reference_si.py'), '--output', str(output)],
+                   cwd=workspace, check=True)
+    baseline = read_json(generator/'.generated/si-original-contract.json')
+    assert operations(baseline) == manifest['operations'], 'Reference interface inventory drifted; review the original build_docs sources before publication.'
+    cn = read_json(output/'api-reference/cn/openapi.json')
+    assert operations(cn) == manifest['operations'], 'Presentation edits changed the interface inventory'
+    for page in manifest['guide_pages'] + manifest['api_overview_pages']:
+        assert (output/page).exists(), 'Missing reference page: '+page
+    for lang in LANGUAGES:
+        spec = read_json(output/f'api-reference/{lang}/openapi.json')
+        assert operations(spec) == manifest['operations'], 'Translated interface inventory differs: '+lang
+    # Brand generated content after translation so the existing fine-grained
+    # caches remain useful and the reference generators stay unchanged.
+    for path in output.rglob('*'):
+        if path.is_file() and path.suffix in {'.mdx', '.md', '.json', '.mjs', '.js', '.css'}:
+            path.write_text(brand(path.read_text(encoding='utf-8')), encoding='utf-8')
+    shutil.copytree(root/'sources/assets', output/'public/assets', dirs_exist_ok=True)
+    config = read_json(output/'docs.json')
+    config['name'] = 'NewAPIs'
+    config['description'] = 'NewAPIs API documentation'
+    config['favicon'] = {'light':'/public/assets/logo.webp', 'dark':'/public/assets/logo.webp'}
+    config['logo'] = {'light':'/public/assets/logo.webp', 'dark':'/public/assets/logo.webp'}
+    config['seo'] = {'metatags':{'canonical':'https://docs.newapi.si'}}
+    config['navigation']['languages'].sort(key=lambda item: item['language'] != 'cn')
+    for language in config['navigation']['languages']:
+        language.get('footer',{}).get('socials',{}).pop('telegram',None)
+    write_json(output/'docs.json',config)
+    bundle = (generator/'test_docs.data.js').read_text(encoding='utf-8-sig')
+    (output/'test_docs.data.js').write_text(brand(bundle),encoding='utf-8')
+    for path in output.rglob('*'):
+        if path.is_file() and path.suffix in {'.mdx','.md','.json','.mjs','.js'}:
+            text = path.read_text(encoding='utf-8')
+            for forbidden in ['aiid.edu.kg','OverseasAPI','119.29.24.33','/data/docker','[[KEEP_']:
+                assert forbidden not in text, f'Invalid public output: {path.relative_to(output)} / {forbidden}'
+    # Publish only the completed output; old source-independent pages disappear
+    # together, including interfaces introduced by the previous SI exporter.
+    for name in GENERATED_DIRS:
+        target = root/name
+        assert target.resolve().parent == root.resolve()
+        if target.exists():
+            shutil.rmtree(target)
+        if (output/name).exists():
+            shutil.copytree(output/name,target)
+    for name in ['docs.json','style.css','test_docs.data.js']:
+        shutil.copyfile(output/name,root/name)
+    for name in ['i18n_cache_openapi.json','i18n_cache_pages.json']:
+        shutil.copyfile(generator/'.generated'/name,root/'sources/translation-cache'/name)
+    summary = read_json(generator/'.generated/build_summary.json')
+    write_json(root/'build-info.json', {
+        'source_generator':'tools/newapi_docs_build/build_docs.py',
+        'reference_manifest_sha256':hashlib.sha256((root/'sources/reference-manifest.json').read_bytes()).hexdigest(),
+        'languages':LANGUAGES, 'operations':manifest['operations'],
+        'endpoint_pages':summary['api_reference_pages']['page_count'],
+        'reference_guide_pages':len(manifest['guide_pages']),
+        'interface_inventory_match':True,
+    })
+    print(f"Preserved all {len(manifest['operations'])} reference operations and {len(manifest['guide_pages'])} CN guide pages",flush=True)

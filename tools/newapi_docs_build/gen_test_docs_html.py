@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from common import write_text
-KLING_NATIVE_OPERATIONS = {}
+from kling_native_docs import KLING_LEGACY_DOC_OPERATIONS, KLING_NATIVE_OPERATIONS
 
 _JSON_CODE_FENCE_RE = re.compile(r"```json\s*(.*?)\s*```", re.S)
 
@@ -291,6 +291,8 @@ def _collect_ops(spec: Dict[str, Any], interface_extensions: Optional[Dict[str, 
     has_global_security = isinstance(global_security, list) and bool(global_security)
 
     for path, path_item in paths.items():
+        if path in KLING_LEGACY_DOC_OPERATIONS:
+            continue
         if not isinstance(path, str) or not isinstance(path_item, dict):
             continue
 
@@ -721,7 +723,7 @@ function safeJsonParse(text) {{
 function defaultState() {{
   return {{
     global: {{
-      baseUrl: DEFAULT_BASE_URL || "https://api.newapi.si",
+      baseUrl: DEFAULT_BASE_URL || "https://api.aiid.edu.kg",
       token: "",
       timeout: "300000",
       filter: "",
