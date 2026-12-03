@@ -52,7 +52,10 @@ def export_with_presentation(**kwargs):
 def guides_with_presentation(output_dir, openapi_path):
     original_guides(output_dir,openapi_path)
     for path in (output_dir/'cn').rglob('*.mdx'):
-        path.write_text(concise_description(path.read_text(encoding='utf-8')),encoding='utf-8')
+        text = concise_description(path.read_text(encoding='utf-8'))
+        text = text.replace('如有安全疑问，请发送邮件至 support@aiid.edu.kg。',
+                            '如有安全疑问，请通过[联系与反馈](https://www.newapi.si/about)获取帮助。')
+        path.write_text(text,encoding='utf-8')
 
 
 if __name__=='__main__':
