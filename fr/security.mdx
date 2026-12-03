@@ -1,0 +1,14 @@
+---
+title: "Sécurité des clés"
+description: "Protégez votre clé API et contrôlez les autorisations d’appel de l’application."
+---
+
+Transmettez la clé via `Authorization: Bearer YOUR_API_KEY`. Utilisez uniquement des HTTPS.
+
+- Stockez les clés dans des variables d’environnement côté serveur ou dans un service de gestion des clés.
+- Créez une clé distincte pour chaque application et définissez des quotas, une date d’expiration et des autorisations de modèle appropriés.
+- Ne placez pas de clés dans le code JavaScript côté client, les dépôts publics, les captures d’écran ou les liens partagés.
+- Si une clé est compromise, révoquez-la immédiatement dans la console, puis créez-en une nouvelle et vérifiez les relevés d’utilisation.
+- Masquez dans les journaux l’en-tête de requête Authorization ainsi que les informations personnelles présentes dans le contenu des requêtes.
+
+Le débogage interactif de la documentation utilise la clé que vous saisissez. Utilisez-le uniquement sur un appareil de confiance et effacez la clé une fois le débogage terminé.

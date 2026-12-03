@@ -1,0 +1,3714 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "NewAPIs API",
+    "version": "1.0.0",
+    "description": "NewAPIs API công khai. Khả năng của giao diện phụ thuộc vào mô hình được chọn và quyền của tài khoản. Vui lòng tra cứu `/v1/models` để biết các mô hình hiện có.",
+    "license": {
+      "name": "AGPL-3.0",
+      "url": "https://github.com/QuantumNous/new-api/blob/main/LICENSE"
+    }
+  },
+  "tags": [
+    {
+      "name": "Định dạng Claude (Messages)"
+    },
+    {
+      "name": "Định dạng Gemini"
+    },
+    {
+      "name": "Moderations"
+    },
+    {
+      "name": "Định dạng OpenAI (Chat)"
+    },
+    {
+      "name": "Định dạng OpenAI (Embeddings)"
+    },
+    {
+      "name": "Định dạng OpenAI (Responses)"
+    },
+    {
+      "name": "Âm thanh OpenAI (Audio)"
+    },
+    {
+      "name": "Realtime"
+    },
+    {
+      "name": "Hình ảnh"
+    },
+    {
+      "name": "Hoàn thành văn bản (Completions)"
+    },
+    {
+      "name": "Lấy danh sách mô hình"
+    },
+    {
+      "name": "Tạo video"
+    },
+    {
+      "name": "Tạo video/định dạng Kling"
+    },
+    {
+      "name": "Tạo video/định dạng tương thích với Sora"
+    },
+    {
+      "name": "Tạo video/định dạng Jimeng"
+    },
+    {
+      "name": "Xếp hạng lại (Rerank)"
+    }
+  ],
+  "paths": {
+    "/v1/models": {
+      "get": {
+        "summary": "Lấy danh sách mô hình",
+        "deprecated": false,
+        "description": "Lấy danh sách các mô hình hiện có sẵn.\n\nTự động nhận dạng định dạng phản hồi dựa trên tiêu đề yêu cầu (request header):\n- Trả về định dạng Anthropic khi bao gồm các tiêu đề `x-api-key` và `anthropic-version`\n- Trả về định dạng Gemini khi bao gồm tiêu đề `x-goog-api-key` hoặc tham số truy vấn `key`\n- Trong các trường hợp khác, trả về định dạng OpenAI",
+        "operationId": "listModels",
+        "tags": [
+          "Lấy danh sách mô hình"
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "query",
+            "description": "Khóa API của Google (dùng cho định dạng Gemini)",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "description": "Khóa API của Anthropic (dùng cho định dạng Claude)",
+            "required": false,
+            "example": "",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "anthropic-version",
+            "in": "header",
+            "description": "Phiên bản API của Anthropic",
+            "required": false,
+            "example": "",
+            "schema": {
+              "type": "string",
+              "example": "2023-06-01"
+            }
+          },
+          {
+            "name": "x-goog-api-key",
+            "in": "header",
+            "description": "Khóa API của Google (dùng cho định dạng Gemini)",
+            "required": false,
+            "example": "",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lấy danh sách mô hình thành công",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelsResponse"
+                }
+              }
+            },
+            "headers": {}
+          },
+          "401": {
+            "description": "Xác thực thất bại",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-mint": {
+          "href": "/api-reference/vi/lấy-danh-sách-mô-hình/lấy-danh-sách-mô-hình"
+        }
+      }
+    },
+    "/v1beta/models": {
+      "get": {
+        "summary": "Lấy định dạng Gemini",
+        "deprecated": false,
+        "description": "Trả về danh sách mô hình khả dụng theo định dạng Gemini API",
+        "operationId": "listModelsGemini",
+        "tags": [
+          "Lấy danh sách mô hình"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Lấy danh sách mô hình thành công",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GeminiModelsResponse"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-mint": {
+          "href": "/api-reference/vi/lấy-danh-sách-mô-hình/lấy-định-dạng-gemini"
+        }
+      }
+    },
+    "/v1/chat/completions": {
+      "post": {
+        "summary": "Tạo cuộc hội thoại chat",
+        "deprecated": false,
+        "description": "Tạo phản hồi của mô hình dựa trên lịch sử hội thoại. Hỗ trợ phản hồi dạng truyền trực tuyến (streaming) và không truyền trực tuyến.\n\nTương thích với API Chat Completions của OpenAI.",
+        "operationId": "createChatCompletion",
+        "tags": [
+          "Định dạng OpenAI (Chat)"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatCompletionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Phản hồi tạo thành công",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatCompletionResponse"
+                }
+              }
+            },
+            "headers": {}
+          },
+          "400": {
+            "description": "Tham số yêu cầu bị lỗi",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {}
+          },
+          "429": {
+            "description": "Giới hạn tỷ lệ yêu cầu",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-mint": {
+          "href": "/api-reference/vi/định-dạng-openai-chat/tạo-cuộc-hội-thoại-chat"
+        }
+      }
+    },
+    "/v1/responses": {
+      "post": {
+        "summary": "Tạo phản hồi (API Responses của OpenAI)",
+        "deprecated": false,
+        "description": "API Responses của OpenAI, dùng để tạo phản hồi từ mô hình.\nHỗ trợ các tính năng như hội thoại đa vòng, gọi công cụ, suy luận.",
+        "operationId": "createResponse",
+        "tags": [
+          "Định dạng OpenAI (Responses)"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResponsesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Phản hồi tạo thành công",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponsesResponse"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-mint": {
+          "href": "/api-reference/vi/định-dạng-openai-responses/tạo-phản-hồi-api-responses-của-openai"
+        }
+      }
+    },
+    "/v1/responses/compact": {
+      "post": {
+        "summary": "Nén cuộc hội thoại (API Responses của OpenAI)",
+        "deprecated": false,
+        "description": "API Responses của OpenAI, dùng để nén các cuộc hội thoại dài.",
+        "operationId": "compactResponse",
+        "tags": [
+          "Định dạng OpenAI (Responses)"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResponsesCompactionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Đã nén cuộc hội thoại thành công",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponsesCompactionResponse"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-mint": {
+          "href": "/api-reference/vi/định-dạng-openai-responses/nén-cuộc-hội-thoại-api-responses-của-openai"
+        }
+      }
+    },
+    "/v1/images/generations": {
+      "post": {
+        "summary": "Tạo hình ảnh",
+        "deprecated": false,
+        "description": "Tạo hình ảnh bằng dòng Qwen-Image của Bailian",
+        "operationId": "createImage",
+        "tags": [
+          "Hình ảnh"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "model": {
+                    "type": "string"
+                  },
+                  "input": {
+                    "type": "object",
+                    "properties": {
+                      "messages": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "role": {
+                              "type": "string"
+                            },
+                            "content": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "text": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "messages"
+                    ]
+                  },
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "negative_prompt": {
+                        "type": "string"
+                      },
+                      "prompt_extend": {
+                        "type": "boolean"
+                      },
+                      "watermark": {
+                        "type": "boolean"
+                      },
+                      "size": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "model",
+                  "input"
+                ]
+              },
+              "example": {
+                "model": "qwen-image-plus",
+                "input": {
+                  "messages": [
+                    {
+                      "role": "user",
+                      "content": [
+                        {
+                          "text": "一副典雅庄重的对联悬挂于厅堂之中，房间是个安静古典的中式布置，桌子上放着一些青花瓷，对联上左书“义本生知人机同道善思新”，右书“通云赋智乾坤启数高志远”， 横批“智启通义”，字体飘逸，在中间挂着一幅中国风的画作，内容是岳阳楼。"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "parameters": {
+                  "negative_prompt": "",
+                  "prompt_extend": true,
+                  "watermark": false,
+                  "size": "1328*1328"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tạo hình ảnh thành công",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImageResponse"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-mint": {
+          "href": "/api-reference/vi/hình-ảnh/tạo-hình-ảnh"
+        }
+      }
+    },
+    "/v1/images/edits": {
+      "post": {
+        "summary": "Chỉnh sửa hình ảnh",
+        "deprecated": false,
+        "description": "Tạo hình ảnh bằng dòng Qwen-Image của Bailian",
+        "operationId": "createImage",
+        "tags": [
+          "Hình ảnh"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "model": {
+                    "type": "string"
+                  },
+                  "input": {
+                    "type": "object",
+                    "properties": {
+                      "messages": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "role": {
+                              "type": "string"
+                            },
+                            "content": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "image": {
+                                    "type": "string"
+                                  },
+                                  "text": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "messages"
+                    ]
+                  },
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "n": {
+                        "type": "integer"
+                      },
+                      "negative_prompt": {
+                        "type": "string"
+                      },
+                      "prompt_extend": {
+                        "type": "boolean"
+                      },
+                      "watermark": {
+                        "type": "boolean"
+                      },
+                      "size": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "model",
+                  "input"
+                ]
+              },
+              "example": "{\n    \"model\": \"qwen-image-edit-plus\",\n    \"input\": {\n        \"messages\": [\n            {\n                \"role\": \"user\",\n                \"content\": [\n                    {\n                        \"image\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250925/fpakfo/image36.webp\"\n                    },\n                    {\n                        \"text\": \"生成一张符合深度图的图像，遵循以下描述：一辆红色的破旧的自行车停在一条泥泞的小路上，背景是茂密的原始森林\"\n                    }\n                ]\n            }\n        ]\n    },\n    \"parameters\": {\n        \"n\": 2,\n        \"negative_prompt\": \" \",\n        \"prompt_extend\": true,\n        \"watermark\": false\n    }"
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tạo hình ảnh thành công",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImageResponse"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-mint": {
+          "href": "/api-reference/vi/hình-ảnh/chỉnh-sửa-hình-ảnh"
+        }
+      }
+    },
+    "/v1/videos": {
+      "post": {
+        "summary": "Tạo video",
+        "deprecated": false,
+        "description": "Giao diện tạo video tương thích với OpenAI.\n\nTài liệu tham khảo: https://platform.openai.com/docs/api-reference/videos/create",
+        "operationId": "createVideo",
+        "tags": [
+          "Tạo video/định dạng tương thích với Sora"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "model": {
+                    "description": "Tên mô hình",
+                    "example": "sora-2",
+                    "type": "string"
+                  },
+                  "prompt": {
+                    "description": "Prompt",
+                    "example": "cute cat dance",
+                    "type": "string"
+                  },
+                  "seconds": {
+                    "description": "Thời lượng tạo (giây)",
+                    "example": "8",
+                    "type": "string"
+                  },
+                  "input_reference": {
+                    "format": "binary",
+                    "type": "string",
+                    "description": "Tệp hình ảnh tham chiếu",
+                    "example": ""
+                  }
+                }
+              },
+              "examples": {}
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Đã tạo tác vụ video thành công",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "ID Video"
+                    },
+                    "object": {
+                      "type": "string",
+                      "description": "Loại đối tượng"
+                    },
+                    "model": {
+                      "type": "string",
+                      "description": "Mô hình được sử dụng"
+                    },
+                    "status": {
+                      "type": "string",
+                      "description": "Trạng thái nhiệm vụ"
+                    },
+                    "progress": {
+                      "type": "integer",
+                      "description": "Phần trăm tiến độ"
+                    },
+                    "created_at": {
+                      "type": "integer",
+                      "description": "Thời điểm tạo"
+                    },
+                    "seconds": {
+                      "type": "string",
+                      "description": "Thời lượng video"
+                    },
+                    "completed_at": {
+                      "type": "integer",
+                      "description": "Dấu thời gian hoàn thành"
+                    },
+                    "expires_at": {
+                      "type": "integer",
+                      "description": "Dấu thời gian hết hạn"
+                    },
+                    "size": {
+                      "type": "string",
+                      "description": "Kích thước video"
+                    },
+                    "error": {
+                      "$ref": "#/components/schemas/OpenAIVideoError"
+                    },
+                    "metadata": {
+                      "type": "object",
+                      "description": "Siêu dữ liệu bổ sung",
+                      "additionalProperties": true,
+                      "properties": {}
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "object",
+                    "model",
+                    "status",
+                    "progress",
+                    "created_at",
+                    "seconds"
+                  ]
+                },
+                "example": {
+                  "id": "sora-2-123456",
+                  "object": "video",
+                  "model": "sora-2",
+                  "status": "queued",
+                  "progress": 0,
+                  "created_at": 1764347090922,
+                  "seconds": "8"
+                }
+              }
+            },
+            "headers": {}
+          },
+          "400": {
+            "description": "Tham số yêu cầu bị lỗi",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-mint": {
+          "href": "/api-reference/vi/tạo-video-định-dạng-tương-thích-với-sora/tạo-video"
+        }
+      }
+    },
+    "/v1/videos/{task_id}": {
+      "get": {
+        "summary": "Lấy trạng thái tác vụ video",
+        "deprecated": false,
+        "description": "Giao diện truy vấn trạng thái tác vụ video tương thích với OpenAI.\n\nTrả về thông tin trạng thái chi tiết của tác vụ video.",
+        "operationId": "getVideo",
+        "tags": [
+          "Tạo video/định dạng tương thích với Sora"
+        ],
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "description": "ID tác vụ video",
+            "required": true,
+            "example": "sora-2-123456",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lấy trạng thái tác vụ video thành công",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "object": {
+                      "type": "string"
+                    },
+                    "model": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "progress": {
+                      "type": "integer"
+                    },
+                    "created_at": {
+                      "type": "integer"
+                    },
+                    "seconds": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "object",
+                    "model",
+                    "status",
+                    "progress",
+                    "created_at",
+                    "seconds"
+                  ]
+                },
+                "example": {
+                  "id": "sora-2-123456",
+                  "object": "video",
+                  "model": "sora-2",
+                  "status": "queued",
+                  "progress": 0,
+                  "created_at": 1764347090922,
+                  "seconds": "8"
+                }
+              }
+            },
+            "headers": {}
+          },
+          "404": {
+            "description": "Nhiệm vụ không tồn tại",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-mint": {
+          "href": "/api-reference/vi/tạo-video-định-dạng-tương-thích-với-sora/lấy-trạng-thái-tác-vụ-video"
+        }
+      }
+    },
+    "/v1/videos/{task_id}/content": {
+      "get": {
+        "summary": "Lấy nội dung video",
+        "deprecated": false,
+        "description": "Lấy nội dung tệp video của các tác vụ video đã hoàn thành.\n\nGiao diện này sẽ đóng vai trò proxy để trả về luồng tệp video (video file stream).",
+        "operationId": "getVideoContent",
+        "tags": [
+          "Tạo video/định dạng tương thích với Sora"
+        ],
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "description": "ID tác vụ video",
+            "required": true,
+            "example": "video-abc123",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lấy nội dung video thành công",
+            "content": {
+              "video/mp4": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            },
+            "headers": {}
+          },
+          "404": {
+            "description": "Video không tồn tại hoặc chưa hoàn thành",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-mint": {
+          "href": "/api-reference/vi/tạo-video-định-dạng-tương-thích-với-sora/lấy-nội-dung-video"
+        }
+      }
+    },
+    "/kling/v1/videos/text2video": {
+      "post": {
+        "summary": "Tạo video từ văn bản bằng Kling",
+        "deprecated": false,
+        "description": "Sử dụng mô hình Kling để tạo video từ mô tả bằng văn bản.\n\nCác mô hình hỗ trợ: kling-v1, kling-v1-5, v.v.",
+        "operationId": "createKlingText2Video",
+        "tags": [
+          "Tạo video/định dạng Kling"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VideoRequest"
+              },
+              "example": {
+                "model": "kling-v1",
+                "prompt": "宇航员站起身走了",
+                "duration": 5,
+                "width": 1280,
+                "height": 720,
+                "fps": 30
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Đã tạo tác vụ tạo video thành công",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoResponse"
+                }
+              }
+            },
+            "headers": {}
+          },
+          "400": {
+            "description": "Tham số yêu cầu bị lỗi",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-mint": {
+          "href": "/api-reference/vi/tạo-video-định-dạng-kling/tạo-video-từ-văn-bản-bằng-kling"
+        }
+      }
+    },
+    "/kling/v1/videos/text2video/{task_id}": {
+      "get": {
+        "summary": "Lấy trạng thái tác vụ tạo video từ văn bản bằng Kling",
+        "deprecated": false,
+        "description": "Truy vấn trạng thái và kết quả của tác vụ tạo video từ văn bản bằng Kling.",
+        "operationId": "getKlingText2Video",
+        "tags": [
+          "Tạo video/định dạng Kling"
+        ],
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "description": "ID nhiệm vụ",
+            "required": true,
+            "example": "task-abc123",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lấy trạng thái nhiệm vụ thành công",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoTaskResponse"
+                }
+              }
+            },
+            "headers": {}
+          },
+          "404": {
+            "description": "Nhiệm vụ không tồn tại",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-mint": {
+          "href": "/api-reference/vi/tạo-video-định-dạng-kling/lấy-trạng-thái-tác-vụ-tạo-video-từ-văn-bản-bằng-kling"
+        }
+      }
+    },
+    "/kling/v1/videos/image2video": {
+      "post": {
+        "summary": "Tạo video từ hình ảnh bằng Kling",
+        "deprecated": false,
+        "description": "Sử dụng mô hình Kling để tạo video từ hình ảnh.\n\nHỗ trợ truyền URL hình ảnh hoặc dữ liệu hình ảnh mã hóa Base64 thông qua tham số image.",
+        "operationId": "createKlingImage2Video",
+        "tags": [
+          "Tạo video/định dạng Kling"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VideoRequest"
+              },
+              "example": {
+                "model": "kling-v1",
+                "prompt": "人物转身走开",
+                "image": "https://example.com/image.jpg",
+                "duration": 5,
+                "width": 1280,
+                "height": 720
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Đã tạo tác vụ tạo video thành công",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoResponse"
+                }
+              }
+            },
+            "headers": {}
+          },
+          "400": {
+            "description": "Tham số yêu cầu bị lỗi",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-mint": {
+          "href": "/api-reference/vi/tạo-video-định-dạng-kling/tạo-video-từ-hình-ảnh-bằng-kling"
+        }
+      }
+    },
+    "/kling/v1/videos/image2video/{task_id}": {
+      "get": {
+        "summary": "Lấy trạng thái tác vụ tạo video từ hình ảnh bằng Kling",
+        "deprecated": false,
+        "description": "Truy vấn trạng thái và kết quả của tác vụ tạo video từ hình ảnh bằng Kling.",
+        "operationId": "getKlingImage2Video",
+        "tags": [
+          "Tạo video/định dạng Kling"
+        ],
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "description": "ID nhiệm vụ",
+            "required": true,
+            "example": "task-abc123",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lấy trạng thái nhiệm vụ thành công",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoTaskResponse"
+                }
+              }
+            },
+            "headers": {}
+          },
+          "404": {
+            "description": "Nhiệm vụ không tồn tại",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-mint": {
+          "href": "/api-reference/vi/tạo-video-định-dạng-kling/lấy-trạng-thái-tác-vụ-tạo-video-từ-hình-ảnh-bằng-kling"
+        }
+      }
+    },
+    "/jimeng/": {
+      "post": {
+        "summary": "Tạo video bằng Jimeng",
+        "deprecated": false,
+        "description": "Giao diện tạo video theo định dạng API chính thức của Jimeng.\n\nHỗ trợ chỉ định loại thao tác thông qua tham số Action:\n- `CVSync2AsyncSubmitTask`: Gửi tác vụ tạo video\n- `CVSync2AsyncGetResult`: Lấy kết quả tác vụ\n\nCần chỉ định Action và Version trong tham số truy vấn.",
+        "operationId": "createJimengVideo",
+        "tags": [
+          "Tạo video/định dạng Jimeng"
+        ],
+        "parameters": [
+          {
+            "name": "Action",
+            "in": "query",
+            "description": "Loại thao tác API",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "CVSync2AsyncSubmitTask",
+                "CVSync2AsyncGetResult"
+              ]
+            }
+          },
+          {
+            "name": "Version",
+            "in": "query",
+            "description": "Phiên bản API",
+            "required": true,
+            "example": "2022-08-31",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Định dạng yêu cầu API chính thức của Jimeng",
+                "properties": {
+                  "req_key": {
+                    "type": "string",
+                    "description": "Mã định danh loại yêu cầu"
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "description": "Mô tả bằng văn bản"
+                  },
+                  "binary_data_base64": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Dữ liệu hình ảnh được mã hóa Base64"
+                  }
+                }
+              },
+              "example": {
+                "req_key": "jimeng_video_generation",
+                "prompt": "一只猫在弹钢琴"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Yêu cầu được xử lý thành công",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "Mã phản hồi"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Thông báo phản hồi"
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "Dữ liệu phản hồi",
+                      "properties": {}
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {}
+          },
+          "400": {
+            "description": "Tham số yêu cầu bị lỗi",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-mint": {
+          "href": "/api-reference/vi/tạo-video-định-dạng-jimeng/tạo-video-bằng-jimeng"
+        }
+      }
+    },
+    "/v1/video/generations": {
+      "post": {
+        "summary": "Tạo tác vụ tạo video",
+        "deprecated": false,
+        "description": "Gửi tác vụ tạo video, hỗ trợ tạo video từ văn bản và từ hình ảnh.\n\nTrả về ID tác vụ; có thể truy vấn trạng thái tác vụ thông qua giao diện GET.",
+        "operationId": "createVideoGeneration",
+        "tags": [
+          "Tạo video"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VideoRequest"
+              },
+              "example": {
+                "model": "kling-v1",
+                "prompt": "宇航员在月球上漫步",
+                "duration": 5,
+                "width": 1280,
+                "height": 720
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Đã tạo tác vụ tạo video thành công",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoResponse"
+                }
+              }
+            },
+            "headers": {}
+          },
+          "400": {
+            "description": "Tham số yêu cầu bị lỗi",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-mint": {
+          "href": "/api-reference/vi/tạo-video/tạo-tác-vụ-tạo-video"
+        }
+      }
+    },
+    "/v1/video/generations/{task_id}": {
+      "get": {
+        "summary": "Lấy trạng thái tác vụ tạo video",
+        "deprecated": false,
+        "description": "Truy vấn trạng thái và kết quả của tác vụ tạo video.\n\nTrạng thái tác vụ:\n- `queued`: Đang xếp hàng\n- `in_progress`: Đang tạo\n- `completed`: Đã hoàn tất\n- `failed`: Thất bại",
+        "operationId": "getVideoGeneration",
+        "tags": [
+          "Tạo video"
+        ],
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "description": "ID nhiệm vụ",
+            "required": true,
+            "example": "abcd1234efgh",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lấy trạng thái nhiệm vụ thành công",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoTaskResponse"
+                }
+              }
+            },
+            "headers": {}
+          },
+          "404": {
+            "description": "Nhiệm vụ không tồn tại",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-mint": {
+          "href": "/api-reference/vi/tạo-video/lấy-trạng-thái-tác-vụ-tạo-video"
+        }
+      }
+    },
+    "/v1/messages": {
+      "post": {
+        "summary": "Trò chuyện với Claude",
+        "deprecated": false,
+        "description": "Yêu cầu theo định dạng Anthropic Claude Messages API.\nCần bao gồm `anthropic-version` trong tiêu đề yêu cầu.",
+        "operationId": "createMessage",
+        "tags": [
+          "Định dạng Claude (Messages)"
+        ],
+        "parameters": [
+          {
+            "name": "anthropic-version",
+            "in": "header",
+            "description": "Phiên bản API của Anthropic",
+            "required": true,
+            "example": "",
+            "schema": {
+              "type": "string",
+              "example": "2023-06-01"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "description": "Khóa Anthropic API (không bắt buộc, cũng có thể sử dụng Bearer Token)",
+            "required": false,
+            "example": "",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClaudeRequest"
+              },
+              "examples": {}
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Phản hồi tạo thành công",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClaudeResponse"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-mint": {
+          "href": "/api-reference/vi/định-dạng-claude-messages/trò-chuyện-với-claude"
+        }
+      }
+    },
+    "/v1beta/models/{model}:generateContent": {
+      "post": {
+        "summary": "Tạo nội dung bằng Gemini",
+        "deprecated": false,
+        "description": "Tạo hình ảnh bằng Gemini",
+        "operationId": "geminiRelayV1Beta",
+        "tags": [
+          "Định dạng Gemini"
+        ],
+        "parameters": [
+          {
+            "name": "model",
+            "in": "path",
+            "description": "Tên mô hình",
+            "required": true,
+            "example": "gemini-3-pro-image-preview",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "contents": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "role": {
+                          "type": "string"
+                        },
+                        "parts": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "text": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "generationConfig": {
+                    "type": "object",
+                    "properties": {
+                      "responseModalities": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "imageConfig": {
+                        "type": "object",
+                        "properties": {
+                          "aspectRatio": {
+                            "type": "string"
+                          },
+                          "imageSize": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "responseModalities"
+                    ]
+                  }
+                },
+                "required": [
+                  "contents",
+                  "generationConfig"
+                ]
+              },
+              "example": {
+                "contents": [
+                  {
+                    "role": "user",
+                    "parts": [
+                      {
+                        "text": "draw a cat"
+                      }
+                    ]
+                  }
+                ],
+                "generationConfig": {
+                  "responseModalities": [
+                    "TEXT",
+                    "IMAGE"
+                  ],
+                  "imageConfig": {
+                    "aspectRatio": "16:9",
+                    "imageSize": "4K"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Thành công",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GeminiResponse"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-mint": {
+          "href": "/api-reference/vi/định-dạng-gemini/tạo-nội-dung-bằng-gemini"
+        }
+      }
+    },
+    "/v1/engines/{model}/embeddings": {
+      "post": {
+        "summary": "Embedding Gemini",
+        "deprecated": false,
+        "description": "Tạo embedding bằng engine/mô hình được chỉ định",
+        "operationId": "createEngineEmbedding",
+        "tags": [
+          "Định dạng Gemini"
+        ],
+        "parameters": [
+          {
+            "name": "model",
+            "in": "path",
+            "description": "ID mô hình/engine",
+            "required": true,
+            "example": "",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmbeddingRequest"
+              },
+              "examples": {}
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tạo embedding thành công",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmbeddingResponse"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-mint": {
+          "href": "/api-reference/vi/định-dạng-gemini/embedding-gemini"
+        }
+      }
+    },
+    "/v1/embeddings": {
+      "post": {
+        "summary": "Tạo embedding văn bản",
+        "deprecated": false,
+        "description": "Chuyển văn bản thành embedding vector",
+        "operationId": "createEmbedding",
+        "tags": [
+          "Định dạng OpenAI (Embeddings)"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmbeddingRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Tạo embedding thành công",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmbeddingResponse"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-mint": {
+          "href": "/api-reference/vi/định-dạng-openai-embeddings/tạo-embedding-văn-bản"
+        }
+      }
+    },
+    "/v1/completions": {
+      "post": {
+        "summary": "Tạo phần tiếp nối văn bản",
+        "deprecated": false,
+        "description": "Tạo phần tiếp nối văn bản dựa trên prompt được cung cấp",
+        "operationId": "createCompletion",
+        "tags": [
+          "Hoàn thành văn bản (Completions)"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompletionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Phản hồi tạo thành công",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompletionResponse"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-mint": {
+          "href": "/api-reference/vi/hoàn-thành-văn-bản-completions/tạo-phần-tiếp-nối-văn-bản"
+        }
+      }
+    },
+    "/v1/audio/transcriptions": {
+      "post": {
+        "summary": "Chuyển âm thanh thành văn bản",
+        "deprecated": false,
+        "description": "Chuyển âm thanh thành văn bản",
+        "operationId": "createTranscription",
+        "tags": [
+          "Âm thanh OpenAI (Audio)"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "Tệp âm thanh",
+                    "example": ""
+                  },
+                  "model": {
+                    "type": "string",
+                    "example": "whisper-1"
+                  },
+                  "language": {
+                    "type": "string",
+                    "description": "Mã ngôn ngữ ISO-639-1",
+                    "example": ""
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "example": ""
+                  },
+                  "response_format": {
+                    "type": "string",
+                    "enum": [
+                      "json",
+                      "text",
+                      "srt",
+                      "verbose_json",
+                      "vtt"
+                    ],
+                    "default": "json",
+                    "example": "json"
+                  },
+                  "temperature": {
+                    "type": "number",
+                    "example": 0
+                  },
+                  "timestamp_granularities": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "word",
+                        "segment"
+                      ]
+                    },
+                    "example": ""
+                  }
+                },
+                "required": [
+                  "file",
+                  "model"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Chuyển âm thanh thành văn bản thành công",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AudioTranscriptionResponse"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-mint": {
+          "href": "/api-reference/vi/âm-thanh-openai-audio/chuyển-âm-thanh-thành-văn-bản"
+        }
+      }
+    },
+    "/v1/audio/translations": {
+      "post": {
+        "summary": "Dịch âm thanh",
+        "deprecated": false,
+        "description": "Dịch âm thanh thành văn bản tiếng Anh",
+        "operationId": "createTranslation",
+        "tags": [
+          "Âm thanh OpenAI (Audio)"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary",
+                    "example": ""
+                  },
+                  "model": {
+                    "type": "string",
+                    "example": ""
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "example": ""
+                  },
+                  "response_format": {
+                    "type": "string",
+                    "example": ""
+                  },
+                  "temperature": {
+                    "type": "number",
+                    "example": 0
+                  }
+                },
+                "required": [
+                  "file",
+                  "model"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Dịch thành công",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AudioTranscriptionResponse"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-mint": {
+          "href": "/api-reference/vi/âm-thanh-openai-audio/dịch-âm-thanh"
+        }
+      }
+    },
+    "/v1/audio/speech": {
+      "post": {
+        "summary": "Chuyển văn bản thành giọng nói",
+        "deprecated": false,
+        "description": "Chuyển văn bản thành âm thanh",
+        "operationId": "createSpeech",
+        "tags": [
+          "Âm thanh OpenAI (Audio)"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpeechRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Tạo âm thanh thành công",
+            "content": {
+              "audio/mpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-mint": {
+          "href": "/api-reference/vi/âm-thanh-openai-audio/chuyển-văn-bản-thành-giọng-nói"
+        }
+      }
+    },
+    "/v1/rerank": {
+      "post": {
+        "summary": "Sắp xếp lại tài liệu",
+        "deprecated": false,
+        "description": "Sắp xếp lại danh sách tài liệu theo mức độ liên quan dựa trên truy vấn",
+        "operationId": "createRerank",
+        "tags": [
+          "Xếp hạng lại (Rerank)"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RerankRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Sắp xếp lại thành công",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RerankResponse"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-mint": {
+          "href": "/api-reference/vi/xếp-hạng-lại-rerank/sắp-xếp-lại-tài-liệu"
+        }
+      }
+    },
+    "/v1/moderations": {
+      "post": {
+        "summary": "Kiểm duyệt nội dung",
+        "deprecated": false,
+        "description": "Kiểm tra xem nội dung văn bản có vi phạm chính sách sử dụng hay không",
+        "operationId": "createModeration",
+        "tags": [
+          "Moderations"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ModerationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Phê duyệt thành công",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModerationResponse"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-mint": {
+          "href": "/api-reference/vi/moderations/kiểm-duyệt-nội-dung"
+        }
+      }
+    },
+    "/v1/realtime": {
+      "get": {
+        "summary": "Kết nối WebSocket thời gian thực",
+        "deprecated": false,
+        "description": "Thiết lập kết nối WebSocket để trò chuyện theo thời gian thực.\n\n**Lưu ý**: Đây là một điểm cuối WebSocket, cần kết nối bằng giao thức WebSocket.\n\nVí dụ URL kết nối: `wss://api.example.com/v1/realtime?model=gpt-4o-realtime`",
+        "operationId": "createRealtimeSession",
+        "tags": [
+          "Realtime"
+        ],
+        "parameters": [
+          {
+            "name": "model",
+            "in": "query",
+            "description": "Mô hình cần sử dụng",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "gpt-4o-realtime-preview"
+            }
+          }
+        ],
+        "responses": {
+          "101": {
+            "description": "Chuyển đổi giao thức WebSocket",
+            "headers": {}
+          },
+          "400": {
+            "description": "Lỗi yêu cầu",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-mint": {
+          "href": "/api-reference/vi/realtime/kết-nối-websocket-thời-gian-thực"
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "string",
+                "description": "Thông báo lỗi"
+              },
+              "type": {
+                "type": "string",
+                "description": "Loại lỗi"
+              },
+              "param": {
+                "type": "string",
+                "description": "Các tham số liên quan",
+                "nullable": true
+              },
+              "code": {
+                "type": "string",
+                "description": "Mã lỗi",
+                "nullable": true
+              }
+            }
+          }
+        }
+      },
+      "Usage": {
+        "type": "object",
+        "properties": {
+          "prompt_tokens": {
+            "type": "integer",
+            "description": "Số lượng Token của lời nhắc"
+          },
+          "completion_tokens": {
+            "type": "integer",
+            "description": "Số Token hoàn thiện"
+          },
+          "total_tokens": {
+            "type": "integer",
+            "description": "Tổng số Token"
+          },
+          "prompt_tokens_details": {
+            "type": "object",
+            "properties": {
+              "cached_tokens": {
+                "type": "integer"
+              },
+              "text_tokens": {
+                "type": "integer"
+              },
+              "audio_tokens": {
+                "type": "integer"
+              },
+              "image_tokens": {
+                "type": "integer"
+              }
+            }
+          },
+          "completion_tokens_details": {
+            "type": "object",
+            "properties": {
+              "text_tokens": {
+                "type": "integer"
+              },
+              "audio_tokens": {
+                "type": "integer"
+              },
+              "reasoning_tokens": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      },
+      "Model": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "ID mô hình",
+            "example": "gpt-4"
+          },
+          "object": {
+            "type": "string",
+            "description": "Loại đối tượng",
+            "example": "model"
+          },
+          "created": {
+            "type": "integer",
+            "description": "Thời điểm tạo"
+          },
+          "owned_by": {
+            "type": "string",
+            "description": "Chủ sở hữu mô hình",
+            "example": "openai"
+          }
+        }
+      },
+      "ModelsResponse": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "type": "string",
+            "example": "list"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Model"
+            }
+          }
+        }
+      },
+      "GeminiModelsResponse": {
+        "type": "object",
+        "properties": {
+          "models": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "example": "models/gemini-pro"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "displayName": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "inputTokenLimit": {
+                  "type": "integer"
+                },
+                "outputTokenLimit": {
+                  "type": "integer"
+                },
+                "supportedGenerationMethods": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Message": {
+        "type": "object",
+        "required": [
+          "role",
+          "content"
+        ],
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "system",
+              "user",
+              "assistant",
+              "tool",
+              "developer"
+            ],
+            "description": "Vai trò tin nhắn"
+          },
+          "content": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/MessageContent"
+                }
+              }
+            ],
+            "description": "Nội dung tin nhắn"
+          },
+          "name": {
+            "type": "string",
+            "description": "Tên người gửi"
+          },
+          "tool_calls": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ToolCall"
+            }
+          },
+          "tool_call_id": {
+            "type": "string",
+            "description": "ID của lệnh gọi công cụ (dùng cho tin nhắn vai trò tool)"
+          },
+          "reasoning_content": {
+            "type": "string",
+            "description": "Nội dung suy luận"
+          }
+        }
+      },
+      "MessageContent": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "text",
+              "image_url",
+              "input_audio",
+              "file",
+              "video_url"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "image_url": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "description": "URL hình ảnh hoặc base64"
+              },
+              "detail": {
+                "type": "string",
+                "enum": [
+                  "low",
+                  "high",
+                  "auto"
+                ]
+              }
+            }
+          },
+          "input_audio": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "string",
+                "description": "Dữ liệu âm thanh được mã hóa Base64"
+              },
+              "format": {
+                "type": "string",
+                "enum": [
+                  "wav",
+                  "mp3"
+                ]
+              }
+            }
+          },
+          "file": {
+            "type": "object",
+            "properties": {
+              "filename": {
+                "type": "string"
+              },
+              "file_data": {
+                "type": "string"
+              },
+              "file_id": {
+                "type": "string"
+              }
+            }
+          },
+          "video_url": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "ToolCall": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "example": "function"
+          },
+          "function": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "arguments": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "Tool": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "example": "function"
+          },
+          "function": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "parameters": {
+                "type": "object",
+                "description": "Định nghĩa tham số theo định dạng JSON Schema",
+                "properties": {}
+              }
+            }
+          }
+        }
+      },
+      "ResponseFormat": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "text",
+              "json_object",
+              "json_schema"
+            ]
+          },
+          "json_schema": {
+            "type": "object",
+            "description": "Định nghĩa JSON Schema",
+            "properties": {}
+          }
+        }
+      },
+      "ChatCompletionRequest": {
+        "type": "object",
+        "required": [
+          "model",
+          "messages"
+        ],
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "ID mô hình",
+            "example": "gpt-4"
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Message"
+            },
+            "description": "Danh sách tin nhắn hội thoại"
+          },
+          "temperature": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2,
+            "default": 1,
+            "description": "Nhiệt độ lấy mẫu"
+          },
+          "top_p": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "default": 1,
+            "description": "Tham số Nucleus Sampling"
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1,
+            "description": "Số lượng tạo"
+          },
+          "stream": {
+            "type": "boolean",
+            "default": false,
+            "description": "Có phản hồi dạng luồng (streaming) hay không"
+          },
+          "stream_options": {
+            "type": "object",
+            "properties": {
+              "include_usage": {
+                "type": "boolean"
+              }
+            }
+          },
+          "stop": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ],
+            "description": "Chuỗi dừng"
+          },
+          "max_tokens": {
+            "type": "integer",
+            "description": "Số lượng Token tạo ra tối đa"
+          },
+          "max_completion_tokens": {
+            "type": "integer",
+            "description": "Số Token hoàn thiện tối đa"
+          },
+          "presence_penalty": {
+            "type": "number",
+            "minimum": -2,
+            "maximum": 2,
+            "default": 0
+          },
+          "frequency_penalty": {
+            "type": "number",
+            "minimum": -2,
+            "maximum": 2,
+            "default": 0
+          },
+          "logit_bias": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            },
+            "properties": {}
+          },
+          "user": {
+            "type": "string"
+          },
+          "tools": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Tool"
+            }
+          },
+          "tool_choice": {
+            "oneOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "auto",
+                  "required"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "function": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "response_format": {
+            "$ref": "#/components/schemas/ResponseFormat"
+          },
+          "seed": {
+            "type": "integer"
+          },
+          "reasoning_effort": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "description": "Cường độ suy luận (dùng cho các mô hình hỗ trợ suy luận)"
+          },
+          "modalities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "text",
+                "audio"
+              ]
+            }
+          },
+          "audio": {
+            "type": "object",
+            "properties": {
+              "voice": {
+                "type": "string"
+              },
+              "format": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "ChatCompletionResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "object": {
+            "type": "string",
+            "example": "chat.completion"
+          },
+          "created": {
+            "type": "integer"
+          },
+          "model": {
+            "type": "string"
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "index": {
+                  "type": "integer"
+                },
+                "message": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "finish_reason": {
+                  "type": "string",
+                  "enum": [
+                    "stop",
+                    "length",
+                    "tool_calls",
+                    "content_filter"
+                  ]
+                }
+              }
+            }
+          },
+          "usage": {
+            "$ref": "#/components/schemas/Usage"
+          },
+          "system_fingerprint": {
+            "type": "string"
+          }
+        }
+      },
+      "CompletionRequest": {
+        "type": "object",
+        "required": [
+          "model",
+          "prompt"
+        ],
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "prompt": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "max_tokens": {
+            "type": "integer"
+          },
+          "temperature": {
+            "type": "number"
+          },
+          "top_p": {
+            "type": "number"
+          },
+          "n": {
+            "type": "integer"
+          },
+          "stream": {
+            "type": "boolean"
+          },
+          "stop": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "suffix": {
+            "type": "string"
+          },
+          "echo": {
+            "type": "boolean"
+          }
+        }
+      },
+      "CompletionResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "object": {
+            "type": "string",
+            "example": "text_completion"
+          },
+          "created": {
+            "type": "integer"
+          },
+          "model": {
+            "type": "string"
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "index": {
+                  "type": "integer"
+                },
+                "finish_reason": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "usage": {
+            "$ref": "#/components/schemas/Usage"
+          }
+        }
+      },
+      "ResponsesRequest": {
+        "type": "object",
+        "required": [
+          "model"
+        ],
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "input": {
+            "description": "Nội dung nhập vào, có thể là một chuỗi hoặc một mảng các tin nhắn",
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            ]
+          },
+          "instructions": {
+            "type": "string"
+          },
+          "max_output_tokens": {
+            "type": "integer"
+          },
+          "temperature": {
+            "type": "number"
+          },
+          "top_p": {
+            "type": "number"
+          },
+          "stream": {
+            "type": "boolean"
+          },
+          "tools": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {}
+            }
+          },
+          "tool_choice": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {}
+              }
+            ]
+          },
+          "reasoning": {
+            "type": "object",
+            "properties": {
+              "effort": {
+                "type": "string",
+                "enum": [
+                  "low",
+                  "medium",
+                  "high"
+                ]
+              },
+              "summary": {
+                "type": "string"
+              }
+            }
+          },
+          "previous_response_id": {
+            "type": "string"
+          },
+          "truncation": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "disabled"
+            ]
+          }
+        }
+      },
+      "ResponsesResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "object": {
+            "type": "string",
+            "example": "response"
+          },
+          "created_at": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "completed",
+              "failed",
+              "in_progress",
+              "incomplete"
+            ]
+          },
+          "model": {
+            "type": "string"
+          },
+          "output": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string"
+                },
+                "content": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string"
+                      },
+                      "text": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "usage": {
+            "$ref": "#/components/schemas/Usage"
+          }
+        }
+      },
+      "ResponsesCompactionResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "object": {
+            "type": "string",
+            "example": "response.compaction"
+          },
+          "created_at": {
+            "type": "integer"
+          },
+          "output": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {}
+            }
+          },
+          "usage": {
+            "$ref": "#/components/schemas/Usage"
+          },
+          "error": {
+            "type": "object",
+            "properties": {}
+          }
+        }
+      },
+      "ResponsesCompactionRequest": {
+        "type": "object",
+        "required": [
+          "model"
+        ],
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "input": {
+            "description": "Nội dung nhập vào, có thể là một chuỗi hoặc một mảng các tin nhắn",
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            ]
+          },
+          "instructions": {
+            "type": "string"
+          },
+          "previous_response_id": {
+            "type": "string"
+          }
+        }
+      },
+      "ClaudeRequest": {
+        "type": "object",
+        "required": [
+          "model",
+          "messages",
+          "max_tokens"
+        ],
+        "properties": {
+          "model": {
+            "type": "string",
+            "example": "claude-3-opus-20240229"
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ClaudeMessage"
+            }
+          },
+          "system": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            ]
+          },
+          "cache_control": {
+            "type": "object",
+            "properties": {}
+          },
+          "inference_geo": {
+            "type": "string"
+          },
+          "max_tokens": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "temperature": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "top_p": {
+            "type": "number"
+          },
+          "top_k": {
+            "type": "integer"
+          },
+          "stream": {
+            "type": "boolean"
+          },
+          "stop_sequences": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tools": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "input_schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            }
+          },
+          "tool_choice": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "auto",
+                      "any",
+                      "tool",
+                      "none"
+                    ]
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                }
+              }
+            ]
+          },
+          "thinking": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "enabled",
+                  "disabled"
+                ]
+              },
+              "budget_tokens": {
+                "type": "integer"
+              }
+            }
+          },
+          "context_management": {
+            "type": "object",
+            "properties": {}
+          },
+          "output_config": {
+            "type": "object",
+            "properties": {}
+          },
+          "output_format": {
+            "type": "object",
+            "properties": {}
+          },
+          "container": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {}
+              }
+            ]
+          },
+          "mcp_servers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {}
+            }
+          },
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "user_id": {
+                "type": "string"
+              }
+            }
+          },
+          "speed": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "fast"
+            ]
+          },
+          "service_tier": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "standard_only"
+            ]
+          }
+        }
+      },
+      "ClaudeMessage": {
+        "type": "object",
+        "required": [
+          "role",
+          "content"
+        ],
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "user",
+              "assistant"
+            ]
+          },
+          "content": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "text",
+                        "image",
+                        "tool_use",
+                        "tool_result"
+                      ]
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "source": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "base64",
+                            "url"
+                          ]
+                        },
+                        "media_type": {
+                          "type": "string"
+                        },
+                        "data": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "input": {
+                      "type": "object",
+                      "properties": {}
+                    },
+                    "tool_use_id": {
+                      "type": "string"
+                    },
+                    "content": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "ClaudeResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "example": "message"
+          },
+          "role": {
+            "type": "string",
+            "example": "assistant"
+          },
+          "content": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "model": {
+            "type": "string"
+          },
+          "stop_reason": {
+            "type": "string",
+            "enum": [
+              "end_turn",
+              "max_tokens",
+              "stop_sequence",
+              "tool_use"
+            ]
+          },
+          "usage": {
+            "type": "object",
+            "properties": {
+              "input_tokens": {
+                "type": "integer"
+              },
+              "output_tokens": {
+                "type": "integer"
+              },
+              "cache_creation_input_tokens": {
+                "type": "integer"
+              },
+              "cache_read_input_tokens": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      },
+      "EmbeddingRequest": {
+        "type": "object",
+        "required": [
+          "model",
+          "input"
+        ],
+        "properties": {
+          "model": {
+            "type": "string",
+            "example": "text-embedding-ada-002"
+          },
+          "input": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ],
+            "description": "Văn bản cần nhúng"
+          },
+          "encoding_format": {
+            "type": "string",
+            "enum": [
+              "float",
+              "base64"
+            ],
+            "default": "float"
+          },
+          "dimensions": {
+            "type": "integer",
+            "description": "Kích thước vector đầu ra"
+          }
+        }
+      },
+      "EmbeddingResponse": {
+        "type": "object",
+        "properties": {
+          "object": {
+            "type": "string",
+            "example": "list"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "object": {
+                  "type": "string",
+                  "example": "embedding"
+                },
+                "index": {
+                  "type": "integer"
+                },
+                "embedding": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          },
+          "model": {
+            "type": "string"
+          },
+          "usage": {
+            "type": "object",
+            "properties": {
+              "prompt_tokens": {
+                "type": "integer"
+              },
+              "total_tokens": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      },
+      "ImageResponse": {
+        "type": "object",
+        "properties": {
+          "created": {
+            "type": "integer"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                },
+                "b64_json": {
+                  "type": "string"
+                },
+                "revised_prompt": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "AudioTranscriptionResponse": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        }
+      },
+      "SpeechRequest": {
+        "type": "object",
+        "required": [
+          "model",
+          "input",
+          "voice"
+        ],
+        "properties": {
+          "model": {
+            "type": "string",
+            "example": "tts-1"
+          },
+          "input": {
+            "type": "string",
+            "description": "Văn bản cần chuyển đổi",
+            "maxLength": 4096
+          },
+          "voice": {
+            "type": "string",
+            "enum": [
+              "alloy",
+              "echo",
+              "fable",
+              "onyx",
+              "nova",
+              "shimmer"
+            ]
+          },
+          "response_format": {
+            "type": "string",
+            "enum": [
+              "mp3",
+              "opus",
+              "aac",
+              "flac",
+              "wav",
+              "pcm"
+            ],
+            "default": "mp3"
+          },
+          "speed": {
+            "type": "number",
+            "minimum": 0.25,
+            "maximum": 4,
+            "default": 1
+          }
+        }
+      },
+      "RerankRequest": {
+        "type": "object",
+        "required": [
+          "model",
+          "query",
+          "documents"
+        ],
+        "properties": {
+          "model": {
+            "type": "string",
+            "example": "rerank-english-v2.0"
+          },
+          "query": {
+            "type": "string",
+            "description": "Văn bản truy vấn"
+          },
+          "documents": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object",
+                  "properties": {}
+                }
+              ]
+            },
+            "description": "Danh sách các tài liệu cần sắp xếp lại"
+          },
+          "top_n": {
+            "type": "integer",
+            "description": "Trả về N kết quả đầu tiên"
+          },
+          "return_documents": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "RerankResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "index": {
+                  "type": "integer"
+                },
+                "relevance_score": {
+                  "type": "number"
+                },
+                "document": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {}
+          }
+        }
+      },
+      "ModerationRequest": {
+        "type": "object",
+        "required": [
+          "input"
+        ],
+        "properties": {
+          "input": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "model": {
+            "type": "string",
+            "example": "text-moderation-latest"
+          }
+        }
+      },
+      "ModerationResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "flagged": {
+                  "type": "boolean"
+                },
+                "categories": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "category_scores": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            }
+          }
+        }
+      },
+      "GeminiResponse": {
+        "type": "object",
+        "properties": {
+          "candidates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "role": {
+                      "type": "string"
+                    },
+                    "parts": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {}
+                      }
+                    }
+                  }
+                },
+                "finishReason": {
+                  "type": "string"
+                },
+                "safetyRatings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {}
+                  }
+                }
+              }
+            }
+          },
+          "usageMetadata": {
+            "type": "object",
+            "properties": {
+              "promptTokenCount": {
+                "type": "integer"
+              },
+              "candidatesTokenCount": {
+                "type": "integer"
+              },
+              "totalTokenCount": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      },
+      "VideoRequest": {
+        "type": "object",
+        "description": "Yêu cầu tạo video",
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "ID Mô hình/Phong cách",
+            "example": "kling-v1"
+          },
+          "prompt": {
+            "type": "string",
+            "description": "Lời nhắc mô tả văn bản",
+            "example": "宇航员站起身走了"
+          },
+          "image": {
+            "type": "string",
+            "description": "Đầu vào hình ảnh (URL hoặc Base64)",
+            "example": "https://example.com/image.jpg"
+          },
+          "duration": {
+            "type": "number",
+            "description": "Thời lượng video (giây)",
+            "example": 5
+          },
+          "width": {
+            "type": "integer",
+            "description": "Chiều rộng video",
+            "example": 1280
+          },
+          "height": {
+            "type": "integer",
+            "description": "Chiều cao video",
+            "example": 720
+          },
+          "fps": {
+            "type": "integer",
+            "description": "Tốc độ khung hình video",
+            "example": 30
+          },
+          "seed": {
+            "type": "integer",
+            "description": "Seed ngẫu nhiên",
+            "example": 20231234
+          },
+          "n": {
+            "type": "integer",
+            "description": "Số lượng video đã tạo",
+            "example": 1
+          },
+          "response_format": {
+            "type": "string",
+            "description": "Định dạng phản hồi",
+            "example": "url"
+          },
+          "user": {
+            "type": "string",
+            "description": "ID người dùng",
+            "example": "user-1234"
+          },
+          "metadata": {
+            "type": "object",
+            "description": "Tham số mở rộng (như negative_prompt, style, quality_level, v.v.)",
+            "additionalProperties": true,
+            "properties": {}
+          }
+        }
+      },
+      "VideoResponse": {
+        "type": "object",
+        "description": "Phản hồi gửi nhiệm vụ tạo video",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "description": "ID nhiệm vụ",
+            "example": "abcd1234efgh"
+          },
+          "status": {
+            "type": "string",
+            "description": "Trạng thái nhiệm vụ",
+            "example": "queued"
+          }
+        }
+      },
+      "VideoTaskResponse": {
+        "type": "object",
+        "description": "Phản hồi truy vấn trạng thái tác vụ video",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "description": "ID nhiệm vụ",
+            "example": "abcd1234efgh"
+          },
+          "status": {
+            "type": "string",
+            "description": "Trạng thái nhiệm vụ",
+            "enum": [
+              "queued",
+              "in_progress",
+              "completed",
+              "failed"
+            ],
+            "example": "completed"
+          },
+          "url": {
+            "type": "string",
+            "description": "URL tài nguyên video (khi thành công)",
+            "example": "https://example.com/video.mp4"
+          },
+          "format": {
+            "type": "string",
+            "description": "Định dạng video",
+            "example": "mp4"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/VideoTaskMetadata"
+          },
+          "error": {
+            "$ref": "#/components/schemas/VideoTaskError"
+          }
+        }
+      },
+      "VideoTaskMetadata": {
+        "type": "object",
+        "description": "Metadata của tác vụ video",
+        "properties": {
+          "duration": {
+            "type": "number",
+            "description": "Thời lượng video thực tế được tạo",
+            "example": 5
+          },
+          "fps": {
+            "type": "integer",
+            "description": "Tốc độ khung hình thực tế",
+            "example": 30
+          },
+          "width": {
+            "type": "integer",
+            "description": "Chiều rộng thực tế",
+            "example": 1280
+          },
+          "height": {
+            "type": "integer",
+            "description": "Chiều cao thực tế",
+            "example": 720
+          },
+          "seed": {
+            "type": "integer",
+            "description": "Seed ngẫu nhiên được sử dụng",
+            "example": 20231234
+          }
+        }
+      },
+      "VideoTaskError": {
+        "type": "object",
+        "description": "Thông báo lỗi tác vụ video",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "Mã lỗi"
+          },
+          "message": {
+            "type": "string",
+            "description": "Thông báo lỗi"
+          }
+        }
+      },
+      "OpenAIVideoError": {
+        "type": "object",
+        "description": "Thông tin lỗi video OpenAI",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "Thông báo lỗi"
+          },
+          "code": {
+            "type": "string",
+            "description": "Mã lỗi"
+          }
+        }
+      }
+    },
+    "responses": {},
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Sử dụng xác thực Bearer Token.\nĐịnh dạng: `Authorization: Bearer sk-xxxxxx`"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.newapi.si",
+      "description": "NewAPIs"
+    }
+  ],
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ]
+}

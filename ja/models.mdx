@@ -1,0 +1,19 @@
+---
+title: "モデルとプロトコル"
+description: "アカウントで利用可能なモデルと API プロトコルに応じて、呼び出し方法を選択します。"
+---
+
+`GET /v1/models` を使用して、現在のキーから参照できるモデルを確認してください。モデルが一覧に表示されていても、すべてのAPIに対応しているとは限りません。モデルの機能とチャネル設定も併せて確認してください。
+
+| 用途 | 主なAPI |
+| --- | --- |
+| チャットとマルチモーダル入力 | `/v1/chat/completions` |
+| Responses プロトコル | `/v1/responses` |
+| Claude Messages プロトコル | `/v1/messages` |
+| Gemini コンテンツ生成 | `/v1beta/models/{model}:generateContent` |
+| 画像生成と編集 | `/v1/images/generations`、`/v1/images/edits` |
+| 音声とオーディオ | `/v1/audio/speech`、`/v1/audio/transcriptions` |
+| テキスト埋め込みと再ランキング | `/v1/embeddings`、`/v1/rerank` |
+| 動画生成 | API リファレンスで対応する動画プロトコルを確認してください |
+
+グループ名や表示ラベルをモデル ID に追加しないでください。料金と課金方法については、[料金ページ](https://www.newapi.si/pricing)とコンソールの呼び出し履歴を確認してください。

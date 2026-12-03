@@ -1,0 +1,15 @@
+---
+title: "Dépannage"
+description: "Identifiez les problèmes liés à l’authentification, aux autorisations des modèles, aux paramètres de requête et à l’état du service."
+---
+
+| Code d’état | Points à vérifier |
+| --- | --- |
+| 400 | Vérifiez le format de la requête, le nom du modèle, les champs obligatoires et les paramètres pris en charge par le modèle. |
+| 401 | Vérifiez que la clé est correcte et valide, ainsi que le format de l’en-tête de requête Authorization. |
+| 403 | Vérifiez le compte, le groupe, les autorisations de la clé et les restrictions d’accès. |
+| 404 | Vérifiez Base URL et le chemin de l’interface. Évitez d’ajouter `/v1` une deuxième fois. |
+| 429 | Vérifiez le solde, les quotas et les informations de limitation de débit. Réduisez le nombre de requêtes simultanées si nécessaire et réessayez après un délai. |
+| 500 / 502 / 503 | Conservez l’identifiant de requête présent dans la réponse, réessayez plus tard et vérifiez l’état du service et du canal. |
+
+Pour connaître la cause précise, fiez-vous aux informations `error` contenues dans le corps de la réponse. Lorsque vous signalez un problème, indiquez l’heure, le modèle, le chemin de l’interface, le code d’état et l’identifiant de requête. Masquez les clés et les données sensibles.

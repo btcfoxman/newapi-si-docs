@@ -1,0 +1,19 @@
+---
+title: "Models and Protocols"
+description: "Choose how to make calls based on the models available to your account and the API protocol."
+---
+
+Use `GET /v1/models` to query the models visible to the current key. A model appearing in the list does not mean it supports every API; check the model's capabilities and the channel configuration as well.
+
+| Use Case | Common APIs |
+| --- | --- |
+| Chat and multimodal input | `/v1/chat/completions` |
+| Responses protocol | `/v1/responses` |
+| Claude Messages protocol | `/v1/messages` |
+| Gemini content generation | `/v1beta/models/{model}:generateContent` |
+| Image generation and editing | `/v1/images/generations`, `/v1/images/edits` |
+| Speech and audio | `/v1/audio/speech`, `/v1/audio/transcriptions` |
+| Text embeddings and reranking | `/v1/embeddings`, `/v1/rerank` |
+| Video generation | See the corresponding video protocol in the API reference |
+
+Do not append group names or display labels to the model ID. For pricing and billing, see the [pricing page](https://www.newapi.si/pricing) and the call records in the console.

@@ -1,0 +1,53 @@
+---
+title: "Bắt đầu nhanh"
+description: "Tạo khóa API và gửi yêu cầu mô hình đầu tiên."
+---
+
+## 1. Tạo khóa
+
+Đăng nhập vào [bảng điều khiển [NewAPIs](https://www.newapi.si/dashboard/overview) và tạo khóa trên trang khóa API. Kiểm tra số dư tài khoản, nhóm và quyền truy cập mô hình của khóa.
+
+Đặt biến môi trường trong môi trường phát triển của bạn. Không ghi khóa thật vào mã nguồn.
+
+```bash
+export NEWAPIS_API_KEY="YOUR_API_KEY"
+```
+
+## 2. Truy vấn các mô hình hiện có
+
+```bash
+curl https://api.newapi.si/v1/models \
+  -H "Authorization: Bearer $NEWAPIS_API_KEY"
+```
+
+Chọn một mô hình hỗ trợ trò chuyện từ kết quả trả về, rồi thay `YOUR_MODEL_ID` bên dưới bằng ID đầy đủ của mô hình đó. Nếu danh sách trống, trước tiên hãy xác nhận quyền của tài khoản và các kênh hiện có trên nền tảng.
+
+## 3. Gửi yêu cầu trò chuyện
+
+```bash
+curl https://api.newapi.si/v1/chat/completions \
+  -H "Authorization: Bearer $NEWAPIS_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"YOUR_MODEL_ID","messages":[{"role":"user","content":"Hello!"}]}'
+```
+
+## Sử dụng SDK Python
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.environ["NEWAPIS_API_KEY"],
+    base_url="https://api.newapi.si/v1",
+)
+response = client.chat.completions.create(
+    model="YOUR_MODEL_ID",
+    messages=[{"role": "user", "content": "Hello!"}],
+)
+print(response.choices[0].message.content)
+```
+
+Hãy cài đặt OpenAI Python SDK trong môi trường phát triển. Base URL của SDK chỉ bao gồm `/v1` một lần; khi gọi trực tiếp HTTP, hãy dùng đường dẫn giao diện đầy đủ.
+
+Tiếp theo, hãy đọc [quy ước giao diện](/vi/base-spec), [bảo mật khóa](/vi/security) và [khắc phục sự cố](/vi/error-codes).

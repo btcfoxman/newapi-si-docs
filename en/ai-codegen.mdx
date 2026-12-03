@@ -1,0 +1,14 @@
+---
+title: "AI-Assisted Integration"
+description: "Give the API documentation to your coding assistant to generate code tailored to your project."
+---
+
+Use the copy function on the API page to provide the documentation and the following requirements to your coding assistant:
+
+- Use `https://api.newapi.si` and preserve the API paths in the documentation.
+- Read the API key from an environment variable.
+- Use a model ID that is available to your account.
+- Set reasonable timeouts and handle error responses and streaming output.
+- Redact keys in logs; avoid unlimited retries.
+
+After generating the code, check the request URL, authentication method, and request body, then validate with a small number of requests. Do not send real keys to your coding assistant.

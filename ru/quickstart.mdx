@@ -1,0 +1,53 @@
+---
+title: "Быстрый старт"
+description: "Создайте ключ API и отправьте первый запрос к модели."
+---
+
+## 1. Создание ключа
+
+Войдите в [консоль NewAPIs](https://www.newapi.si/dashboard/overview) и создайте ключ на странице ключей API. Проверьте баланс учетной записи, группу и разрешения ключа на доступ к моделям.
+
+Настройте переменную среды в своей среде разработки. Не записывайте настоящий ключ в исходный код.
+
+```bash
+export NEWAPIS_API_KEY="YOUR_API_KEY"
+```
+
+## 2. Получение списка доступных моделей
+
+```bash
+curl https://api.newapi.si/v1/models \
+  -H "Authorization: Bearer $NEWAPIS_API_KEY"
+```
+
+Выберите в ответе модель с поддержкой чата и замените приведенное ниже значение `YOUR_MODEL_ID` на ее полный ID. Если список пуст, сначала проверьте разрешения учетной записи и доступные на платформе каналы.
+
+## 3. Отправка запроса чата
+
+```bash
+curl https://api.newapi.si/v1/chat/completions \
+  -H "Authorization: Bearer $NEWAPIS_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"YOUR_MODEL_ID","messages":[{"role":"user","content":"Hello!"}]}'
+```
+
+## Использование Python SDK
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.environ["NEWAPIS_API_KEY"],
+    base_url="https://api.newapi.si/v1",
+)
+response = client.chat.completions.create(
+    model="YOUR_MODEL_ID",
+    messages=[{"role": "user", "content": "Hello!"}],
+)
+print(response.choices[0].message.content)
+```
+
+Установите OpenAI Python SDK в среде разработки. Base URL в SDK содержит `/v1` только один раз; при прямом вызове HTTP используйте полный путь интерфейса.
+
+Затем ознакомьтесь с разделами [Соглашения об интерфейсах](/ru/base-spec), [Безопасность ключей](/ru/security) и [Устранение ошибок](/ru/error-codes).

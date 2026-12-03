@@ -1,0 +1,53 @@
+---
+title: "Démarrage rapide"
+description: "Créez une clé API et envoyez votre première requête à un modèle."
+---
+
+## 1. Créer une clé
+
+Connectez-vous à la [console NewAPIs](https://www.newapi.si/dashboard/overview) et créez une clé sur la page des clés API. Vérifiez le solde du compte, le groupe et les autorisations d’accès aux modèles associées à la clé.
+
+Définissez une variable d’environnement dans votre environnement de développement. N’inscrivez pas de clé réelle dans le code source.
+
+```bash
+export NEWAPIS_API_KEY="YOUR_API_KEY"
+```
+
+## 2. Rechercher les modèles disponibles
+
+```bash
+curl https://api.newapi.si/v1/models \
+  -H "Authorization: Bearer $NEWAPIS_API_KEY"
+```
+
+Dans les résultats, choisissez un modèle compatible avec le chat et remplacez `YOUR_MODEL_ID` ci-dessous par son ID complet. Si la liste est vide, vérifiez d’abord les autorisations de votre compte et les canaux disponibles sur la plateforme.
+
+## 3. Envoyer une requête de chat
+
+```bash
+curl https://api.newapi.si/v1/chat/completions \
+  -H "Authorization: Bearer $NEWAPIS_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"YOUR_MODEL_ID","messages":[{"role":"user","content":"Hello!"}]}'
+```
+
+## Utiliser le SDK Python
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.environ["NEWAPIS_API_KEY"],
+    base_url="https://api.newapi.si/v1",
+)
+response = client.chat.completions.create(
+    model="YOUR_MODEL_ID",
+    messages=[{"role": "user", "content": "Hello!"}],
+)
+print(response.choices[0].message.content)
+```
+
+Installez le SDK Python OpenAI dans votre environnement de développement. Le Base URL de SDK ne contient qu’une seule fois `/v1` ; pour appeler directement HTTP, utilisez le chemin complet de l’interface.
+
+Ensuite, consultez les [conventions d’interface](/fr/base-spec), la [sécurité des clés](/fr/security) et le [dépannage des erreurs](/fr/error-codes).

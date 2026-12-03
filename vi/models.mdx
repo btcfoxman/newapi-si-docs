@@ -1,0 +1,19 @@
+---
+title: "Mô hình và giao thức"
+description: "Chọn cách gọi dựa trên các mô hình khả dụng trong tài khoản và giao thức API."
+---
+
+Sử dụng `GET /v1/models` để truy vấn các mô hình mà khóa hiện tại có thể xem. Việc mô hình xuất hiện trong danh sách không có nghĩa là mô hình đó hỗ trợ mọi giao diện; hãy kiểm tra cả khả năng của mô hình lẫn cấu hình kênh.
+
+| Nhu cầu | Giao diện thường dùng |
+| --- | --- |
+| Trò chuyện và đầu vào đa phương thức | `/v1/chat/completions` |
+| Giao thức Responses | `/v1/responses` |
+| Giao thức Claude Messages | `/v1/messages` |
+| Tạo nội dung Gemini | `/v1beta/models/{model}:generateContent` |
+| Tạo và chỉnh sửa hình ảnh | `/v1/images/generations`、`/v1/images/edits` |
+| Giọng nói và âm thanh | `/v1/audio/speech`、`/v1/audio/transcriptions` |
+| Vector văn bản và xếp hạng lại | `/v1/embeddings`、`/v1/rerank` |
+| Tạo video | Xem giao thức video tương ứng trong tài liệu tham khảo API |
+
+Không thêm tên nhóm hoặc nhãn hiển thị vào ID mô hình. Xem [trang giá](https://www.newapi.si/pricing) và nhật ký lệnh gọi trong bảng điều khiển để biết giá và cách tính phí.

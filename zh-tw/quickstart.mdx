@@ -1,0 +1,53 @@
+---
+title: "快速上手"
+description: "建立 API 金鑰並送出第一次模型請求。"
+---
+
+## 1. 建立金鑰
+
+登入 [NewAPIs 控制台](https://www.newapi.si/dashboard/overview)，在 API 金鑰頁面建立金鑰。確認帳戶餘額、分組和金鑰的模型存取權限。
+
+在你的開發環境中設定環境變數。不要將實際金鑰寫入原始碼。
+
+```bash
+export NEWAPIS_API_KEY="YOUR_API_KEY"
+```
+
+## 2. 查詢可用模型
+
+```bash
+curl https://api.newapi.si/v1/models \
+  -H "Authorization: Bearer $NEWAPIS_API_KEY"
+```
+
+從回傳結果中選擇支援聊天的模型，將下方的 `YOUR_MODEL_ID` 替換為該模型的完整 ID。若清單為空，請先確認帳戶權限與平台可用渠道。
+
+## 3. 傳送聊天請求
+
+```bash
+curl https://api.newapi.si/v1/chat/completions \
+  -H "Authorization: Bearer $NEWAPIS_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"YOUR_MODEL_ID","messages":[{"role":"user","content":"Hello!"}]}'
+```
+
+## 使用 Python SDK
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.environ["NEWAPIS_API_KEY"],
+    base_url="https://api.newapi.si/v1",
+)
+response = client.chat.completions.create(
+    model="YOUR_MODEL_ID",
+    messages=[{"role": "user", "content": "Hello!"}],
+)
+print(response.choices[0].message.content)
+```
+
+請在開發環境中安裝 OpenAI Python SDK。SDK 的 Base URL 只包含一次 `/v1`；直接呼叫 HTTP 時，請使用完整介面路徑。
+
+接著閱讀[介面約定](/zh-tw/base-spec)、[金鑰安全](/zh-tw/security)和[錯誤排查](/zh-tw/error-codes)。

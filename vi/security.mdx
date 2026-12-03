@@ -1,0 +1,14 @@
+---
+title: "Bảo mật khóa"
+description: "Bảo vệ khóa API và kiểm soát quyền gọi API của ứng dụng."
+---
+
+Truyền khóa qua `Authorization: Bearer YOUR_API_KEY`. Chỉ sử dụng HTTPS.
+
+- Lưu khóa trong biến môi trường phía máy chủ hoặc dịch vụ quản lý khóa.
+- Tạo khóa riêng cho từng ứng dụng, đồng thời thiết lập hạn mức, thời hạn và quyền truy cập mô hình phù hợp.
+- Không đưa khóa vào JavaScript phía máy khách, kho lưu trữ công khai, ảnh chụp màn hình hoặc liên kết chia sẻ.
+- Nếu khóa bị lộ, hãy thu hồi khóa ngay trong bảng điều khiển, sau đó tạo khóa mới và kiểm tra nhật ký sử dụng.
+- Ẩn tiêu đề yêu cầu Authorization và thông tin cá nhân trong nội dung yêu cầu khỏi nhật ký.
+
+Tính năng gỡ lỗi tương tác trong tài liệu sẽ sử dụng khóa bạn chủ động nhập. Chỉ sử dụng trên thiết bị đáng tin cậy và xóa khóa sau khi gỡ lỗi xong.

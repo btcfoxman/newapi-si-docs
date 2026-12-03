@@ -1,72 +1,1242 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "NewAPIs",
+  "description": "NewAPIs API documentation",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#6d28d9",
+    "light": "#f5f3ff",
+    "dark": "#2e1065"
   },
-  "favicon": "/favicon.svg",
-  "navigation": {
-    "pages": [
-      {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
-        ]
-      }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
+  "favicon": {
+    "light": "/public/assets/logo.webp",
+    "dark": "/public/assets/logo.webp"
   },
   "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    "light": "/public/assets/logo.webp",
+    "dark": "/public/assets/logo.webp"
   },
-  "navbar": {
-    "links": [
+  "navigation": {
+    "languages": [
       {
-        "label": "Support",
-        "href": "mailto:support@mintlify.com"
+        "language": "cn",
+        "tabs": [
+          {
+            "tab": "API 参考",
+            "groups": [
+              {
+                "group": "概览",
+                "pages": [
+                  "api-reference/cn/conventions"
+                ]
+              },
+              {
+                "group": "Claude格式(Messages)",
+                "pages": [
+                  "api-reference/cn/claude格式messages/claude-聊天"
+                ]
+              },
+              {
+                "group": "Gemini格式",
+                "pages": [
+                  "api-reference/cn/gemini格式/gemini-嵌入embeddings",
+                  "api-reference/cn/gemini格式/gemini-内容生成"
+                ]
+              },
+              {
+                "group": "Moderations",
+                "pages": [
+                  "api-reference/cn/moderations/内容审核"
+                ]
+              },
+              {
+                "group": "OpenAI格式(Chat)",
+                "pages": [
+                  "api-reference/cn/openai格式chat/创建聊天对话"
+                ]
+              },
+              {
+                "group": "OpenAI格式(Embeddings)",
+                "pages": [
+                  "api-reference/cn/openai格式embeddings/创建文本嵌入"
+                ]
+              },
+              {
+                "group": "OpenAI格式(Responses)",
+                "pages": [
+                  "api-reference/cn/openai格式responses/创建响应",
+                  "api-reference/cn/openai格式responses/压缩对话-openai-responses-api"
+                ]
+              },
+              {
+                "group": "OpenAI音频(Audio)",
+                "pages": [
+                  "api-reference/cn/openai音频audio/文本转语音",
+                  "api-reference/cn/openai音频audio/音频转录",
+                  "api-reference/cn/openai音频audio/音频翻译"
+                ]
+              },
+              {
+                "group": "Realtime",
+                "pages": [
+                  "api-reference/cn/realtime/实时-websocket-连接"
+                ]
+              },
+              {
+                "group": "图像",
+                "pages": [
+                  "api-reference/cn/图像/编辑图像",
+                  "api-reference/cn/图像/生成图像"
+                ]
+              },
+              {
+                "group": "文本补全(Completions)",
+                "pages": [
+                  "api-reference/cn/文本补全completions/创建文本补全"
+                ]
+              },
+              {
+                "group": "获取模型列表",
+                "pages": [
+                  "api-reference/cn/获取模型列表/获取模型列表",
+                  "api-reference/cn/获取模型列表/gemini格式获取"
+                ]
+              },
+              {
+                "group": "视频生成",
+                "pages": [
+                  "api-reference/cn/视频生成/创建视频生成任务",
+                  "api-reference/cn/视频生成/获取视频生成任务状态"
+                ]
+              },
+              {
+                "group": "视频生成/Kling格式",
+                "pages": [
+                  "api-reference/cn/视频生成kling格式/kling图生视频",
+                  "api-reference/cn/视频生成kling格式/获取kling图生视频任务状态",
+                  "api-reference/cn/视频生成kling格式/kling文生视频",
+                  "api-reference/cn/视频生成kling格式/获取kling文生视频任务状态"
+                ]
+              },
+              {
+                "group": "视频生成/Sora兼容格式",
+                "pages": [
+                  "api-reference/cn/视频生成sora兼容格式/创建视频",
+                  "api-reference/cn/视频生成sora兼容格式/获取视频任务状态",
+                  "api-reference/cn/视频生成sora兼容格式/获取视频内容"
+                ]
+              },
+              {
+                "group": "视频生成/即梦格式",
+                "pages": [
+                  "api-reference/cn/视频生成-即梦格式/即梦视频生成"
+                ]
+              },
+              {
+                "group": "重排序(Rerank)",
+                "pages": [
+                  "api-reference/cn/重排序rerank/文档重排序"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "开发文档",
+            "groups": [
+              {
+                "group": "快速开始",
+                "pages": [
+                  "cn/overview",
+                  "cn/quickstart",
+                  "cn/security"
+                ]
+              },
+              {
+                "group": "开发指南",
+                "pages": [
+                  "cn/base-spec",
+                  "cn/error-codes",
+                  "cn/models"
+                ]
+              },
+              {
+                "group": "使用帮助",
+                "pages": [
+                  "cn/online-debug",
+                  "cn/ai-codegen"
+                ]
+              }
+            ]
+          }
+        ],
+        "navbar": {
+          "links": [
+            {
+              "label": "支持",
+              "href": "https://www.newapi.si/about"
+            },
+            {
+              "label": "价格",
+              "href": "https://www.newapi.si/pricing"
+            }
+          ],
+          "primary": {
+            "type": "button",
+            "label": "控制台",
+            "href": "https://www.newapi.si/dashboard/overview"
+          }
+        },
+        "footer": {
+          "socials": {}
+        }
+      },
+      {
+        "language": "en",
+        "tabs": [
+          {
+            "tab": "API Reference",
+            "groups": [
+              {
+                "group": "Overview",
+                "pages": [
+                  "api-reference/en/conventions"
+                ]
+              },
+              {
+                "group": "Claude format (Messages)",
+                "pages": [
+                  "api-reference/en/claude-format-messages/claude-chat"
+                ]
+              },
+              {
+                "group": "Gemini format",
+                "pages": [
+                  "api-reference/en/gemini-format/gemini-embeddings",
+                  "api-reference/en/gemini-format/gemini-content-generation"
+                ]
+              },
+              {
+                "group": "Images",
+                "pages": [
+                  "api-reference/en/images/edit-images",
+                  "api-reference/en/images/generate-images"
+                ]
+              },
+              {
+                "group": "List models",
+                "pages": [
+                  "api-reference/en/list-models/list-models",
+                  "api-reference/en/list-models/get-gemini-format"
+                ]
+              },
+              {
+                "group": "Moderations",
+                "pages": [
+                  "api-reference/en/moderations/content-moderation"
+                ]
+              },
+              {
+                "group": "OpenAI Audio",
+                "pages": [
+                  "api-reference/en/openai-audio/text-to-speech",
+                  "api-reference/en/openai-audio/audio-transcription",
+                  "api-reference/en/openai-audio/audio-translation"
+                ]
+              },
+              {
+                "group": "OpenAI format (Chat)",
+                "pages": [
+                  "api-reference/en/openai-format-chat/create-chat-session"
+                ]
+              },
+              {
+                "group": "OpenAI format (Embeddings)",
+                "pages": [
+                  "api-reference/en/openai-format-embeddings/create-text-embeddings"
+                ]
+              },
+              {
+                "group": "OpenAI format (Responses)",
+                "pages": [
+                  "api-reference/en/openai-format-responses/create-a-response-openai-responses-api",
+                  "api-reference/en/openai-format-responses/compact-a-conversation-openai-responses-api"
+                ]
+              },
+              {
+                "group": "Realtime",
+                "pages": [
+                  "api-reference/en/realtime/real-time-websocket-connection"
+                ]
+              },
+              {
+                "group": "Reranking (Rerank)",
+                "pages": [
+                  "api-reference/en/reranking-rerank/document-reranking"
+                ]
+              },
+              {
+                "group": "Text completions (Completions)",
+                "pages": [
+                  "api-reference/en/text-completions-completions/create-a-text-completion"
+                ]
+              },
+              {
+                "group": "Video generation",
+                "pages": [
+                  "api-reference/en/video-generation/create-a-video-generation-task",
+                  "api-reference/en/video-generation/get-the-status-of-a-video-generation-task"
+                ]
+              },
+              {
+                "group": "Video generation/Jimeng format",
+                "pages": [
+                  "api-reference/en/video-generation-jimeng-format/jimeng-video-generation"
+                ]
+              },
+              {
+                "group": "Video generation/Kling format",
+                "pages": [
+                  "api-reference/en/video-generation-kling-format/create-kling-image-to-video",
+                  "api-reference/en/video-generation-kling-format/get-the-status-of-a-kling-image-to-video-task",
+                  "api-reference/en/video-generation-kling-format/create-kling-text-to-video",
+                  "api-reference/en/video-generation-kling-format/get-the-status-of-a-kling-text-to-video-task"
+                ]
+              },
+              {
+                "group": "Video generation/Sora-compatible format",
+                "pages": [
+                  "api-reference/en/video-generation-sora-compatible-format/create-video",
+                  "api-reference/en/video-generation-sora-compatible-format/get-video-task-status",
+                  "api-reference/en/video-generation-sora-compatible-format/get-video-content"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Guides",
+            "groups": [
+              {
+                "group": "Getting Started",
+                "pages": [
+                  "en/overview",
+                  "en/quickstart",
+                  "en/security"
+                ]
+              },
+              {
+                "group": "Developer Guide",
+                "pages": [
+                  "en/base-spec",
+                  "en/error-codes",
+                  "en/models"
+                ]
+              },
+              {
+                "group": "Usage Tips",
+                "pages": [
+                  "en/online-debug",
+                  "en/ai-codegen"
+                ]
+              }
+            ]
+          }
+        ],
+        "navbar": {
+          "links": [
+            {
+              "label": "Support",
+              "href": "https://www.newapi.si/about"
+            },
+            {
+              "label": "Pricing",
+              "href": "https://www.newapi.si/pricing"
+            }
+          ],
+          "primary": {
+            "type": "button",
+            "label": "Console",
+            "href": "https://www.newapi.si/dashboard/overview"
+          }
+        },
+        "footer": {
+          "socials": {}
+        }
+      },
+      {
+        "language": "zh-Hant",
+        "tabs": [
+          {
+            "tab": "API 參考",
+            "groups": [
+              {
+                "group": "概覽",
+                "pages": [
+                  "api-reference/zh-tw/conventions"
+                ]
+              },
+              {
+                "group": "Claude 格式（Messages）",
+                "pages": [
+                  "api-reference/zh-tw/claude-格式（messages）/claude-聊天"
+                ]
+              },
+              {
+                "group": "Gemini 格式",
+                "pages": [
+                  "api-reference/zh-tw/gemini-格式/gemini-嵌入（embeddings）",
+                  "api-reference/zh-tw/gemini-格式/gemini-內容生成"
+                ]
+              },
+              {
+                "group": "Moderations",
+                "pages": [
+                  "api-reference/zh-tw/moderations/內容審核"
+                ]
+              },
+              {
+                "group": "OpenAI 格式（Chat）",
+                "pages": [
+                  "api-reference/zh-tw/openai-格式（chat）/建立聊天對話"
+                ]
+              },
+              {
+                "group": "OpenAI 格式（Embeddings）",
+                "pages": [
+                  "api-reference/zh-tw/openai-格式（embeddings）/建立文字嵌入"
+                ]
+              },
+              {
+                "group": "OpenAI 格式（Responses）",
+                "pages": [
+                  "api-reference/zh-tw/openai-格式（responses）/建立回應（openai-responses-api）",
+                  "api-reference/zh-tw/openai-格式（responses）/壓縮對話（openai-responses-api）"
+                ]
+              },
+              {
+                "group": "OpenAI 音訊（Audio）",
+                "pages": [
+                  "api-reference/zh-tw/openai-音訊（audio）/文字轉語音",
+                  "api-reference/zh-tw/openai-音訊（audio）/音訊轉錄",
+                  "api-reference/zh-tw/openai-音訊（audio）/音訊翻譯"
+                ]
+              },
+              {
+                "group": "Realtime",
+                "pages": [
+                  "api-reference/zh-tw/realtime/即時-websocket-連線"
+                ]
+              },
+              {
+                "group": "圖像",
+                "pages": [
+                  "api-reference/zh-tw/圖像/編輯圖像",
+                  "api-reference/zh-tw/圖像/生成圖像"
+                ]
+              },
+              {
+                "group": "影片生成",
+                "pages": [
+                  "api-reference/zh-tw/影片生成/建立影片生成任務",
+                  "api-reference/zh-tw/影片生成/取得影片生成任務狀態"
+                ]
+              },
+              {
+                "group": "影片生成/Kling 格式",
+                "pages": [
+                  "api-reference/zh-tw/影片生成-kling-格式/kling-圖片生成影片",
+                  "api-reference/zh-tw/影片生成-kling-格式/取得-kling-圖片生成影片任務狀態",
+                  "api-reference/zh-tw/影片生成-kling-格式/kling-文字生成影片",
+                  "api-reference/zh-tw/影片生成-kling-格式/取得-kling-文字生成影片任務狀態"
+                ]
+              },
+              {
+                "group": "影片生成/Sora 相容格式",
+                "pages": [
+                  "api-reference/zh-tw/影片生成-sora-相容格式/建立影片",
+                  "api-reference/zh-tw/影片生成-sora-相容格式/取得影片任務狀態",
+                  "api-reference/zh-tw/影片生成-sora-相容格式/獲取影片內容"
+                ]
+              },
+              {
+                "group": "影片生成/即夢格式",
+                "pages": [
+                  "api-reference/zh-tw/影片生成-即夢格式/即夢影片生成"
+                ]
+              },
+              {
+                "group": "文字補全（Completions）",
+                "pages": [
+                  "api-reference/zh-tw/文字補全（completions）/建立文字補全"
+                ]
+              },
+              {
+                "group": "獲取模型列表",
+                "pages": [
+                  "api-reference/zh-tw/獲取模型列表/獲取模型列表",
+                  "api-reference/zh-tw/獲取模型列表/取得-gemini-格式"
+                ]
+              },
+              {
+                "group": "重新排序（Rerank）",
+                "pages": [
+                  "api-reference/zh-tw/重新排序（rerank）/文件重新排序"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "開發文檔",
+            "groups": [
+              {
+                "group": "快速開始",
+                "pages": [
+                  "zh-tw/overview",
+                  "zh-tw/quickstart",
+                  "zh-tw/security"
+                ]
+              },
+              {
+                "group": "開發指南",
+                "pages": [
+                  "zh-tw/base-spec",
+                  "zh-tw/error-codes",
+                  "zh-tw/models"
+                ]
+              },
+              {
+                "group": "使用說明",
+                "pages": [
+                  "zh-tw/online-debug",
+                  "zh-tw/ai-codegen"
+                ]
+              }
+            ]
+          }
+        ],
+        "navbar": {
+          "links": [
+            {
+              "label": "支援",
+              "href": "https://www.newapi.si/about"
+            },
+            {
+              "label": "價格",
+              "href": "https://www.newapi.si/pricing"
+            }
+          ],
+          "primary": {
+            "type": "button",
+            "label": "控制台",
+            "href": "https://www.newapi.si/dashboard/overview"
+          }
+        },
+        "footer": {
+          "socials": {}
+        }
+      },
+      {
+        "language": "fr",
+        "tabs": [
+          {
+            "tab": "Référence API",
+            "groups": [
+              {
+                "group": "Aperçu",
+                "pages": [
+                  "api-reference/fr/conventions"
+                ]
+              },
+              {
+                "group": "Audio OpenAI (Audio)",
+                "pages": [
+                  "api-reference/fr/audio-openai-audio/synthèse-vocale",
+                  "api-reference/fr/audio-openai-audio/transcription-audio",
+                  "api-reference/fr/audio-openai-audio/traduction-audio"
+                ]
+              },
+              {
+                "group": "Complétions de texte (Completions)",
+                "pages": [
+                  "api-reference/fr/complétions-de-texte-completions/créer-une-complétion-de-texte"
+                ]
+              },
+              {
+                "group": "Format Claude (Messages)",
+                "pages": [
+                  "api-reference/fr/format-claude-messages/chat-claude"
+                ]
+              },
+              {
+                "group": "Format Gemini",
+                "pages": [
+                  "api-reference/fr/format-gemini/embeddings-gemini",
+                  "api-reference/fr/format-gemini/génération-de-contenu-gemini"
+                ]
+              },
+              {
+                "group": "Format OpenAI (Chat)",
+                "pages": [
+                  "api-reference/fr/format-openai-chat/créer-une-conversation-de-chat"
+                ]
+              },
+              {
+                "group": "Format OpenAI (Embeddings)",
+                "pages": [
+                  "api-reference/fr/format-openai-embeddings/créer-des-embeddings-de-texte"
+                ]
+              },
+              {
+                "group": "Format OpenAI (Responses)",
+                "pages": [
+                  "api-reference/fr/format-openai-responses/créer-une-réponse-openai-responses-api",
+                  "api-reference/fr/format-openai-responses/compacter-une-conversation-openai-responses-api"
+                ]
+              },
+              {
+                "group": "Génération de vidéos",
+                "pages": [
+                  "api-reference/fr/génération-de-vidéos/créer-une-tâche-de-génération-vidéo",
+                  "api-reference/fr/génération-de-vidéos/obtenir-l’état-d’une-tâche-de-génération-vidéo"
+                ]
+              },
+              {
+                "group": "Génération de vidéos/format Jimeng",
+                "pages": [
+                  "api-reference/fr/génération-de-vidéos-format-jimeng/génération-vidéo-jimeng"
+                ]
+              },
+              {
+                "group": "Génération de vidéos/format Kling",
+                "pages": [
+                  "api-reference/fr/génération-de-vidéos-format-kling/génération-de-vidéos-à-partir-d’images-avec-kling",
+                  "api-reference/fr/génération-de-vidéos-format-kling/obtenir-l’état-d’une-tâche-de-génération-de-vidéos-à-partir-d’images-avec-kling",
+                  "api-reference/fr/génération-de-vidéos-format-kling/génération-de-vidéos-à-partir-de-texte-avec-kling",
+                  "api-reference/fr/génération-de-vidéos-format-kling/obtenir-l’état-d’une-tâche-de-génération-de-vidéos-à-partir-de-texte-avec-kling"
+                ]
+              },
+              {
+                "group": "Génération de vidéos/format compatible avec Sora",
+                "pages": [
+                  "api-reference/fr/génération-de-vidéos-format-compatible-avec-sora/créer-une-vidéo",
+                  "api-reference/fr/génération-de-vidéos-format-compatible-avec-sora/obtenir-le-statut-de-la-tâche-vidéo",
+                  "api-reference/fr/génération-de-vidéos-format-compatible-avec-sora/obtenir-le-contenu-de-la-vidéo"
+                ]
+              },
+              {
+                "group": "Images",
+                "pages": [
+                  "api-reference/fr/images/modifier-des-images",
+                  "api-reference/fr/images/générer-des-images"
+                ]
+              },
+              {
+                "group": "Moderations",
+                "pages": [
+                  "api-reference/fr/moderations/modération-de-contenu"
+                ]
+              },
+              {
+                "group": "Obtenir la liste des modèles",
+                "pages": [
+                  "api-reference/fr/obtenir-la-liste-des-modèles/obtenir-la-liste-des-modèles",
+                  "api-reference/fr/obtenir-la-liste-des-modèles/obtention-du-format-gemini"
+                ]
+              },
+              {
+                "group": "Realtime",
+                "pages": [
+                  "api-reference/fr/realtime/connexion-websocket-en-temps-réel"
+                ]
+              },
+              {
+                "group": "Réordonnancement (Rerank)",
+                "pages": [
+                  "api-reference/fr/réordonnancement-rerank/reclassement-de-documents"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Guides",
+            "groups": [
+              {
+                "group": "Démarrage",
+                "pages": [
+                  "fr/overview",
+                  "fr/quickstart",
+                  "fr/security"
+                ]
+              },
+              {
+                "group": "Guide développeur",
+                "pages": [
+                  "fr/base-spec",
+                  "fr/error-codes",
+                  "fr/models"
+                ]
+              },
+              {
+                "group": "Aide",
+                "pages": [
+                  "fr/online-debug",
+                  "fr/ai-codegen"
+                ]
+              }
+            ]
+          }
+        ],
+        "navbar": {
+          "links": [
+            {
+              "label": "Support",
+              "href": "https://www.newapi.si/about"
+            },
+            {
+              "label": "Tarifs",
+              "href": "https://www.newapi.si/pricing"
+            }
+          ],
+          "primary": {
+            "type": "button",
+            "label": "Console",
+            "href": "https://www.newapi.si/dashboard/overview"
+          }
+        },
+        "footer": {
+          "socials": {}
+        }
+      },
+      {
+        "language": "ja",
+        "tabs": [
+          {
+            "tab": "API リファレンス",
+            "groups": [
+              {
+                "group": "概要",
+                "pages": [
+                  "api-reference/ja/conventions"
+                ]
+              },
+              {
+                "group": "Claude形式（Messages）",
+                "pages": [
+                  "api-reference/ja/claude形式（messages）/claude-チャット"
+                ]
+              },
+              {
+                "group": "Gemini形式",
+                "pages": [
+                  "api-reference/ja/gemini形式/gemini-埋め込み（embeddings）",
+                  "api-reference/ja/gemini形式/gemini-コンテンツ生成"
+                ]
+              },
+              {
+                "group": "Moderations",
+                "pages": [
+                  "api-reference/ja/moderations/コンテンツモデレーション"
+                ]
+              },
+              {
+                "group": "OpenAI形式（Chat）",
+                "pages": [
+                  "api-reference/ja/openai形式（chat）/チャットセッションの作成"
+                ]
+              },
+              {
+                "group": "OpenAI形式（Embeddings）",
+                "pages": [
+                  "api-reference/ja/openai形式（embeddings）/テキスト埋め込みを作成"
+                ]
+              },
+              {
+                "group": "OpenAI形式（Responses）",
+                "pages": [
+                  "api-reference/ja/openai形式（responses）/レスポンスを作成（openai-responses-api）",
+                  "api-reference/ja/openai形式（responses）/会話を圧縮（openai-responses-api）"
+                ]
+              },
+              {
+                "group": "OpenAI音声（Audio）",
+                "pages": [
+                  "api-reference/ja/openai音声（audio）/テキスト読み上げ",
+                  "api-reference/ja/openai音声（audio）/音声の文字起こし",
+                  "api-reference/ja/openai音声（audio）/音声翻訳"
+                ]
+              },
+              {
+                "group": "Realtime",
+                "pages": [
+                  "api-reference/ja/realtime/リアルタイム-websocket-接続"
+                ]
+              },
+              {
+                "group": "テキスト補完（Completions）",
+                "pages": [
+                  "api-reference/ja/テキスト補完（completions）/テキスト補完を作成"
+                ]
+              },
+              {
+                "group": "モデル一覧の取得",
+                "pages": [
+                  "api-reference/ja/モデル一覧の取得/モデル一覧の取得",
+                  "api-reference/ja/モデル一覧の取得/gemini-形式の取得"
+                ]
+              },
+              {
+                "group": "再ランキング（Rerank）",
+                "pages": [
+                  "api-reference/ja/再ランキング（rerank）/ドキュメントの再ランキング"
+                ]
+              },
+              {
+                "group": "動画生成",
+                "pages": [
+                  "api-reference/ja/動画生成/動画生成タスクを作成",
+                  "api-reference/ja/動画生成/動画生成タスクの状態を取得"
+                ]
+              },
+              {
+                "group": "動画生成/Kling形式",
+                "pages": [
+                  "api-reference/ja/動画生成-kling形式/kling-画像から動画を生成",
+                  "api-reference/ja/動画生成-kling形式/kling-画像から動画を生成するタスクの状態を取得",
+                  "api-reference/ja/動画生成-kling形式/kling-テキストから動画を生成",
+                  "api-reference/ja/動画生成-kling形式/kling-テキストから動画を生成するタスクの状態を取得"
+                ]
+              },
+              {
+                "group": "動画生成/Sora互換形式",
+                "pages": [
+                  "api-reference/ja/動画生成-sora互換形式/動画の生成",
+                  "api-reference/ja/動画生成-sora互換形式/動画タスクステータスの取得",
+                  "api-reference/ja/動画生成-sora互換形式/動画コンテンツの取得"
+                ]
+              },
+              {
+                "group": "動画生成/即夢形式",
+                "pages": [
+                  "api-reference/ja/動画生成-即夢形式/即梦動画生成"
+                ]
+              },
+              {
+                "group": "画像",
+                "pages": [
+                  "api-reference/ja/画像/画像を編集",
+                  "api-reference/ja/画像/画像を生成"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "ガイド",
+            "groups": [
+              {
+                "group": "開始",
+                "pages": [
+                  "ja/overview",
+                  "ja/quickstart",
+                  "ja/security"
+                ]
+              },
+              {
+                "group": "開発ガイド",
+                "pages": [
+                  "ja/base-spec",
+                  "ja/error-codes",
+                  "ja/models"
+                ]
+              },
+              {
+                "group": "ヘルプ",
+                "pages": [
+                  "ja/online-debug",
+                  "ja/ai-codegen"
+                ]
+              }
+            ]
+          }
+        ],
+        "navbar": {
+          "links": [
+            {
+              "label": "サポート",
+              "href": "https://www.newapi.si/about"
+            },
+            {
+              "label": "料金",
+              "href": "https://www.newapi.si/pricing"
+            }
+          ],
+          "primary": {
+            "type": "button",
+            "label": "コンソール",
+            "href": "https://www.newapi.si/dashboard/overview"
+          }
+        },
+        "footer": {
+          "socials": {}
+        }
+      },
+      {
+        "language": "ru",
+        "tabs": [
+          {
+            "tab": "Справочник API",
+            "groups": [
+              {
+                "group": "Обзор",
+                "pages": [
+                  "api-reference/ru/conventions"
+                ]
+              },
+              {
+                "group": "Moderations",
+                "pages": [
+                  "api-reference/ru/moderations/модерация-контента"
+                ]
+              },
+              {
+                "group": "Realtime",
+                "pages": [
+                  "api-reference/ru/realtime/подключение-websocket-в-реальном-времени"
+                ]
+              },
+              {
+                "group": "Аудио OpenAI (Audio)",
+                "pages": [
+                  "api-reference/ru/аудио-openai-audio/преобразование-текста-в-речь",
+                  "api-reference/ru/аудио-openai-audio/транскрибирование-аудио",
+                  "api-reference/ru/аудио-openai-audio/перевод-аудио"
+                ]
+              },
+              {
+                "group": "Генерация видео",
+                "pages": [
+                  "api-reference/ru/генерация-видео/создать-задачу-генерации-видео",
+                  "api-reference/ru/генерация-видео/получить-статус-задачи-генерации-видео"
+                ]
+              },
+              {
+                "group": "Генерация видео/совместимый формат Sora",
+                "pages": [
+                  "api-reference/ru/генерация-видео-совместимый-формат-sora/создать-видео",
+                  "api-reference/ru/генерация-видео-совместимый-формат-sora/получить-статус-задачи-видео",
+                  "api-reference/ru/генерация-видео-совместимый-формат-sora/получение-видеоконтента"
+                ]
+              },
+              {
+                "group": "Генерация видео/формат Jimeng",
+                "pages": [
+                  "api-reference/ru/генерация-видео-формат-jimeng/генерация-видео-即梦"
+                ]
+              },
+              {
+                "group": "Генерация видео/формат Kling",
+                "pages": [
+                  "api-reference/ru/генерация-видео-формат-kling/генерация-видео-из-изображения-kling",
+                  "api-reference/ru/генерация-видео-формат-kling/получить-статус-задачи-генерации-видео-из-изображения-kling",
+                  "api-reference/ru/генерация-видео-формат-kling/генерация-видео-из-текста-kling",
+                  "api-reference/ru/генерация-видео-формат-kling/получить-статус-задачи-генерации-видео-из-текста-kling"
+                ]
+              },
+              {
+                "group": "Дополнение текста (Completions)",
+                "pages": [
+                  "api-reference/ru/дополнение-текста-completions/создание-текстового-дополнения"
+                ]
+              },
+              {
+                "group": "Изображения",
+                "pages": [
+                  "api-reference/ru/изображения/редактировать-изображение",
+                  "api-reference/ru/изображения/создать-изображение"
+                ]
+              },
+              {
+                "group": "Повторное ранжирование (Rerank)",
+                "pages": [
+                  "api-reference/ru/повторное-ранжирование-rerank/ранжирование-документов"
+                ]
+              },
+              {
+                "group": "Получить список моделей",
+                "pages": [
+                  "api-reference/ru/получить-список-моделей/получить-список-моделей",
+                  "api-reference/ru/получить-список-моделей/получение-формата-gemini"
+                ]
+              },
+              {
+                "group": "Формат Claude (Messages)",
+                "pages": [
+                  "api-reference/ru/формат-claude-messages/чат-claude"
+                ]
+              },
+              {
+                "group": "Формат Gemini",
+                "pages": [
+                  "api-reference/ru/формат-gemini/эмбеддинги-gemini",
+                  "api-reference/ru/формат-gemini/генерация-контента-gemini"
+                ]
+              },
+              {
+                "group": "Формат OpenAI (Chat)",
+                "pages": [
+                  "api-reference/ru/формат-openai-chat/создать-чат-диалог"
+                ]
+              },
+              {
+                "group": "Формат OpenAI (Embeddings)",
+                "pages": [
+                  "api-reference/ru/формат-openai-embeddings/создание-текстовых-эмбеддингов"
+                ]
+              },
+              {
+                "group": "Формат OpenAI (Responses)",
+                "pages": [
+                  "api-reference/ru/формат-openai-responses/создать-ответ-openai-responses-api",
+                  "api-reference/ru/формат-openai-responses/сжать-диалог-openai-responses-api"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Руководства",
+            "groups": [
+              {
+                "group": "Начало работы",
+                "pages": [
+                  "ru/overview",
+                  "ru/quickstart",
+                  "ru/security"
+                ]
+              },
+              {
+                "group": "Руководство разработчика",
+                "pages": [
+                  "ru/base-spec",
+                  "ru/error-codes",
+                  "ru/models"
+                ]
+              },
+              {
+                "group": "Справка",
+                "pages": [
+                  "ru/online-debug",
+                  "ru/ai-codegen"
+                ]
+              }
+            ]
+          }
+        ],
+        "navbar": {
+          "links": [
+            {
+              "label": "Поддержка",
+              "href": "https://www.newapi.si/about"
+            },
+            {
+              "label": "Тарифы",
+              "href": "https://www.newapi.si/pricing"
+            }
+          ],
+          "primary": {
+            "type": "button",
+            "label": "Консоль",
+            "href": "https://www.newapi.si/dashboard/overview"
+          }
+        },
+        "footer": {
+          "socials": {}
+        }
+      },
+      {
+        "language": "vi",
+        "tabs": [
+          {
+            "tab": "Tài liệu API",
+            "groups": [
+              {
+                "group": "Tổng quan",
+                "pages": [
+                  "api-reference/vi/conventions"
+                ]
+              },
+              {
+                "group": "Hoàn thành văn bản (Completions)",
+                "pages": [
+                  "api-reference/vi/hoàn-thành-văn-bản-completions/tạo-phần-tiếp-nối-văn-bản"
+                ]
+              },
+              {
+                "group": "Hình ảnh",
+                "pages": [
+                  "api-reference/vi/hình-ảnh/chỉnh-sửa-hình-ảnh",
+                  "api-reference/vi/hình-ảnh/tạo-hình-ảnh"
+                ]
+              },
+              {
+                "group": "Lấy danh sách mô hình",
+                "pages": [
+                  "api-reference/vi/lấy-danh-sách-mô-hình/lấy-danh-sách-mô-hình",
+                  "api-reference/vi/lấy-danh-sách-mô-hình/lấy-định-dạng-gemini"
+                ]
+              },
+              {
+                "group": "Moderations",
+                "pages": [
+                  "api-reference/vi/moderations/kiểm-duyệt-nội-dung"
+                ]
+              },
+              {
+                "group": "Realtime",
+                "pages": [
+                  "api-reference/vi/realtime/kết-nối-websocket-thời-gian-thực"
+                ]
+              },
+              {
+                "group": "Tạo video",
+                "pages": [
+                  "api-reference/vi/tạo-video/tạo-tác-vụ-tạo-video",
+                  "api-reference/vi/tạo-video/lấy-trạng-thái-tác-vụ-tạo-video"
+                ]
+              },
+              {
+                "group": "Tạo video/định dạng Jimeng",
+                "pages": [
+                  "api-reference/vi/tạo-video-định-dạng-jimeng/tạo-video-bằng-jimeng"
+                ]
+              },
+              {
+                "group": "Tạo video/định dạng Kling",
+                "pages": [
+                  "api-reference/vi/tạo-video-định-dạng-kling/tạo-video-từ-hình-ảnh-bằng-kling",
+                  "api-reference/vi/tạo-video-định-dạng-kling/lấy-trạng-thái-tác-vụ-tạo-video-từ-hình-ảnh-bằng-kling",
+                  "api-reference/vi/tạo-video-định-dạng-kling/tạo-video-từ-văn-bản-bằng-kling",
+                  "api-reference/vi/tạo-video-định-dạng-kling/lấy-trạng-thái-tác-vụ-tạo-video-từ-văn-bản-bằng-kling"
+                ]
+              },
+              {
+                "group": "Tạo video/định dạng tương thích với Sora",
+                "pages": [
+                  "api-reference/vi/tạo-video-định-dạng-tương-thích-với-sora/tạo-video",
+                  "api-reference/vi/tạo-video-định-dạng-tương-thích-với-sora/lấy-trạng-thái-tác-vụ-video",
+                  "api-reference/vi/tạo-video-định-dạng-tương-thích-với-sora/lấy-nội-dung-video"
+                ]
+              },
+              {
+                "group": "Xếp hạng lại (Rerank)",
+                "pages": [
+                  "api-reference/vi/xếp-hạng-lại-rerank/sắp-xếp-lại-tài-liệu"
+                ]
+              },
+              {
+                "group": "Âm thanh OpenAI (Audio)",
+                "pages": [
+                  "api-reference/vi/âm-thanh-openai-audio/chuyển-văn-bản-thành-giọng-nói",
+                  "api-reference/vi/âm-thanh-openai-audio/chuyển-âm-thanh-thành-văn-bản",
+                  "api-reference/vi/âm-thanh-openai-audio/dịch-âm-thanh"
+                ]
+              },
+              {
+                "group": "Định dạng Claude (Messages)",
+                "pages": [
+                  "api-reference/vi/định-dạng-claude-messages/trò-chuyện-với-claude"
+                ]
+              },
+              {
+                "group": "Định dạng Gemini",
+                "pages": [
+                  "api-reference/vi/định-dạng-gemini/embedding-gemini",
+                  "api-reference/vi/định-dạng-gemini/tạo-nội-dung-bằng-gemini"
+                ]
+              },
+              {
+                "group": "Định dạng OpenAI (Chat)",
+                "pages": [
+                  "api-reference/vi/định-dạng-openai-chat/tạo-cuộc-hội-thoại-chat"
+                ]
+              },
+              {
+                "group": "Định dạng OpenAI (Embeddings)",
+                "pages": [
+                  "api-reference/vi/định-dạng-openai-embeddings/tạo-embedding-văn-bản"
+                ]
+              },
+              {
+                "group": "Định dạng OpenAI (Responses)",
+                "pages": [
+                  "api-reference/vi/định-dạng-openai-responses/tạo-phản-hồi-api-responses-của-openai",
+                  "api-reference/vi/định-dạng-openai-responses/nén-cuộc-hội-thoại-api-responses-của-openai"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Hướng dẫn",
+            "groups": [
+              {
+                "group": "Bắt đầu",
+                "pages": [
+                  "vi/overview",
+                  "vi/quickstart",
+                  "vi/security"
+                ]
+              },
+              {
+                "group": "Hướng dẫn phát triển",
+                "pages": [
+                  "vi/base-spec",
+                  "vi/error-codes",
+                  "vi/models"
+                ]
+              },
+              {
+                "group": "Trợ giúp",
+                "pages": [
+                  "vi/online-debug",
+                  "vi/ai-codegen"
+                ]
+              }
+            ]
+          }
+        ],
+        "navbar": {
+          "links": [
+            {
+              "label": "Hỗ trợ",
+              "href": "https://www.newapi.si/about"
+            },
+            {
+              "label": "Bảng giá",
+              "href": "https://www.newapi.si/pricing"
+            }
+          ],
+          "primary": {
+            "type": "button",
+            "label": "Bảng điều khiển",
+            "href": "https://www.newapi.si/dashboard/overview"
+          }
+        },
+        "footer": {
+          "socials": {}
+        }
       }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+    ]
+  },
+  "seo": {
+    "metatags": {
+      "canonical": "https://docs.newapi.si"
     }
   },
   "contextual": {
     "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
+      "copy"
     ]
   },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+  "api": {
+    "params": {
+      "expanded": "all"
     }
   }
 }

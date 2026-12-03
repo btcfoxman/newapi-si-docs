@@ -1,0 +1,19 @@
+---
+title: "Modèles et protocoles"
+description: "Choisissez la méthode d’appel en fonction des modèles disponibles pour votre compte et du protocole de l’API."
+---
+
+Utilisez `GET /v1/models` pour consulter les modèles visibles avec la clé actuelle. La présence d’un modèle dans la liste ne signifie pas qu’il prend en charge toutes les interfaces ; vérifiez également ses capacités et la configuration du canal.
+
+| Besoin | Interfaces courantes |
+| --- | --- |
+| Chat et entrées multimodales | `/v1/chat/completions` |
+| Protocole Responses | `/v1/responses` |
+| Protocole Claude Messages | `/v1/messages` |
+| Génération de contenu Gemini | `/v1beta/models/{model}:generateContent` |
+| Génération et édition d’images | `/v1/images/generations`, `/v1/images/edits` |
+| Voix et audio | `/v1/audio/speech`, `/v1/audio/transcriptions` |
+| Embeddings de texte et reclassement | `/v1/embeddings`, `/v1/rerank` |
+| Génération vidéo | Consultez le protocole vidéo correspondant dans la référence API |
+
+N’ajoutez pas le nom du groupe ou le libellé affiché à l’ID du modèle. Pour connaître les prix et les modalités de facturation, consultez la [page des tarifs](https://www.newapi.si/pricing) et l’historique des appels dans la console.

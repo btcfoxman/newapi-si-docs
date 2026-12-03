@@ -1,0 +1,26 @@
+---
+title: "API Conventions"
+description: "Learn about request URLs, authentication, streaming output, and asynchronous tasks."
+---
+
+## Request URL
+
+The API base URL is `https://api.newapi.si`. The Base URL for OpenAI SDK is `https://api.newapi.si/v1`. Protocols such as Gemini and Kling use their own complete API paths; do not add `/v1` again.
+
+## Request Format
+
+Use `Content-Type: application/json` for JSON APIs. Use `multipart/form-data` for file upload APIs; the SDK or HTTP client automatically generates the boundary.
+
+Use the full ID returned by `/v1/models` as the model name. Supported parameters, input types, and context lengths may vary by model.
+
+## Streaming Output
+
+For chat APIs that support streaming output, you can set `stream: true`. The client must read events incrementally and handle the end of the connection; do not parse a streaming response as a single complete JSON object.
+
+## Asynchronous Tasks
+
+Video APIs usually return a task ID first; use the corresponding query API to check its status. Read the generated content after the task completes. Set an appropriate polling interval to avoid submitting the same generation request repeatedly.
+
+## Timeouts and Retries
+
+A network timeout does not necessarily mean that the server did not process the request. Before retrying a generation request, check the call records or task status. For rate limit errors, use exponential backoff and limit the number of retries.

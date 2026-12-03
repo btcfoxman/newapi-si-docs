@@ -1,0 +1,14 @@
+{
+  "source_repository": "btcfoxman/newapi-si",
+  "source_sha": "c1860c7d39b54f94a39b14e1895dc37787fa52d7",
+  "languages": [
+    "cn",
+    "en",
+    "zh-tw",
+    "fr",
+    "ja",
+    "ru",
+    "vi"
+  ],
+  "endpoint_pages": 196
+}

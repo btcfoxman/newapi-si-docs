@@ -1,0 +1,53 @@
+---
+title: "Quickstart"
+description: "Create a API key and send your first model request."
+---
+
+## 1. Create a key
+
+Sign in to the [NewAPIs console](https://www.newapi.si/dashboard/overview) and create a key on the API keys page. Check your account balance, group, and the key's model access permissions.
+
+Set an environment variable in your development environment. Do not write real keys into your source code.
+
+```bash
+export NEWAPIS_API_KEY="YOUR_API_KEY"
+```
+
+## 2. Find available models
+
+```bash
+curl https://api.newapi.si/v1/models \
+  -H "Authorization: Bearer $NEWAPIS_API_KEY"
+```
+
+Choose a model that supports chat from the results, and replace `YOUR_MODEL_ID` below with its full ID. If the list is empty, first check your account permissions and the platform's available channels.
+
+## 3. Send a chat request
+
+```bash
+curl https://api.newapi.si/v1/chat/completions \
+  -H "Authorization: Bearer $NEWAPIS_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"YOUR_MODEL_ID","messages":[{"role":"user","content":"Hello!"}]}'
+```
+
+## Using the Python SDK
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.environ["NEWAPIS_API_KEY"],
+    base_url="https://api.newapi.si/v1",
+)
+response = client.chat.completions.create(
+    model="YOUR_MODEL_ID",
+    messages=[{"role": "user", "content": "Hello!"}],
+)
+print(response.choices[0].message.content)
+```
+
+Install the OpenAI Python SDK in your development environment. The Base URL for SDK includes `/v1` only once; when calling HTTP directly, use the full endpoint path.
+
+Next, read [API conventions](/en/base-spec), [Key security](/en/security), and [Troubleshooting](/en/error-codes).

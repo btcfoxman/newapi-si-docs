@@ -1,0 +1,19 @@
+---
+title: "API 參考"
+description: "NewAPIs 公開 API 的驗證、請求結構與呼叫範例。"
+---
+
+所有介面都透過 `https://api.newapi.si` 存取。文件中的範例模型僅用於說明參數結構，使用前請替換為帳戶支援的模型。
+
+透過 `Authorization: Bearer YOUR_API_KEY` 傳遞 API 金鑰。不要將網站登入工作階段當作呼叫金鑰。
+
+<CardGroup cols={2}>
+  <Card title="首次呼叫" icon="rocket" href="/zh-tw/quickstart">
+    查詢模型並傳送聊天請求。
+  </Card>
+  <Card title="線上除錯" icon="terminal" href="/zh-tw/online-debug">
+    使用介面頁面的互動式請求面板。
+  </Card>
+</CardGroup>
+
+介面是否可用取決於帳戶權限、可用管道與模型能力。詳情請參閱[模型與協定](/zh-tw/models)和[介面約定](/zh-tw/base-spec)。
