@@ -32,4 +32,4 @@ DNS: docs.newapi.si is a DNS-only CNAME to cname.mintlify.builders, with the ver
 
 ## Attribution
 
-Application API definitions originate from [QuantumNous/new-api](https://github.com/QuantumNous/new-api), licensed under AGPL-3.0. The repository retains the Mintlify starter LICENSE for its original template material.
+Application API definitions originate from [QuantumNous/new-api](https://github.com/QuantumNous/new-api), licensed under AGPL-3.0 (see LICENSE-API). The repository retains the Mintlify starter LICENSE for its original template material.
