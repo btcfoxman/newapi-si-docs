@@ -62,4 +62,14 @@ def export(source: Path):
                 visit(value)
     visit(spec['paths'])
     spec['components']['schemas'] = {k: v for k, v in spec['components'].get('schemas', {}).items() if k in used}
+    # Apifox exports management-only and nonstandard "combination" schemes in
+    # the relay file. Keep only authentication actually used by public routes.
+    used_security = {name for entry in spec.get('security', []) for name in entry}
+    for item in spec['paths'].values():
+        for op in item.values():
+            used_security.update(name for entry in op.get('security', []) for name in entry)
+    spec['components']['securitySchemes'] = {
+        name: scheme for name, scheme in spec['components'].get('securitySchemes', {}).items()
+        if name in used_security
+    }
     return spec
