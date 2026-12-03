@@ -1,0 +1,98 @@
+name: Build and publish NewAPIs docs
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: newapi-si source commit, tag or branch
+        default: main
+        type: string
+      publish:
+        description: Push validated documentation to main and Mintlify
+        default: true
+        type: boolean
+  push:
+    branches: [main]
+    paths:
+      - 'sources/**'
+      - 'tools/**'
+      - 'build_docs_si.py'
+      - '.github/workflows/production-docker.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: newapi-si-docs-main
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      NEWAPI_DOCS_TRANSLATE_API_BASE: ${{ vars.NEWAPI_DOCS_TRANSLATE_API_BASE }}
+      NEWAPI_DOCS_TRANSLATE_API_KEY: ${{ secrets.NEWAPI_DOCS_TRANSLATE_API_KEY }}
+      NEWAPI_DOCS_TRANSLATE_MODEL: ${{ vars.NEWAPI_DOCS_TRANSLATE_MODEL }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: btcfoxman/newapi-si
+          ref: ${{ inputs.source_ref || 'main' }}
+          path: .source/newapi-si
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install documentation tools on runner
+        run: |
+          python -m pip install requests==2.32.5
+          npm install --global mint@4.3.125
+      - name: Generate public API, guides, translations and navigation
+        run: python build_docs_si.py --run
+      - name: Validate Mintlify site and links
+        run: |
+          mint validate
+          mint broken-links --check-anchors --check-redirects --check-snippets
+      - name: Upload validated documentation
+        uses: actions/upload-artifact@v4
+        with:
+          name: newapi-si-docs
+          path: |
+            cn/
+            en/
+            zh-tw/
+            fr/
+            ja/
+            ru/
+            vi/
+            api-reference/
+            public/
+            docs.json
+            style.css
+            test_docs.data.js
+            build-info.json
+      - name: Preserve incremental translations on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: translation-cache-recovery
+          include-hidden-files: true
+          path: .build/cache-*.json
+      - name: Push validated output for Mintlify
+        if: github.event_name == 'push' || inputs.publish
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add cn en zh-tw fr ja ru vi api-reference public docs.json style.css test_docs.data.js build-info.json sources/translation-cache
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'docs: regenerate NewAPIs documentation [skip ci]'
+          git pull --rebase origin main
+          git push origin HEAD:main

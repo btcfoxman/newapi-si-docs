@@ -1,0 +1,7 @@
+.source/
+.build/
+node_modules/
+__pycache__/
+*.pyc
+.env*
+!.env.example

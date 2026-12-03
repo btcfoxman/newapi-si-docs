@@ -1,55 +1,35 @@
-# Mintlify Starter Kit
+# NewAPIs documentation
 
-Use the starter kit to get your docs deployed and ready to customize.
+Published at https://docs.newapi.si/ through the Mintlify GitHub App (main branch).
 
-Click the green **Use this template** button at the top of this repo to copy the Mintlify starter kit. The starter kit contains examples with
+## Build and publish
 
-- Guide pages
-- Navigation
-- Customizations
-- API reference pages
-- Use of popular components
+From this repository, with GitHub CLI authenticated:
 
-**[Follow the full quickstart guide](https://starter.mintlify.com/quickstart)**
-
-## AI-assisted writing
-
-Set up your AI coding tool to work with Mintlify:
-
-```bash
-npx skills add https://mintlify.com/docs
+```powershell
+python build_docs_si.py --push
 ```
 
-This command installs Mintlify's documentation skill for your configured AI tools like Claude Code, Cursor, Windsurf, and others. The skill includes component reference, writing standards, and workflow guidance.
+Without --push, the workflow validates and uploads an artifact without publishing. Select a source revision with `--source-ref <commit-or-tag>`. Follow progress in [GitHub Actions](https://github.com/btcfoxman/newapi-si-docs/actions).
 
-See the guides for [Claude Code](https://www.mintlify.com/docs/guides/claude-code), [Codex](https://www.mintlify.com/docs/guides/codex), [Cursor](https://www.mintlify.com/docs/guides/cursor), and [Devin Desktop](https://www.mintlify.com/docs/guides/devin-desktop) for tool-specific setup.
+All builds and validation run on GitHub Actions, never on the application production server. A successful publishing run commits generated output to main; Mintlify then deploys it automatically. Source changes under sources/, tools/, or build_docs_si.py also trigger generation.
 
-## Development
+## Pipeline
 
-Install the [Mintlify CLI](https://www.npmjs.com/package/mint) to preview your documentation changes locally. To install, use the following command:
+This isolated build_docs_si pipeline adapts the existing tools/newapi_docs_build/build_docs.py approach used by new-api-docs: public OpenAPI export, CN guides, six translations with incremental per-text caches, explicit endpoint MDX, test_docs.data.js, docs.json, Mintlify validation, then GitHub publication. Existing new-api-docs scripts and output are untouched.
 
-```
-npm i -g mint
-```
+The public contract comes from btcfoxman/newapi-si/docs/openapi/relay.json at the resolved source SHA recorded in build-info.json. Unimplemented operations are excluded; old-site private extensions and model presets are not imported. Examples describe protocol support; actual model availability depends on the user's account and configured channels.
 
-Run the following command at the root of your documentation, where your `docs.json` is located:
+Edit sources/cn/, sources/api-reference/cn/, sources/assets/ and the generators. Generated language trees and api-reference/*/openapi.json are not hand-maintained. The logo is the supplied NewAPIs WebP. Retained styling and generation helpers derive from the existing new-api-docs project.
 
-```
-mint dev
-```
+## CI configuration
 
-View your local preview at `http://localhost:3000`.
+Repository secret: NEWAPI_DOCS_TRANSLATE_API_KEY.
+Repository variables: NEWAPI_DOCS_TRANSLATE_API_BASE and NEWAPI_DOCS_TRANSLATE_MODEL.
+GitHub Actions uses contents:write to publish validated output. Failed runs preserve translation cache recovery artifacts. No SSH access or production server credentials are needed.
 
-## Publishing changes
+DNS: docs.newapi.si is a DNS-only CNAME to cname.mintlify.builders, with the verification TXT records required by the Mintlify project. The GitHub App must retain access to btcfoxman/newapi-si-docs.
 
-Install our GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app) to propagate changes from your repo to your deployment. Changes are deployed to production automatically after pushing to the default branch.
+## Attribution
 
-## Need help?
-
-### Troubleshooting
-
-- If your dev environment isn't running: Run `mint update` to ensure you have the most recent version of the CLI.
-- If a page loads as a 404: Make sure you are running in a folder with a valid `docs.json`.
-
-### Resources
-- [Mintlify documentation](https://mintlify.com/docs)
+Application API definitions originate from [QuantumNous/new-api](https://github.com/QuantumNous/new-api), licensed under AGPL-3.0. The repository retains the Mintlify starter LICENSE for its original template material.
