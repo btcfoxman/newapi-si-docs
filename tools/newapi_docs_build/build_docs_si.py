@@ -66,6 +66,9 @@ def build(root: Path):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(root/'sources/translation-cache'/name, target)
     output.mkdir(parents=True)
+    # The original pipeline retains these hand-maintained guides in its output
+    # tree. Seed them before generation so clean CI builds preserve that behavior.
+    shutil.copytree(root/'sources/reference-pages', output, dirs_exist_ok=True)
     print('Running the complete reference build_docs.py pipeline', flush=True)
     subprocess.run([sys.executable, str(generator/'run_reference_si.py'), '--output', str(output)],
                    cwd=workspace, check=True)

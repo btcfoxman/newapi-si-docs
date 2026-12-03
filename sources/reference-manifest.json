@@ -31,8 +31,17 @@
     "sources/reference-root/docs/litellm-docs/v1_videos_litellm_对外接口说明.md": "2703addfb8e64e302dadfca21dda00e71a694949efd293fa4b03ba53163ae9f1",
     "sources/reference-root/docs/litellm-docs/尺寸标准.md": "1cbf8130676019c2a49ce8937d6a2bfb13416a68760ba9dc7071ebfa0f8d4c11",
     "sources/reference-root/docs/upstream_docs/kling_4_native_public.md": "639a50d45530cec45a137da8fe3e4c6727b13fe4f4fe3a9bbaa7178961e2c098",
-    "sources/translation-cache/i18n_cache_openapi.json": "ce2e59cbd7088c61da938124bc15d3c45c175e5c79e67ab6a1059477865e457e",
-    "sources/translation-cache/i18n_cache_pages.json": "d0613761272d78b8e8618ca927246097a9f5ea481228b3dd3843a608adeccb36"
+    "sources/translation-cache/i18n_cache_openapi.json": "137d6c097112a28b6790d12aa2f701dd0d9a2de22c60be37115c4139e40e8159",
+    "sources/translation-cache/i18n_cache_pages.json": "d0613761272d78b8e8618ca927246097a9f5ea481228b3dd3843a608adeccb36",
+    "sources/reference-pages/cn/base-spec.mdx": "f91d1065d9e26eddc7ba859076ab28a0d8fc12f196c18cda745aa10f681d7f3b",
+    "sources/reference-pages/cn/error-codes.mdx": "4496d213a80be4b78a87abe5b53a176cf012791018525796b9ad86e8a4ad833a",
+    "sources/reference-pages/cn/security.mdx": "cdee330b9d61337c339990351017a156de8eeca98aef3f0a8425e0db000a8124",
+    "sources/reference-pages/cn/sdk-go.mdx": "2d62579fca42f0a70eb8a35cc79afe84410ec5b07b3f5be3361b97a32a957120",
+    "sources/reference-pages/cn/sdk-nodejs.mdx": "5f35a26b6b5675a709b23182a877381dc20d1843be9507745bc5b70673afc984",
+    "sources/reference-pages/cn/sdk-python.mdx": "827b48869e93961ea5ccafd6b925d2198c7695df5a9ef0980c5756ebbf1582a2",
+    "sources/reference-pages/cn/tools-claude-code.mdx": "7c35d7cc8c850047b4014476d10bbfb538facfabf20a8e4e1fc3d458366673b5",
+    "sources/reference-pages/cn/tools-cursor.mdx": "9c5c74f17b86add95ed2f2b8184231c920bc839c3a6fda6789c9119d0dee7e02",
+    "sources/reference-pages/cn/tools-windsurf.mdx": "3bb6377527827e7e694494754b391f691bc3000ad7aa7a12c66cdf1d37e8a935"
   },
   "operations": [
     "GET /api/v1/tasks/{task_id}",
