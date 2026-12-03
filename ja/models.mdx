@@ -1,19 +1,258 @@
 ---
-title: "モデルとプロトコル"
-description: "アカウントで利用可能なモデルと API プロトコルに応じて、呼び出し方法を選択します。"
+title: "モデルと機能マトリックス"
+description: "このページには、静的なサンプルリストではなく、`new-api` の現在の公開インターフェースで利用可能なモデルが表示されています。"
 ---
 
-`GET /v1/models` を使用して、現在のキーから参照できるモデルを確認してください。モデルが一覧に表示されていても、すべてのAPIに対応しているとは限りません。モデルの機能とチャネル設定も併せて確認してください。
+## モデルグループ
 
-| 用途 | 主なAPI |
-| --- | --- |
-| チャットとマルチモーダル入力 | `/v1/chat/completions` |
-| Responses プロトコル | `/v1/responses` |
-| Claude Messages プロトコル | `/v1/messages` |
-| Gemini コンテンツ生成 | `/v1beta/models/{model}:generateContent` |
-| 画像生成と編集 | `/v1/images/generations`、`/v1/images/edits` |
-| 音声とオーディオ | `/v1/audio/speech`、`/v1/audio/transcriptions` |
-| テキスト埋め込みと再ランキング | `/v1/embeddings`、`/v1/rerank` |
-| 動画生成 | API リファレンスで対応する動画プロトコルを確認してください |
+### SeedMusic
 
-グループ名や表示ラベルをモデル ID に追加しないでください。料金と課金方法については、[料金ページ](https://www.newapi.si/pricing)とコンソールの呼び出し履歴を確認してください。
+Suno クライアント形式を使用します。送信時に `model=suno_music` と `upstream_model=sd-music-1.0-preview` を渡すと、タスク ID で 1 曲の音声を照会できます。長さは 30～360 秒で、料金は 1 曲単位です。
+
+| モデル | 主なアクセス方法 |
+
+|---|---|
+
+| `sd-music-1.0-preview` | `POST /suno/submit/music` / `GET /suno/fetch/{task_id}` |
+
+### Seedream
+
+5.0 Flash と Pro は 1.5K、2K に対応しています。5.5 も 1.5K、2K に対応しています。
+
+| モデル | 主なアクセス方法 |
+
+|---|---|
+
+| `seedream-5.0-flash` | `/v1/images/generations` |
+
+| `seedream-5.0-pro` | `/v1/images/generations` |
+
+| `seedream-5.5` | `/v1/images/generations` |
+
+### Magi
+
+`magi-2-1080p` は、OpenAI `/v1/videos` と Ark `/api/v3/contents/generations/tasks` の2種類の形式に対応しており、それぞれ対応するパスの `GET /{task_id}` からリクエストできます。解像度は1080p固定で、生成時間は4～30秒です。アスペクト比は16:9、9:16、1:1、4:3、3:4、21:9に対応しています。1:1の出力サイズは1440×1440です。参照モードでは、画像は最大10枚、動画は最大5本、音声は最大5本、合計20個の素材を使用できます。各動画・音声の長さは2～30秒で、動画の合計は30秒以内、音声の合計も30秒以内です。ファイルサイズの上限は、画像が30 MB、動画が200 MB、音声が15 MBです。開始・終了フレームモードでは、他の画像、動画、音声を参照素材として追加できません。プロンプトでは、素材の種類ごとの入力順に `<<<image_1>>>`、`<<<video_1>>>`、`<<<audio_1>>>` を使って参照できます。現時点では、sand.ai公式形式専用のエンドポイントは提供していません。
+
+| モデル | 主なアクセス方法 |
+
+|---|---|
+
+| `magi-2-1080p` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
+
+### Nano Banana
+
+主に画像生成と編集に使用され、Gemini ネイティブ形式のアクセスもサポートしています。
+
+| モデル | 主なアクセス方法 |
+
+|---|---|
+
+| `nano-banana` | `/v1/images/generations` / `/v1/images/edits` / `/v1beta/...` |
+
+| `nano-banana-2` | `/v1/images/generations` / `/v1/images/edits` / `/v1beta/...` |
+
+| `nano-banana-2-2k` | `/v1/images/generations` / `/v1/images/edits` / `/v1beta/...` |
+
+| `nano-banana-2-4k` | `/v1/images/generations` / `/v1/images/edits` / `/v1beta/...` |
+
+| `nano-banana-pro` | `/v1/images/generations` / `/v1/images/edits` / `/v1beta/...` |
+
+| `nano-banana-pro-2k` | `/v1/images/generations` / `/v1/images/edits` / `/v1beta/...` |
+
+| `nano-banana-pro-4k` | `/v1/images/generations` / `/v1/images/edits` / `/v1beta/...` |
+
+### Sora
+
+`/v1/videos` OpenAI の動画互換フォーマットを優先し、動画の一元接入に適しています。
+
+| モデル | 主なアクセス方法 |
+
+|---|---|
+
+| `sora-2` | `/v1/videos` |
+
+| `sora-2-pro` | `/v1/videos` |
+
+### Gemini Omni
+
+`gemini-omni` は new-api で外部公開するモデル名を使用し、`/v1/videos` または `/api/v3/contents/generations/tasks` で呼び出せます。`mode=t2v/r2v/edit` を使ってテキスト生成、参照生成、動画編集を区別し、長さは自動的に 4 / 6 / 8 / 10 秒のいずれかに一致します。
+
+| モデル | 主なアクセス方法 |
+
+|---|---|
+
+| `gemini-omni` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
+
+### HappyHorse
+
+阿里 DashScope の公式動画生成フォーマットをサポートし、`/v1/videos` を通じた互換接続にも対応しています。
+
+| モデル | 主なアクセス方法 |
+
+|---|---|
+
+| `happyhorse-1.0` | `/api/v1/services/aigc/video-generation/video-synthesis` / `/v1/videos` |
+
+| `happyhorse-1.0-i2v` | `/api/v1/services/aigc/video-generation/video-synthesis` / `/v1/videos` |
+
+| `happyhorse-1.0-t2v` | `/api/v1/services/aigc/video-generation/video-synthesis` / `/v1/videos` |
+
+| `happyhorse-1.0-r2v` | `/api/v1/services/aigc/video-generation/video-synthesis` / `/v1/videos` |
+
+| `happyhorse-1.0-video-edit` | `/api/v1/services/aigc/video-generation/video-synthesis` / `/v1/videos` |
+
+| `happyhorse-1.1` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
+
+| `happyhorse-1.1-1080p` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
+
+### Wan
+
+具体的なAPIドキュメントを優先してください。
+
+| モデル | 主なアクセス方法 |
+
+|---|---|
+
+| `wan-3.0` | `/v1/videos` |
+
+| `wan-3.0-480p` | `/v1/videos` |
+
+| `wan-3.0-1080p` | `/v1/videos` |
+
+| `wan-3.0-prime` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
+
+| `wan-3.0-prime-1080p` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
+
+### Veo
+
+Veo のメインモデルは `/v1/videos` 互換フォーマットを優先します。`/v1beta/...` は Veo のネイティブプロトコル向けの説明を確保しています。`gemini-omni` は Google のネイティブパスを使用しないため、`/v1/videos` または Seedance のタスクフォーマットを使用してください。
+
+| モデル | 主なアクセス方法 |
+
+|---|---|
+
+| `veo3` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3-fast` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3-fast-frames` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3-frames` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3-pro` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3-pro-frames` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3.1` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3.1-4k` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3.1-components` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3.1-fast` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3.1-pro` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3.1-pro-4k` | `/v1/videos` / `/v1beta/...` |
+
+### Grok
+
+現在公開されているのはビデオ生成モデルであり、統合ビデオインターフェース経由でのアクセスを優先することをお勧めします。
+
+| モデル | 主なアクセス方法 |
+
+|---|---|
+
+| `grok-imagine-1.0-video` | `/v1/videos` |
+
+| `grok-imagine-video-1.5-preview` | `/v1/videos` |
+
+| `grok-video-3` | `/v1/videos` |
+
+### Seedance
+
+`/api/v3/contents/generations/tasks` のネイティブフォーマットをサポートし、`/v1/videos` を通じた互換接続にも対応しています。`gemini-omni` はこのタスクフォーマットを再利用でき、`mode=t2v/r2v/edit` で機能を区別します。
+
+| モデル | 主なアクセス方法 |
+
+|---|---|
+
+| `sd-2-5-4k` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+| `sd-2-5-flash` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+| `sd-2-5-flash-480p` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+| `doubao-seedance-1-0-lite-i2v-250428` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+| `doubao-seedance-1-0-lite-t2v-250428` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+| `doubao-seedance-1-0-pro-250528` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+| `doubao-seedance-1-0-pro-fast-251015` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+| `doubao-seedance-1-5-pro-251215` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+| `doubao-seedance-2-0-260128` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+| `doubao-seedance-2-0-fast-260128` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+### Kolors Virtual Try-On
+
+独立したバーチャル試着サービスです。`/v1/images/generations` を通じて人物画像と衣服画像を渡します。Kling 4.0 の動画モデルには含まれません。
+
+| モデル | 主なアクセス方法 |
+
+|---|---|
+
+| `kolors-virtual-try-on-v1` | `/v1/images/generations` |
+
+| `kolors-virtual-try-on-v1-5` | `/v1/images/generations` |
+
+### Kling Videos
+
+Kling 4.0 は、標準の OpenAI/Sora prompt/seconds/size/input_reference、および Seedance content/duration/resolution/ratio/mode を直接サポートし、追加の contents/settings/options は不要です。旧エンベロープとの互換性も維持されます。mode=t2v/i2v/i2v_first_last/reference_images/reference_material はシナリオを区別します。参照素材がある場合のデフォルトは reference_material、ない場合のデフォルトは t2v です。
+
+| モデル | 主なアクセス方法 |
+
+|---|---|
+
+| `kling-4.0` | `/api/v3/contents/generations/tasks` / `/v1/videos` / `/text-to-video/kling-4.0` / `/image-to-video/kling-4.0` / `/omni-video/kling-4.0` |
+
+| `kling-4.0-1080p` | `/api/v3/contents/generations/tasks` / `/v1/videos` / `/text-to-video/kling-4.0` / `/image-to-video/kling-4.0` / `/omni-video/kling-4.0` |
+
+### MiniMax / Hailuo
+
+統一ビデオ機能で接続します。`minimax-h3` テキストからの動画生成、画像参照、音声参照に対応しています。`hailuo-2.3` 最初のフレーム画像が必要で、先頭フレーム画像からの動画生成に適しています。
+
+| モデル | 主なアクセス方法 |
+
+|---|---|
+
+| `minimax-h3` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
+
+| `hailuo-2.3` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
+
+| `hailuo*` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
+
+### Vidu
+
+Vidu Q4：`vidu-q4` は 720p 固定、`vidu-q4-540p` は 540p 固定で、3～16 秒の動画生成に対応しています。画像は最低 1 枚必要で、参照画像は最大 15 枚までサポートします。参照生成には MP3 音声を最大 3 本付加でき、各音声は 3～12 秒、最大 50MB です。テキストのみからの生成、開始・終了フレームの指定、参照動画には対応していません。複数の画像は共通の参照用であり、開始・終了位置を示すものではありません。タスクは `POST /v1/videos`、`POST /api/v3/contents/generations/tasks`、または Vidu 形式の `POST /ent/v2/img2video`、`POST /ent/v2/reference2video` で作成できます。統合エントリには `mode=reference_images` の使用を推奨します。音声付きの場合は `mode=reference_material` を使用してください。参照音声には `audio_urls` を使用できます。Seedance 形式では、標準の `content` の `audio_url` 項目も使用できます。`audio` のブールフィールドは生成音声のオン・オフを示し、参照音声 URL のリストとは別に使用します。解像度はモデル名と一致している必要があります。旧 Q3/Q2/V2 モデルは、引き続き各モデルの機能に応じて従来のインターフェースを使用してください。
+
+| モデル | 主なアクセス方法 |
+
+|---|---|
+
+| `vidu-q4` | `/ent/v2/...` / `/v1/videos` |
+
+| `vidu-q4-540p` | `/ent/v2/...` / `/v1/videos` |
+
+| `viduq3-turbo` | `/ent/v2/...` / `/v1/videos` |
+
+| `viduq2` | `/ent/v2/...` / `/v1/videos` |
+
+| `vidu2.0` | `/ent/v2/...` / `/v1/videos` |
+
+| `vidu*` | `/ent/v2/...` / `/v1/videos` |
+
+料金情報については、[料金ページ](https://www.newapi.si/pricing) をご覧ください。

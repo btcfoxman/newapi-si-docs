@@ -1,53 +1,68 @@
 ---
 title: "クイックスタート"
-description: "API キーを作成して、最初のモデルリクエストを送信します。"
+description: "API Key を取得し、Base URL を置き換えて最初のリクエストを送信します。"
 ---
 
-## 1. キーを作成する
+## ステップ1：API Key を取得する
 
-[NewAPIs コンソール](https://www.newapi.si/dashboard/overview)にログインし、API のキーのページでキーを作成します。アカウント残高、グループ、キーのモデルアクセス権限を確認してください。
+1. [NewAPIs API コンソール](https://www.newapi.si/dashboard/overview) にログインする
+2. トークンページに移動し、API Key を作成する
+3. 以降は `Authorization: Bearer YOUR_API_KEY` から利用します
 
-開発環境で環境変数を設定します。実際のキーをソースコードに記述しないでください。
-
-```bash
-export NEWAPIS_API_KEY="YOUR_API_KEY"
-```
-
-## 2. 利用可能なモデルを確認する
+## ステップ2：Base URL を設定する
 
 ```bash
-curl https://api.newapi.si/v1/models \
-  -H "Authorization: Bearer $NEWAPIS_API_KEY"
+API_BASE_URL="https://api.newapi.si"
 ```
 
-返された結果からチャットに対応するモデルを選び、以下の `YOUR_MODEL_ID` をそのモデルの完全な ID に置き換えます。一覧が空の場合は、まずアカウントの権限とプラットフォームで利用可能なチャネルを確認してください。
+既存のクライアントでデフォルトが以下のように記述されている場合：
 
-## 3. チャットリクエストを送信する
+- `https://api.openai.com`
+- `https://api.openai.com/v1`
 
-```bash
-curl https://api.newapi.si/v1/chat/completions \
-  -H "Authorization: Bearer $NEWAPIS_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"model":"YOUR_MODEL_ID","messages":[{"role":"user","content":"Hello!"}]}'
-```
+それぞれ次のように置き換えます：
 
-## Python SDK を使用する
+- `https://api.newapi.si`
+- `https://api.newapi.si`
+
+## ステップ 3: 最初のリクエストの送信
+
+### Python
 
 ```python
-import os
 from openai import OpenAI
 
 client = OpenAI(
-    api_key=os.environ["NEWAPIS_API_KEY"],
-    base_url="https://api.newapi.si/v1",
+    api_key="YOUR_API_KEY",
+    base_url="https://api.newapi.si",
 )
+
 response = client.chat.completions.create(
-    model="YOUR_MODEL_ID",
-    messages=[{"role": "user", "content": "Hello!"}],
+    model="gpt-4o",
+    messages=[{"role": "user", "content": "Hello, what can you do?"}],
 )
+
 print(response.choices[0].message.content)
 ```
 
-開発環境に OpenAI Python SDK をインストールしてください。SDK の Base URL には `/v1` が1回だけ含まれています。HTTP を直接呼び出す場合は、完全なインターフェースパスを使用してください。
+### cURL
 
-続けて、[インターフェースの仕様](/ja/base-spec)、[キーのセキュリティ](/ja/security)、[エラーのトラブルシューティング](/ja/error-codes)をお読みください。
+```bash
+curl https://api.newapi.si/v1/chat/completions   -H "Content-Type: application/json"   -H "Authorization: Bearer YOUR_API_KEY"   -d '{
+    "model": "gpt-4o",
+    "messages": [{"role": "user", "content": "Hello world!"}]
+  }'
+```
+
+## 導入のアドバイス
+
+- 新規プロジェクトは、まず OpenAI 互換 API から始める
+- 画像編集では、`multipart/form-data` とファイルフィールドの要件に必ず注意してください
+- 動画タスク API では、先に `task_id` または `operation_name` を保存してから照会してください
+- デバッグに失敗した場合は、まず HTTP のステータスコード、`error.code`、および `error.message` を確認する
+
+## 次のステップ
+
+- オンラインデバッグ：`ja/online-debug`を参照
+- AI コード生成：`ja/ai-codegen` を参照
+- モデルのグループ化と機能：`ja/models` を参照

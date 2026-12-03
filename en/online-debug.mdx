@@ -1,15 +1,22 @@
 ---
 title: "Online Debugging"
-description: "Enter parameters and inspect requests and responses on the API reference page."
+description: "You can send requests directly in the API Playground on the documentation page, without writing any code first."
 ---
 
-Open the [API reference](/api-reference/en/conventions), select an endpoint, and expand the debug panel.
+## Usage Steps
 
-1. Enter your own API key.
-2. Replace the example model with one available to your account.
-3. Fill in the request parameters according to the field descriptions, and check the request URL.
-4. Send the request and inspect the status code, response body, or task ID.
+1. Open the target API page and click `试一试`.
+2. Fill in `api_key` on the page. This value is only saved locally in the current browser; it will not be synced to the server or shared among team members.
+3. Fill in path parameters, query parameters, or the request body as required by the API.
+4. Click `发送` to view the response results and error messages.
 
-Debug requests make real API calls and may incur charges. For video and image generation, start with small test inputs.
+## Debugging Suggestions
 
-WebSocket, file uploads, or long-running streaming tasks may be better suited to debugging in a local SDK. If a request fails, first read [Troubleshooting](/en/error-codes).
+- First, confirm that Base URL, the API path, and the model name are correct.
+- For long-running task APIs, prioritize recording the returned `task_id` or `operation_name` before calling the query API.
+- If the API supports multiple parameter patterns, prioritize using the documentation's example request body to verify the minimum viable parameters.
+
+## Using with AI-Generated Code
+
+It is recommended to first complete a minimum viable request verification on the documentation page, then click "Copy Page" and send the entire page content to the AI to generate the formal invocation code.
+This way, the AI receives API page content that has already been manually verified, making the path, authentication method, and parameter patterns less likely to be wrong.

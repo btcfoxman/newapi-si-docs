@@ -1,0 +1,24 @@
+---
+title: "NewAPIs Music"
+description: "Create music generation tasks and query their results by task ID with NewAPIs."
+---
+
+`newapi-music` appelle par défaut `https://api.newapi.si` et lit les informations d’authentification depuis `NEWAPI_API_KEY`.
+
+## Commandes prises en charge
+
+| Commande | API | Utilisation |
+| --- | --- | --- |
+| `models` | `GET /v1/models` | Interroger les modèles disponibles |
+| `create` | `POST /suno/submit/music` | Créer une tâche musicale |
+| `status` | `GET /suno/fetch/{task_id}` | Interroger une tâche musicale par ID |
+
+## Exemples d’appel
+
+```bash
+node scripts/newapi-music.mjs models
+node scripts/newapi-music.mjs create --json music-request.json
+node scripts/newapi-music.mjs status --id task_xxx
+```
+
+Après avoir créé la tâche, enregistrez l’ID de tâche renvoyé, puis utilisez la commande de requête correspondante pour obtenir l’état. Pour les tâches longues, n’attendez pas en gardant une seule requête HTTP.

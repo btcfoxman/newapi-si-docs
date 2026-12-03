@@ -1,19 +1,258 @@
 ---
-title: "Modèles et protocoles"
-description: "Choisissez la méthode d’appel en fonction des modèles disponibles pour votre compte et du protocole de l’API."
+title: "Matrice des modèles et capacités"
+description: "Cette page présente les modèles actuellement disponibles dans les interfaces publiques de `new-api`, et non une liste d'exemples statique."
 ---
 
-Utilisez `GET /v1/models` pour consulter les modèles visibles avec la clé actuelle. La présence d’un modèle dans la liste ne signifie pas qu’il prend en charge toutes les interfaces ; vérifiez également ses capacités et la configuration du canal.
+## Groupement de modèles
 
-| Besoin | Interfaces courantes |
-| --- | --- |
-| Chat et entrées multimodales | `/v1/chat/completions` |
-| Protocole Responses | `/v1/responses` |
-| Protocole Claude Messages | `/v1/messages` |
-| Génération de contenu Gemini | `/v1beta/models/{model}:generateContent` |
-| Génération et édition d’images | `/v1/images/generations`, `/v1/images/edits` |
-| Voix et audio | `/v1/audio/speech`, `/v1/audio/transcriptions` |
-| Embeddings de texte et reclassement | `/v1/embeddings`, `/v1/rerank` |
-| Génération vidéo | Consultez le protocole vidéo correspondant dans la référence API |
+### SeedMusic
 
-N’ajoutez pas le nom du groupe ou le libellé affiché à l’ID du modèle. Pour connaître les prix et les modalités de facturation, consultez la [page des tarifs](https://www.newapi.si/pricing) et l’historique des appels dans la console.
+Utilisez le format client Suno. Lors de la soumission, transmettez `model=suno_music` et `upstream_model=sd-music-1.0-preview`, puis utilisez l’ID de tâche pour récupérer une piste audio. La durée est comprise entre 30 et 360 secondes. La tarification s’applique par piste.
+
+| Modèle | Méthode d'accès principale |
+
+|---|---|
+
+| `sd-music-1.0-preview` | `POST /suno/submit/music` / `GET /suno/fetch/{task_id}` |
+
+### Seedream
+
+5.0 Flash et Pro prennent en charge 1.5K et 2K. 5.5 prend en charge 1.5K et 2K.
+
+| Modèle | Méthode d'accès principale |
+
+|---|---|
+
+| `seedream-5.0-flash` | `/v1/images/generations` |
+
+| `seedream-5.0-pro` | `/v1/images/generations` |
+
+| `seedream-5.5` | `/v1/images/generations` |
+
+### Magi
+
+`magi-2-1080p` prend en charge les formats OpenAI `/v1/videos` et Ark `/api/v3/contents/generations/tasks`, interrogeables respectivement via `GET /{task_id}` sur leurs chemins correspondants. Résolution fixe de 1080p ; durée de génération de 4 à 30 secondes. Formats pris en charge : 16:9, 9:16, 1:1, 4:3, 3:4 et 21:9 ; le format 1:1 produit une sortie de 1440×1440. Le mode de référence accepte jusqu’à 10 images, 5 vidéos et 5 fichiers audio, soit 20 éléments au total. Chaque vidéo et fichier audio dure de 2 à 30 secondes ; la durée cumulée des vidéos ne dépasse pas 30 secondes, et celle des fichiers audio ne dépasse pas 30 secondes. Taille maximale : 30 MB pour les images, 200 MB pour les vidéos et 15 MB pour les fichiers audio. Le mode première et dernière image ne peut pas être combiné avec d’autres références d’images, de vidéos ou de fichiers audio. Dans le prompt, vous pouvez utiliser `<<<image_1>>>`, `<<<video_1>>>` et `<<<audio_1>>>` pour référencer les éléments dans l’ordre où ils sont fournis pour chaque type de média. Il n’existe actuellement aucun point d’accès distinct au format officiel de sand.ai.
+
+| Modèle | Méthode d'accès principale |
+
+|---|---|
+
+| `magi-2-1080p` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
+
+### Nano Banana
+
+Principalement utilisé pour la génération et l'édition d'images, supporte également l'accès au format natif Gemini.
+
+| Modèle | Méthode d'accès principale |
+
+|---|---|
+
+| `nano-banana` | `/v1/images/generations` / `/v1/images/edits` / `/v1beta/...` |
+
+| `nano-banana-2` | `/v1/images/generations` / `/v1/images/edits` / `/v1beta/...` |
+
+| `nano-banana-2-2k` | `/v1/images/generations` / `/v1/images/edits` / `/v1beta/...` |
+
+| `nano-banana-2-4k` | `/v1/images/generations` / `/v1/images/edits` / `/v1beta/...` |
+
+| `nano-banana-pro` | `/v1/images/generations` / `/v1/images/edits` / `/v1beta/...` |
+
+| `nano-banana-pro-2k` | `/v1/images/generations` / `/v1/images/edits` / `/v1beta/...` |
+
+| `nano-banana-pro-4k` | `/v1/images/generations` / `/v1/images/edits` / `/v1beta/...` |
+
+### Sora
+
+Privilégie le format vidéo compatible `/v1/videos` OpenAI, adapté à une intégration vidéo unifiée.
+
+| Modèle | Méthode d'accès principale |
+
+|---|---|
+
+| `sora-2` | `/v1/videos` |
+
+| `sora-2-pro` | `/v1/videos` |
+
+### Gemini Omni
+
+`gemini-omni` utilise new-api pour exposer le nom du modèle à l’extérieur ; il peut être appelé via `/v1/videos` ou `/api/v3/contents/generations/tasks` ; `mode=t2v/r2v/edit` permet de distinguer la génération de texte en image, la génération par référence et l’édition vidéo, et la durée s’adapte automatiquement aux paliers de 4 / 6 / 8 / 10 secondes.
+
+| Modèle | Méthode d'accès principale |
+
+|---|---|
+
+| `gemini-omni` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
+
+### HappyHorse
+
+Prend en charge le format officiel de génération vidéo d’Alibaba DashScope, ainsi qu’une intégration compatible via `/v1/videos`.
+
+| Modèle | Méthode d'accès principale |
+
+|---|---|
+
+| `happyhorse-1.0` | `/api/v1/services/aigc/video-generation/video-synthesis` / `/v1/videos` |
+
+| `happyhorse-1.0-i2v` | `/api/v1/services/aigc/video-generation/video-synthesis` / `/v1/videos` |
+
+| `happyhorse-1.0-t2v` | `/api/v1/services/aigc/video-generation/video-synthesis` / `/v1/videos` |
+
+| `happyhorse-1.0-r2v` | `/api/v1/services/aigc/video-generation/video-synthesis` / `/v1/videos` |
+
+| `happyhorse-1.0-video-edit` | `/api/v1/services/aigc/video-generation/video-synthesis` / `/v1/videos` |
+
+| `happyhorse-1.1` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
+
+| `happyhorse-1.1-1080p` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
+
+### Wan
+
+Veuillez vous référer à la documentation de l’API concernée.
+
+| Modèle | Méthode d'accès principale |
+
+|---|---|
+
+| `wan-3.0` | `/v1/videos` |
+
+| `wan-3.0-480p` | `/v1/videos` |
+
+| `wan-3.0-1080p` | `/v1/videos` |
+
+| `wan-3.0-prime` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
+
+| `wan-3.0-prime-1080p` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
+
+### Veo
+
+Le modèle principal Veo privilégie le format compatible `/v1/videos` ; `/v1beta/...` est réservé à la description du protocole natif de Veo. `gemini-omni` ne passe pas par le chemin natif de Google ; veuillez utiliser `/v1/videos` ou le format de tâche Seedance.
+
+| Modèle | Méthode d'accès principale |
+
+|---|---|
+
+| `veo3` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3-fast` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3-fast-frames` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3-frames` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3-pro` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3-pro-frames` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3.1` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3.1-4k` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3.1-components` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3.1-fast` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3.1-pro` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3.1-pro-4k` | `/v1/videos` / `/v1beta/...` |
+
+### Grok
+
+Le modèle de génération vidéo est actuellement public, il est recommandé de privilégier l'accès via l'interface vidéo unifiée.
+
+| Modèle | Méthode d'accès principale |
+
+|---|---|
+
+| `grok-imagine-1.0-video` | `/v1/videos` |
+
+| `grok-imagine-video-1.5-preview` | `/v1/videos` |
+
+| `grok-video-3` | `/v1/videos` |
+
+### Seedance
+
+Prend en charge le format natif `/api/v3/contents/generations/tasks`, ainsi qu’une intégration compatible via `/v1/videos` ; `gemini-omni` peut réutiliser ce format de tâche et utiliser `mode=t2v/r2v/edit` pour distinguer les capacités.
+
+| Modèle | Méthode d'accès principale |
+
+|---|---|
+
+| `sd-2-5-4k` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+| `sd-2-5-flash` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+| `sd-2-5-flash-480p` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+| `doubao-seedance-1-0-lite-i2v-250428` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+| `doubao-seedance-1-0-lite-t2v-250428` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+| `doubao-seedance-1-0-pro-250528` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+| `doubao-seedance-1-0-pro-fast-251015` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+| `doubao-seedance-1-5-pro-251215` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+| `doubao-seedance-2-0-260128` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+| `doubao-seedance-2-0-fast-260128` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+### Kolors Virtual Try-On
+
+Service d’essayage virtuel indépendant : transmettez l’image de la personne et l’image du vêtement via `/v1/images/generations` ; ne fait pas partie du modèle vidéo Kling 4.0.
+
+| Modèle | Méthode d'accès principale |
+
+|---|---|
+
+| `kolors-virtual-try-on-v1` | `/v1/images/generations` |
+
+| `kolors-virtual-try-on-v1-5` | `/v1/images/generations` |
+
+### Kling Videos
+
+Kling 4.0 prend directement en charge les paramètres standard OpenAI/Sora prompt/seconds/size/input_reference, ainsi que Seedance content/duration/resolution/ratio/mode, sans nécessiter de contents/settings/options supplémentaires. L'ancien format d'enveloppe reste compatible. mode=t2v/i2v/i2v_first_last/reference_images/reference_material distingue les scénarios ; en présence de ressources de référence, la valeur par défaut est reference_material, et sans ressource, elle est t2v.
+
+| Modèle | Méthode d'accès principale |
+
+|---|---|
+
+| `kling-4.0` | `/api/v3/contents/generations/tasks` / `/v1/videos` / `/text-to-video/kling-4.0` / `/image-to-video/kling-4.0` / `/omni-video/kling-4.0` |
+
+| `kling-4.0-1080p` | `/api/v3/contents/generations/tasks` / `/v1/videos` / `/text-to-video/kling-4.0` / `/image-to-video/kling-4.0` / `/omni-video/kling-4.0` |
+
+### MiniMax / Hailuo
+
+Utilisez l’intégration via la capacité vidéo unifiée. `minimax-h3` Prend en charge le texte-vers-vidéo, la référence d’image et la référence audio ; `hailuo-2.3` nécessite une image de première image, adaptée à la génération vidéo à partir d’une image de première image.
+
+| Modèle | Méthode d'accès principale |
+
+|---|---|
+
+| `minimax-h3` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
+
+| `hailuo-2.3` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
+
+| `hailuo*` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
+
+### Vidu
+
+Vidu Q4 : `vidu-q4` est fixé à 720p et `vidu-q4-540p` à 540p ; la génération de vidéos de 3 à 16 secondes est prise en charge. Au moins 1 image est requise, avec un maximum de 15 images de référence. La génération à partir de références peut inclure jusqu’à 3 fichiers audio MP3, de 3 à 12 secondes chacun et d’une taille maximale de 50 Mo. La génération uniquement à partir de texte, la spécification d’images de début et de fin, ainsi que les vidéos de référence ne sont pas prises en charge. Plusieurs images servent de références communes et n’indiquent pas les positions de début et de fin. Vous pouvez créer des tâches via `POST /v1/videos`, `POST /api/v3/contents/generations/tasks`, ou au format Vidu avec `POST /ent/v2/img2video` et `POST /ent/v2/reference2video`. Il est recommandé d’utiliser `mode=reference_images` comme point d’entrée unifié ; utilisez `mode=reference_material` avec de l’audio. Vous pouvez utiliser `audio_urls` pour l’audio de référence ; au format Seedance, vous pouvez également utiliser le champ `audio_url` de `content` standard. Le champ booléen `audio` contrôle la génération audio et s’utilise séparément de la liste d’URL d’audio de référence. La résolution doit correspondre au nom du modèle. Les anciens modèles Q3/Q2/V2 continuent d’utiliser leurs interfaces d’origine selon leurs capacités respectives.
+
+| Modèle | Méthode d'accès principale |
+
+|---|---|
+
+| `vidu-q4` | `/ent/v2/...` / `/v1/videos` |
+
+| `vidu-q4-540p` | `/ent/v2/...` / `/v1/videos` |
+
+| `viduq3-turbo` | `/ent/v2/...` / `/v1/videos` |
+
+| `viduq2` | `/ent/v2/...` / `/v1/videos` |
+
+| `vidu2.0` | `/ent/v2/...` / `/v1/videos` |
+
+| `vidu*` | `/ent/v2/...` / `/v1/videos` |
+
+Pour les informations de facturation, veuillez consulter la [page de tarification](https://www.newapi.si/pricing).

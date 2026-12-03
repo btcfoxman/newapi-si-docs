@@ -1,0 +1,23 @@
+---
+title: "Mã gọi API do AI tạo"
+description: "Trang này hướng dẫn cách sử dụng trực tiếp tính năng \"Sao chép trang\" trên trang tài liệu để AI tạo mã gọi (calling code) có thể chạy được."
+---
+
+## Cách làm khuyến nghị
+
+1. Mở trang API mục tiêu, nhấn trực tiếp vào "Sao chép trang"
+2. Gửi toàn bộ nội dung trang đã sao chép cho AI
+3. Cho AI biết ngôn ngữ bạn muốn sử dụng, các tham số nghiệp vụ và cách xử lý kết quả trả về
+4. Yêu cầu AI xuất mã yêu cầu hoàn chỉnh, xử lý lỗi và logic truy vấn tác vụ bất đồng bộ (nếu API có liên quan đến truy vấn tác vụ)
+5. Quay lại trang tài liệu hoặc trang kiểm thử để đối chiếu xem tên trường, đường dẫn và phương thức xác thực có khớp hay không
+
+## Gợi ý Prompt
+
+> Nội dung sau đây là toàn bộ nội dung trang mà tôi đã sao chép trực tiếp từ trang tài liệu API.
+> Vui lòng tạo mã gọi có thể chạy được dựa trên những nội dung này.
+> Yêu cầu:
+> 1. Sử dụng Bearer Token để xác thực
+> 2. Base URL sử dụng https://api.newapi.si
+> 3. Giữ nguyên đầy đủ phần thân yêu cầu và xử lý lỗi
+> 4. Dùng chú thích để đánh dấu model, API Key và các tham số nghiệp vụ cần thay thế
+> 5. Nếu đây là API tác vụ dài, vui lòng đồng thời tạo ví dụ truy vấn tác vụ

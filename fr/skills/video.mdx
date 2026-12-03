@@ -1,0 +1,29 @@
+---
+title: "NewAPIs Video"
+description: "Create and query Sora-compatible and Seedance-compatible video generation tasks with NewAPIs."
+---
+
+`newapi-video` appelle par défaut `https://api.newapi.si` et lit les informations d’authentification depuis `NEWAPI_API_KEY`.
+
+## Commandes prises en charge
+
+| Commande | API | Utilisation |
+| --- | --- | --- |
+| `models` | `GET /v1/models` | Interroger les modèles disponibles |
+| `sora-create` | `POST /v1/videos` | Créer une tâche vidéo compatible Sora |
+| `sora-status` | `GET /v1/videos/{task_id}` | Interroger une tâche vidéo compatible Sora |
+| `sora-content` | `GET /v1/videos/{task_id}/content` | Télécharger le résultat vidéo |
+| `seedance-create` | `POST /api/v3/contents/generations/tasks` | Créer une tâche vidéo Seedance |
+| `seedance-status` | `GET /api/v3/contents/generations/tasks/{task_id}` | Interroger une tâche vidéo Seedance |
+
+## Exemples d’appel
+
+```bash
+node scripts/newapi-video.mjs models
+node scripts/newapi-video.mjs sora-create --json video-request.json
+node scripts/newapi-video.mjs sora-status --id video_xxx
+node scripts/newapi-video.mjs seedance-create --json seedance-request.json
+node scripts/newapi-video.mjs seedance-status --id task_xxx
+```
+
+Après avoir créé la tâche, enregistrez l’ID de tâche renvoyé, puis utilisez la commande de requête correspondante pour obtenir l’état. Pour les tâches longues, n’attendez pas en gardant une seule requête HTTP.

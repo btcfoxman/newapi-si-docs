@@ -1,0 +1,32 @@
+---
+title: "Installation rapide"
+description: "Installez les skills NewAPIs, configurez la clé API et vérifiez que l’Agent peut accéder à NewAPIs."
+---
+
+## Prérequis système
+
+- Node.js 18 ou version ultérieure
+- Clé NewAPIs API valide
+- Un outil prenant en charge Agent Skills
+
+## Installer les Skills
+
+```bash
+npx skills add https://docs.newapi.si
+```
+
+## Configurer les variables d’environnement
+
+```bash
+export NEWAPI_BASE_URL="https://api.newapi.si"
+export NEWAPI_API_KEY="YOUR_API_KEY"
+```
+
+PowerShell：
+
+```powershell
+$env:NEWAPI_BASE_URL="https://api.newapi.si"
+$env:NEWAPI_API_KEY="YOUR_API_KEY"
+```
+
+N’inscrivez pas la vraie clé API dans le dépôt, les fichiers Skill ou les réponses de chat. Une fois la configuration terminée, demandez à l’Agent d’exécuter la commande `models` de n’importe quel Skill pour vérifier.

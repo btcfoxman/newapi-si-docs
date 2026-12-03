@@ -1,25 +1,114 @@
 ---
-title: "Tài liệu dành cho nhà phát triển NewAPIs"
-description: "Kết nối ứng dụng AI của bạn thông qua một điểm truy cập API."
+title: "Tổng quan dịch vụ"
+description: "Tài liệu tiếng Trung hiện tại dựa trên các giao diện công khai thực tế của `new-api`, đồng thời giữ lại phần tổng quan sản phẩm dễ hiểu hơn, giúp bạn nắm bắt phạm vi năng lực trước khi đi vào các trang giao diện cụ thể."
 ---
 
-NewAPIs tập trung các lệnh gọi mô hình, việc quản lý khóa và nhật ký sử dụng trong cùng một bảng điều khiển. Bạn có thể dùng SDK tương thích hoặc gửi trực tiếp yêu cầu HTTP.
-
 <CardGroup cols={2}>
-  <Card title="Bắt đầu nhanh" icon="rocket" href="/vi/quickstart">
-    Tạo khóa, truy vấn các mô hình hiện có và thực hiện lệnh gọi đầu tiên.
+  <Card title="Truy cập thống nhất" icon="code">
+    Ưu tiên cung cấp định dạng tương thích với OpenAI, các ứng dụng hiện có dựa trên OpenAI SDK hoặc HTTP thường chỉ cần thay thế Base URL và API Key.
   </Card>
-  <Card title="Tài liệu tham khảo API" icon="code" href="/api-reference/vi/conventions">
-    Xem các trường yêu cầu, cấu trúc phản hồi và ví dụ tương tác.
+  <Card title="Đa giao thức video" icon="film">
+    Đồng thời công bố `/v1/videos`, mô tả định dạng gốc của Seedance, Omni và Veo, cùng một số API video dành riêng cho từng mô hình.
+  </Card>
+  <Card title="Khả năng xử lý hình ảnh" icon="image">
+    Cung cấp API tạo và chỉnh sửa ảnh của OpenAI, đồng thời giữ lại các định dạng dành riêng cho mô hình như tạo ảnh Gemini.
+  </Card>
+  <Card title="Tạo nhạc" icon="music">
+    Cung cấp API tác vụ tạo nhạc, hỗ trợ mô tả bằng prompt, nhạc nhẹ/thuần đệm nhạc, chế độ nâng cao cho lời bài hát, và tra cứu kết quả qua task ID.
+  </Card>
+  <Card title="Truy vấn tác vụ dài" icon="clock">
+    Video, nhạc và một số tác vụ tạo nội dung dùng thống nhất task ID, response id hoặc operation name để tra cứu, phù hợp cho tích hợp bất đồng bộ và truy vấn lại.
   </Card>
 </CardGroup>
 
-## Ba địa chỉ thường dùng
+## Tổng quan về các khả năng công khai hiện tại
 
-| Mục đích | Địa chỉ |
-| --- | --- |
-| Trang web và bảng điều khiển | [www.newapi.si](https://www.newapi.si) |
-| Dịch vụ API | `https://api.newapi.si` |
-| OpenAI SDK Base URL | `https://api.newapi.si/v1` |
+### Văn bản và Phản hồi
+- `POST /v1/chat/completions`
+- `POST /v1/responses`
 
-Tài liệu giới thiệu các giao thức gọi được nền tảng hỗ trợ. Các mô hình, quyền và giá thực tế áp dụng tùy theo tài khoản, danh sách mô hình và [trang giá](https://www.newapi.si/pricing) của bạn.
+### Hình ảnh
+- `POST /v1/images/generations`
+- `POST /v1/images/edits`
+- `POST /v1beta/models/{model}:generateContent`
+
+### Nhạc
+- `POST /suno/submit/music`
+- `GET /suno/fetch/{task_id}`
+
+### Video
+- `POST /v1/videos`
+- `GET /v1/videos/{task_id}`
+- `POST /api/v3/contents/generations/tasks`
+- `GET /api/v3/contents/generations/tasks/{task_id}`
+- `POST /api/v1/services/aigc/video-generation/video-synthesis`
+- `GET /api/v1/tasks/{task_id}`
+- `POST /ent/v2/text2video`
+- `POST /ent/v2/img2video`
+- `POST /ent/v2/start-end2video`
+- `POST /ent/v2/reference2video`
+- `GET /ent/v2/tasks/{task_id}/creations`
+- `POST /v1beta/models/{model}:predictLongRunning`
+- `GET /v1beta/{operation_name}`
+- API video dành riêng cho mô hình như Kling
+
+## Các dòng mô hình công khai hiện tại
+### SeedMusic
+- Tổng cộng 1 mô hình công khai
+- `sd-music-1.0-preview`
+
+### Seedream
+- Tổng cộng 3 mô hình công khai
+- `seedream-5.0-flash`、`seedream-5.0-pro`、`seedream-5.5`
+
+### Magi
+- Tổng cộng 1 mô hình công khai
+- `magi-2-1080p`
+
+### Nano Banana
+- Tổng cộng 7 mô hình công khai
+- `nano-banana`、`nano-banana-2`、`nano-banana-2-2k`、`nano-banana-2-4k`、`nano-banana-pro`、`nano-banana-pro-2k`、`nano-banana-pro-4k`
+
+### Sora
+- Tổng cộng 2 mô hình công khai
+- `sora-2`、`sora-2-pro`
+
+### Gemini Omni
+- Tổng cộng 1 mô hình công khai
+- `gemini-omni`
+
+### HappyHorse
+- Tổng cộng 7 mô hình công khai
+- `happyhorse-1.0`、`happyhorse-1.0-i2v`、`happyhorse-1.0-t2v`、`happyhorse-1.0-r2v`、`happyhorse-1.0-video-edit`、`happyhorse-1.1`、`happyhorse-1.1-1080p`
+
+### Wan
+- Tổng cộng 5 mô hình công khai
+- `wan-3.0`、`wan-3.0-480p`、`wan-3.0-1080p`、`wan-3.0-prime`、`wan-3.0-prime-1080p`
+
+### Veo
+- Tổng cộng 12 mô hình công khai
+- `veo3`、`veo3-fast`、`veo3-fast-frames`、`veo3-frames`、`veo3-pro`、`veo3-pro-frames`、`veo3.1`、`veo3.1-4k`、`veo3.1-components`、`veo3.1-fast`、`veo3.1-pro`、`veo3.1-pro-4k`
+
+### Grok
+- Tổng cộng 3 mô hình công khai
+- `grok-imagine-1.0-video`、`grok-imagine-video-1.5-preview`、`grok-video-3`
+
+### Seedance
+- Tổng cộng 10 mô hình công khai
+- `sd-2-5-4k`、`sd-2-5-flash`、`sd-2-5-flash-480p`、`doubao-seedance-1-0-lite-i2v-250428`、`doubao-seedance-1-0-lite-t2v-250428`、`doubao-seedance-1-0-pro-250528`、`doubao-seedance-1-0-pro-fast-251015`、`doubao-seedance-1-5-pro-251215`、`doubao-seedance-2-0-260128`、`doubao-seedance-2-0-fast-260128`
+
+### Kolors Virtual Try-On
+- Tổng cộng 2 mô hình công khai
+- `kolors-virtual-try-on-v1`、`kolors-virtual-try-on-v1-5`
+
+### Kling Videos
+- Tổng cộng 2 mô hình công khai
+- `kling-4.0`、`kling-4.0-1080p`
+
+### MiniMax / Hailuo
+- Tổng cộng 3 mô hình công khai
+- `minimax-h3`、`hailuo-2.3`、`hailuo*`
+
+### Vidu
+- Tổng cộng 6 mô hình công khai
+- `vidu-q4`、`vidu-q4-540p`、`viduq3-turbo`、`viduq2`、`vidu2.0`、`vidu*`

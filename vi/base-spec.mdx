@@ -1,26 +1,11 @@
 ---
-title: "Quy ước API"
-description: "Tìm hiểu về địa chỉ yêu cầu, xác thực, đầu ra dạng luồng và tác vụ bất đồng bộ."
 ---
 
-## Địa chỉ yêu cầu
+﻿---
+title: "Quy chuẩn cơ bản"
+description: "Base URL、Khuyến nghị về timeout và retry"
+---
 
-Địa chỉ gốc của API là `https://api.newapi.si`. Base URL của OpenAI SDK là `https://api.newapi.si/v1`. Các giao thức như Gemini và Kling sử dụng đường dẫn giao diện đầy đủ riêng; không thêm `/v1` lần nữa.
-
-## Định dạng yêu cầu
-
-Giao diện JSON sử dụng `Content-Type: application/json`. Giao diện tải tệp lên sử dụng `multipart/form-data`; client SDK hoặc HTTP sẽ tự động tạo boundary.
-
-Đối với tên mô hình, hãy sử dụng ID đầy đủ do `/v1/models` trả về. Các mô hình khác nhau có thể hỗ trợ những tham số, loại đầu vào và độ dài ngữ cảnh khác nhau.
-
-## Đầu ra dạng luồng
-
-Với giao diện trò chuyện hỗ trợ đầu ra dạng luồng, có thể đặt `stream: true`. Client cần đọc từng sự kiện và xử lý khi kết nối kết thúc; không phân tích phản hồi dạng luồng như một đối tượng JSON hoàn chỉnh.
-
-## Tác vụ bất đồng bộ
-
-Các giao diện xử lý video thường trả về ID tác vụ trước, sau đó dùng giao diện truy vấn tương ứng để lấy trạng thái. Đợi tác vụ hoàn tất rồi đọc nội dung được tạo. Tăng khoảng thời gian giữa các lần thăm dò cho phù hợp để tránh gửi lặp lại cùng một yêu cầu tạo nội dung.
-
-## Thời gian chờ và thử lại
-
-Hết thời gian chờ mạng không nhất thiết có nghĩa là máy chủ chưa xử lý yêu cầu. Trước khi thử lại yêu cầu tạo nội dung, hãy kiểm tra nhật ký gọi API hoặc trạng thái tác vụ. Với lỗi giới hạn tốc độ, hãy dùng cơ chế lùi theo cấp số nhân và giới hạn số lần thử lại.
+- Base URL：`https://api.newapi.si`
+- Thời gian chờ (timeout) khuyến nghị: 30 giây
+- `429/503` Sử dụng thử lại với cơ chế lũy thừa (exponential backoff)

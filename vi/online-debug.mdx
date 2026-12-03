@@ -1,15 +1,22 @@
 ---
 title: "Gỡ lỗi trực tuyến"
-description: "Điền tham số và kiểm tra yêu cầu cùng phản hồi trên trang tham khảo API."
+description: "Bạn có thể gửi yêu cầu trực tiếp trong API Playground trên trang tài liệu mà không cần viết mã trước."
 ---
 
-Mở [tài liệu tham khảo [API](/api-reference/vi/conventions), chọn giao diện và mở rộng bảng gỡ lỗi.
+## Các bước thực hiện
 
-1. Nhập khóa API của bạn.
-2. Thay mô hình mẫu bằng mô hình hiện có trong tài khoản của bạn.
-3. Điền các tham số yêu cầu theo mô tả trường và kiểm tra địa chỉ yêu cầu.
-4. Gửi yêu cầu và kiểm tra mã trạng thái, nội dung phản hồi hoặc ID tác vụ.
+1. Mở trang API mục tiêu, nhấp vào `试一试`.
+2. Điền `api_key` vào trong trang. Giá trị này chỉ được lưu cục bộ trong trình duyệt hiện tại, không đồng bộ lên máy chủ và không chia sẻ giữa các thành viên trong nhóm.
+3. Điền tham số đường dẫn (path parameters), tham số truy vấn (query parameters) hoặc thân yêu cầu (request body) theo yêu cầu của API.
+4. Nhấp vào `发送` để xem kết quả phản hồi và thông tin lỗi.
 
-Yêu cầu gỡ lỗi sẽ gọi giao diện thực tế và có thể phát sinh phí. Với tác vụ tạo video và hình ảnh, hãy dùng đầu vào thử nghiệm nhỏ trước.
+## Gợi ý gỡ lỗi
 
-WebSocket, tải tệp lên hoặc tác vụ truyền phát kéo dài có thể phù hợp hơn khi gỡ lỗi cục bộ bằng SDK. Nếu thất bại, hãy đọc phần [khắc phục sự cố](/vi/error-codes) trước.
+- Trước tiên hãy xác nhận Base URL, đường dẫn API và tên mô hình có chính xác không.
+- Đối với các API tác vụ dài, hãy ưu tiên ghi lại `task_id` hoặc `operation_name` được trả về, sau đó mới gọi API truy vấn.
+- Nếu API hỗ trợ nhiều chế độ tham số, hãy ưu tiên sử dụng thân yêu cầu mẫu trong tài liệu để xác thực các tham số khả dụng tối thiểu.
+
+## Sử dụng kết hợp với mã do AI tạo
+
+Nên hoàn thành việc xác thực yêu cầu khả dụng tối thiểu trên trang tài liệu trước, sau đó nhấp vào "Sao chép trang" và gửi toàn bộ nội dung trang cho AI để tạo mã gọi chính thức.
+Nhờ vậy, AI sẽ nhận được nội dung trang API đã được con người xác nhận, nên đường dẫn, phương thức xác thực và mẫu tham số sẽ ít bị sai hơn.

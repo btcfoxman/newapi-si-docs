@@ -1,14 +1,31 @@
 ---
-title: "Sécurité des clés"
-description: "Protégez votre clé API et contrôlez les autorisations d’appel de l’application."
+title: "Authentification et sécurité"
+description: "Protégez vos jetons API et la sécurité de vos données"
 ---
 
-Transmettez la clé via `Authorization: Bearer YOUR_API_KEY`. Utilisez uniquement des HTTPS.
+## Authentification (Authentication)
 
-- Stockez les clés dans des variables d’environnement côté serveur ou dans un service de gestion des clés.
-- Créez une clé distincte pour chaque application et définissez des quotas, une date d’expiration et des autorisations de modèle appropriés.
-- Ne placez pas de clés dans le code JavaScript côté client, les dépôts publics, les captures d’écran ou les liens partagés.
-- Si une clé est compromise, révoquez-la immédiatement dans la console, puis créez-en une nouvelle et vérifiez les relevés d’utilisation.
-- Masquez dans les journaux l’en-tête de requête Authorization ainsi que les informations personnelles présentes dans le contenu des requêtes.
+API utilise le mécanisme standard de Bearer Token pour l’authentification.
 
-Le débogage interactif de la documentation utilise la clé que vous saisissez. Utilisez-le uniquement sur un appareil de confiance et effacez la clé une fois le débogage terminé.
+### Format du Header
+```text
+Authorization: Bearer YOUR_API_KEY
+```
+
+## Spécifications de sécurité des jetons
+
+### 1. Principe du moindre privilège
+Si vous distribuez la clé API à un partenaire externe, restreignez dans la console les éléments suivants pour cette clé :
+- **Portée du modèle** : autoriser uniquement l'appel de modèles spécifiques.
+- **Délai d'expiration** : définir une expiration à court terme pour réduire les risques.
+- **Liste blanche d'IP** : restreindre les adresses IP des appelants.
+
+### 2. Interdiction stricte du codage en dur côté client
+N’insérez jamais directement le jeton `sk-` dans le JavaScript côté client ou le code d’une application mobile. Tous les appels API doivent être relayés par le serveur backend, ou utiliser notre système de distribution sécurisé pour générer des jetons de courte durée.
+
+### 3. Confidentialité des données
+Nous ne stockons pas le contenu de vos conversations. API sert uniquement de nœud de relais haute performance ; le contenu des conversations circule en mémoire et est transmis directement au fournisseur de service sous-jacent.
+
+## Surveillance et audit
+
+Vous pouvez suivre en temps réel les détails de chaque appel API sur la page « Journaux » de la console. Si vous avez des questions concernant la sécurité, obtenez de l’aide via [Contact et commentaires](https://www.newapi.si/about).

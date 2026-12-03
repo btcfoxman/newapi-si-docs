@@ -1,14 +1,31 @@
 ---
-title: "Bảo mật khóa"
-description: "Bảo vệ khóa API và kiểm soát quyền gọi API của ứng dụng."
+title: "Xác thực và Bảo mật"
+description: "Bảo vệ API token và dữ liệu của bạn"
 ---
 
-Truyền khóa qua `Authorization: Bearer YOUR_API_KEY`. Chỉ sử dụng HTTPS.
+## Xác thực mã thông báo (Authentication)
 
-- Lưu khóa trong biến môi trường phía máy chủ hoặc dịch vụ quản lý khóa.
-- Tạo khóa riêng cho từng ứng dụng, đồng thời thiết lập hạn mức, thời hạn và quyền truy cập mô hình phù hợp.
-- Không đưa khóa vào JavaScript phía máy khách, kho lưu trữ công khai, ảnh chụp màn hình hoặc liên kết chia sẻ.
-- Nếu khóa bị lộ, hãy thu hồi khóa ngay trong bảng điều khiển, sau đó tạo khóa mới và kiểm tra nhật ký sử dụng.
-- Ẩn tiêu đề yêu cầu Authorization và thông tin cá nhân trong nội dung yêu cầu khỏi nhật ký.
+NewAPIs API sử dụng cơ chế Bearer Token tiêu chuẩn để xác thực danh tính.
 
-Tính năng gỡ lỗi tương tác trong tài liệu sẽ sử dụng khóa bạn chủ động nhập. Chỉ sử dụng trên thiết bị đáng tin cậy và xóa khóa sau khi gỡ lỗi xong.
+### Định dạng Header
+```text
+Authorization: Bearer YOUR_API_KEY
+```
+
+## Quy định an toàn mã thông báo
+
+### 1. Nguyên tắc đặc quyền tối thiểu
+Nếu bạn phân phối API Key cho đối tác bên ngoài, hãy giới hạn Key đó trong bảng điều khiển cho các mục cụ thể sau:
+- **Phạm vi mô hình**: Chỉ cho phép gọi các mô hình cụ thể.
+- **Thời gian hết hạn**: Thiết lập thời gian hiệu lực ngắn để giảm thiểu rủi ro.
+- **Danh sách trắng IP**: Giới hạn địa chỉ IP của bên gọi.
+
+### 2. Nghiêm cấm mã hóa cứng ở phía máy khách
+Tuyệt đối không ghi trực tiếp token `sk-` vào JavaScript phía front-end hoặc mã ứng dụng di động. Tất cả các lệnh gọi API nên được trung chuyển qua máy chủ backend, hoặc tạo token ngắn hạn thông qua hệ thống phân phối an toàn của chúng tôi.
+
+### 3. Quyền riêng tư dữ liệu
+Chúng tôi không lưu trữ nội dung hội thoại của bạn. API chỉ đóng vai trò là nút trung chuyển hiệu năng cao; nội dung hội thoại sẽ được truyền trong bộ nhớ và chuyển tiếp trực tiếp đến nhà cung cấp dịch vụ nền tảng.
+
+## Giám sát và Kiểm tra
+
+Bạn có thể theo dõi chi tiết từng lệnh gọi API theo thời gian thực trên trang “Nhật ký” trong bảng điều khiển. Nếu có thắc mắc về bảo mật, hãy nhận trợ giúp qua [Liên hệ và phản hồi](https://www.newapi.si/about).

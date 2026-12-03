@@ -1,53 +1,68 @@
 ---
 title: "Быстрый старт"
-description: "Создайте ключ API и отправьте первый запрос к модели."
+description: "Получите ключ API, замените Base URL и отправьте первый запрос."
 ---
 
-## 1. Создание ключа
+## Шаг 1: Получите API Key
 
-Войдите в [консоль NewAPIs](https://www.newapi.si/dashboard/overview) и создайте ключ на странице ключей API. Проверьте баланс учетной записи, группу и разрешения ключа на доступ к моделям.
+1. Войдите в [консоль API NewAPIs](https://www.newapi.si/dashboard/overview)
+2. Перейдите на страницу токенов, чтобы создать API Key
+3. В дальнейшем используйте через `Authorization: Bearer YOUR_API_KEY`
 
-Настройте переменную среды в своей среде разработки. Не записывайте настоящий ключ в исходный код.
-
-```bash
-export NEWAPIS_API_KEY="YOUR_API_KEY"
-```
-
-## 2. Получение списка доступных моделей
+## Шаг 2: Настройте Base URL
 
 ```bash
-curl https://api.newapi.si/v1/models \
-  -H "Authorization: Bearer $NEWAPIS_API_KEY"
+API_BASE_URL="https://api.newapi.si"
 ```
 
-Выберите в ответе модель с поддержкой чата и замените приведенное ниже значение `YOUR_MODEL_ID` на ее полный ID. Если список пуст, сначала проверьте разрешения учетной записи и доступные на платформе каналы.
+Если в существующем клиенте по умолчанию указано:
 
-## 3. Отправка запроса чата
+- `https://api.openai.com`
+- `https://api.openai.com/v1`
 
-```bash
-curl https://api.newapi.si/v1/chat/completions \
-  -H "Authorization: Bearer $NEWAPIS_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"model":"YOUR_MODEL_ID","messages":[{"role":"user","content":"Hello!"}]}'
-```
+То замените их соответственно на:
 
-## Использование Python SDK
+- `https://api.newapi.si`
+- `https://api.newapi.si`
+
+## Шаг 3: Выполнение первого запроса
+
+### Python
 
 ```python
-import os
 from openai import OpenAI
 
 client = OpenAI(
-    api_key=os.environ["NEWAPIS_API_KEY"],
-    base_url="https://api.newapi.si/v1",
+    api_key="YOUR_API_KEY",
+    base_url="https://api.newapi.si",
 )
+
 response = client.chat.completions.create(
-    model="YOUR_MODEL_ID",
-    messages=[{"role": "user", "content": "Hello!"}],
+    model="gpt-4o",
+    messages=[{"role": "user", "content": "Hello, what can you do?"}],
 )
+
 print(response.choices[0].message.content)
 ```
 
-Установите OpenAI Python SDK в среде разработки. Base URL в SDK содержит `/v1` только один раз; при прямом вызове HTTP используйте полный путь интерфейса.
+### cURL
 
-Затем ознакомьтесь с разделами [Соглашения об интерфейсах](/ru/base-spec), [Безопасность ключей](/ru/security) и [Устранение ошибок](/ru/error-codes).
+```bash
+curl https://api.newapi.si/v1/chat/completions   -H "Content-Type: application/json"   -H "Authorization: Bearer YOUR_API_KEY"   -d '{
+    "model": "gpt-4o",
+    "messages": [{"role": "user", "content": "Hello world!"}]
+  }'
+```
+
+## Рекомендации по интеграции
+
+- Для новых проектов в первую очередь начинайте с совместимого интерфейса OpenAI
+- При редактировании изображений обязательно учитывайте требования к `multipart/form-data` и полям файла
+- Для интерфейса видеозадач сначала сохраните `task_id` или `operation_name`, а затем выполняйте запрос
+- Если отладка не удалась, в первую очередь проверьте коды состояния HTTP, `error.code` и `error.message`
+
+## Дальнейшие шаги
+
+- Онлайн-отладка: см.  `ru/online-debug%60
+- Генерация кода вызова с помощью ИИ: см.  `ru/ai-codegen%60
+- Группы моделей и их возможности: см.  `ru/models%60

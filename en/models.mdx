@@ -1,19 +1,258 @@
 ---
-title: "Models and Protocols"
-description: "Choose how to make calls based on the models available to your account and the API protocol."
+title: "Model and Capability Matrix"
+description: "This page displays the models currently available in the public `new-api` endpoints, rather than a static list of examples."
 ---
 
-Use `GET /v1/models` to query the models visible to the current key. A model appearing in the list does not mean it supports every API; check the model's capabilities and the channel configuration as well.
+## Model Grouping
 
-| Use Case | Common APIs |
-| --- | --- |
-| Chat and multimodal input | `/v1/chat/completions` |
-| Responses protocol | `/v1/responses` |
-| Claude Messages protocol | `/v1/messages` |
-| Gemini content generation | `/v1beta/models/{model}:generateContent` |
-| Image generation and editing | `/v1/images/generations`, `/v1/images/edits` |
-| Speech and audio | `/v1/audio/speech`, `/v1/audio/transcriptions` |
-| Text embeddings and reranking | `/v1/embeddings`, `/v1/rerank` |
-| Video generation | See the corresponding video protocol in the API reference |
+### SeedMusic
 
-Do not append group names or display labels to the model ID. For pricing and billing, see the [pricing page](https://www.newapi.si/pricing) and the call records in the console.
+Use the Suno client format. Pass `model=suno_music` and `upstream_model=sd-music-1.0-preview` when submitting, then query a single audio track by task ID. The duration is 30–360 seconds, and pricing is per track.
+
+| Model | Primary Integration Method |
+
+|---|---|
+
+| `sd-music-1.0-preview` | `POST /suno/submit/music` / `GET /suno/fetch/{task_id}` |
+
+### Seedream
+
+5.0 Flash and Pro support 1.5K and 2K. 5.5 supports 1.5K and 2K.
+
+| Model | Primary Integration Method |
+
+|---|---|
+
+| `seedream-5.0-flash` | `/v1/images/generations` |
+
+| `seedream-5.0-pro` | `/v1/images/generations` |
+
+| `seedream-5.5` | `/v1/images/generations` |
+
+### Magi
+
+`magi-2-1080p` supports the OpenAI `/v1/videos` and Ark `/api/v3/contents/generations/tasks` formats, which are queried using `GET /{task_id}` on their respective paths. Resolution is fixed at 1080p, with a generation duration of 4–30 seconds. Supported aspect ratios are 16:9, 9:16, 1:1, 4:3, 3:4, and 21:9; 1:1 outputs at 1440×1440. Reference mode supports up to 10 images, 5 video clips, and 5 audio clips, for a total of 20 assets. Each video and audio clip must be 2–30 seconds long. The total duration of all videos must not exceed 30 seconds, and the total duration of all audio must not exceed 30 seconds. The maximum file sizes are 30 MB for images, 200 MB for video, and 15 MB for audio. First-and-last-frame mode cannot be combined with other image, video, or audio references. Prompts can use `<<<image_1>>>`, `<<<video_1>>>`, and `<<<audio_1>>>` to refer to assets in the order they are provided for each type. There is currently no standalone official format endpoint for sand.ai.
+
+| Model | Primary Integration Method |
+
+|---|---|
+
+| `magi-2-1080p` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
+
+### Nano Banana
+
+Primarily used for image generation and editing; also supports Gemini native format integration.
+
+| Model | Primary Integration Method |
+
+|---|---|
+
+| `nano-banana` | `/v1/images/generations` / `/v1/images/edits` / `/v1beta/...` |
+
+| `nano-banana-2` | `/v1/images/generations` / `/v1/images/edits` / `/v1beta/...` |
+
+| `nano-banana-2-2k` | `/v1/images/generations` / `/v1/images/edits` / `/v1beta/...` |
+
+| `nano-banana-2-4k` | `/v1/images/generations` / `/v1/images/edits` / `/v1beta/...` |
+
+| `nano-banana-pro` | `/v1/images/generations` / `/v1/images/edits` / `/v1beta/...` |
+
+| `nano-banana-pro-2k` | `/v1/images/generations` / `/v1/images/edits` / `/v1beta/...` |
+
+| `nano-banana-pro-4k` | `/v1/images/generations` / `/v1/images/edits` / `/v1beta/...` |
+
+### Sora
+
+Prefer the `/v1/videos` OpenAI video-compatible format, which is suitable for unified video integration.
+
+| Model | Primary Integration Method |
+
+|---|---|
+
+| `sora-2` | `/v1/videos` |
+
+| `sora-2-pro` | `/v1/videos` |
+
+### Gemini Omni
+
+`gemini-omni` uses new-api to expose public model names, which can be invoked via `/v1/videos` or `/api/v3/contents/generations/tasks`; use `mode=t2v/r2v/edit` to distinguish text-to-video, reference-based generation, and video editing, and the duration will be automatically mapped to the 4 / 6 / 8 / 10-second tiers.
+
+| Model | Primary Integration Method |
+
+|---|---|
+
+| `gemini-omni` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
+
+### HappyHorse
+
+Supports Alibaba DashScope official video generation format, and also supports compatible integration via `/v1/videos`.
+
+| Model | Primary Integration Method |
+
+|---|---|
+
+| `happyhorse-1.0` | `/api/v1/services/aigc/video-generation/video-synthesis` / `/v1/videos` |
+
+| `happyhorse-1.0-i2v` | `/api/v1/services/aigc/video-generation/video-synthesis` / `/v1/videos` |
+
+| `happyhorse-1.0-t2v` | `/api/v1/services/aigc/video-generation/video-synthesis` / `/v1/videos` |
+
+| `happyhorse-1.0-r2v` | `/api/v1/services/aigc/video-generation/video-synthesis` / `/v1/videos` |
+
+| `happyhorse-1.0-video-edit` | `/api/v1/services/aigc/video-generation/video-synthesis` / `/v1/videos` |
+
+| `happyhorse-1.1` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
+
+| `happyhorse-1.1-1080p` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
+
+### Wan
+
+Refer to the specific API documentation.
+
+| Model | Primary Integration Method |
+
+|---|---|
+
+| `wan-3.0` | `/v1/videos` |
+
+| `wan-3.0-480p` | `/v1/videos` |
+
+| `wan-3.0-1080p` | `/v1/videos` |
+
+| `wan-3.0-prime` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
+
+| `wan-3.0-prime-1080p` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
+
+### Veo
+
+For the Veo primary model, prefer the `/v1/videos` compatible format; `/v1beta/...` reserves notes for the Veo native protocol. `gemini-omni` does not use the Google native path; please use `/v1/videos` or the Seedance task format.
+
+| Model | Primary Integration Method |
+
+|---|---|
+
+| `veo3` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3-fast` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3-fast-frames` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3-frames` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3-pro` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3-pro-frames` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3.1` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3.1-4k` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3.1-components` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3.1-fast` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3.1-pro` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3.1-pro-4k` | `/v1/videos` / `/v1beta/...` |
+
+### Grok
+
+The currently released model is a video generation model; it is recommended to prioritize integration via the unified video interface.
+
+| Model | Primary Integration Method |
+
+|---|---|
+
+| `grok-imagine-1.0-video` | `/v1/videos` |
+
+| `grok-imagine-video-1.5-preview` | `/v1/videos` |
+
+| `grok-video-3` | `/v1/videos` |
+
+### Seedance
+
+Supports the `/api/v3/contents/generations/tasks` native format, and also supports compatible integration via `/v1/videos`; `gemini-omni` can reuse this task format and use `mode=t2v/r2v/edit` to differentiate capabilities.
+
+| Model | Primary Integration Method |
+
+|---|---|
+
+| `sd-2-5-4k` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+| `sd-2-5-flash` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+| `sd-2-5-flash-480p` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+| `doubao-seedance-1-0-lite-i2v-250428` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+| `doubao-seedance-1-0-lite-t2v-250428` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+| `doubao-seedance-1-0-pro-250528` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+| `doubao-seedance-1-0-pro-fast-251015` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+| `doubao-seedance-1-5-pro-251215` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+| `doubao-seedance-2-0-260128` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+| `doubao-seedance-2-0-fast-260128` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+### Kolors Virtual Try-On
+
+A standalone virtual try-on service that uploads a person image and a garment image via `/v1/images/generations`; it is not part of the Kling 4.0 video model.
+
+| Model | Primary Integration Method |
+
+|---|---|
+
+| `kolors-virtual-try-on-v1` | `/v1/images/generations` |
+
+| `kolors-virtual-try-on-v1-5` | `/v1/images/generations` |
+
+### Kling Videos
+
+Kling 4.0 directly supports the standard OpenAI/Sora parameters prompt/seconds/size/input_reference, as well as Seedance parameters content/duration/resolution/ratio/mode, with no additional contents/settings/options required. The legacy envelope remains compatible. mode=t2v/i2v/i2v_first_last/reference_images/reference_material distinguishes scenarios; when reference materials are provided, the default is reference_material, and when none are provided, the default is t2v.
+
+| Model | Primary Integration Method |
+
+|---|---|
+
+| `kling-4.0` | `/api/v3/contents/generations/tasks` / `/v1/videos` / `/text-to-video/kling-4.0` / `/image-to-video/kling-4.0` / `/omni-video/kling-4.0` |
+
+| `kling-4.0-1080p` | `/api/v3/contents/generations/tasks` / `/v1/videos` / `/text-to-video/kling-4.0` / `/image-to-video/kling-4.0` / `/omni-video/kling-4.0` |
+
+### MiniMax / Hailuo
+
+Use the unified video capability for integration. `minimax-h3` Supports text-to-video, image references, and audio references; `hailuo-2.3` requires a first-frame image and is suitable for first-frame image-to-video.
+
+| Model | Primary Integration Method |
+
+|---|---|
+
+| `minimax-h3` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
+
+| `hailuo-2.3` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
+
+| `hailuo*` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
+
+### Vidu
+
+Vidu Q4: `vidu-q4` is fixed at 720p, and `vidu-q4-540p` is fixed at 540p. Supports generating 3–16 second videos. At least 1 image is required, with up to 15 reference images supported. Reference-based generation can include up to 3 MP3 audio clips, each 3–12 seconds and up to 50 MB. Pure text-to-video, specified first and last frames, and reference videos are not supported. Multiple images are used as shared references and do not indicate first/last-frame positions. Tasks can be created through `POST /v1/videos`, `POST /api/v3/contents/generations/tasks`, or the Vidu formats `POST /ent/v2/img2video` and `POST /ent/v2/reference2video`. For the unified entry point, `mode=reference_images` is recommended; use `mode=reference_material` when including audio. Reference audio can use `audio_urls`; the Seedance format can also use the `audio_url` field of the standard `content`. The `audio` boolean field controls whether audio is generated and is used separately from the reference audio URL list. The resolution must match the model name. Legacy Q3/Q2/V2 models should continue using their original APIs according to their respective capabilities.
+
+| Model | Primary Integration Method |
+
+|---|---|
+
+| `vidu-q4` | `/ent/v2/...` / `/v1/videos` |
+
+| `vidu-q4-540p` | `/ent/v2/...` / `/v1/videos` |
+
+| `viduq3-turbo` | `/ent/v2/...` / `/v1/videos` |
+
+| `viduq2` | `/ent/v2/...` / `/v1/videos` |
+
+| `vidu2.0` | `/ent/v2/...` / `/v1/videos` |
+
+| `vidu*` | `/ent/v2/...` / `/v1/videos` |
+
+For pricing information, visit: [Pricing page](https://www.newapi.si/pricing).

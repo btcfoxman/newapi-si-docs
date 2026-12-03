@@ -1,53 +1,68 @@
 ---
 title: "Démarrage rapide"
-description: "Créez une clé API et envoyez votre première requête à un modèle."
+description: "Obtenez la clé API, remplacez Base URL et envoyez la première requête."
 ---
 
-## 1. Créer une clé
+## Étape 1 : obtenir la clé API
 
-Connectez-vous à la [console NewAPIs](https://www.newapi.si/dashboard/overview) et créez une clé sur la page des clés API. Vérifiez le solde du compte, le groupe et les autorisations d’accès aux modèles associées à la clé.
+1. Connectez-vous à [la console API de Chuhaiying](https://www.newapi.si/dashboard/overview)
+2. Accédez à la page des jetons pour créer une clé API
+3. Utilisez-la ensuite via `Authorization: Bearer YOUR_API_KEY`
 
-Définissez une variable d’environnement dans votre environnement de développement. N’inscrivez pas de clé réelle dans le code source.
-
-```bash
-export NEWAPIS_API_KEY="YOUR_API_KEY"
-```
-
-## 2. Rechercher les modèles disponibles
+## Étape 2 : configurer Base URL
 
 ```bash
-curl https://api.newapi.si/v1/models \
-  -H "Authorization: Bearer $NEWAPIS_API_KEY"
+API_BASE_URL="https://api.newapi.si"
 ```
 
-Dans les résultats, choisissez un modèle compatible avec le chat et remplacez `YOUR_MODEL_ID` ci-dessous par son ID complet. Si la liste est vide, vérifiez d’abord les autorisations de votre compte et les canaux disponibles sur la plateforme.
+Si la configuration par défaut de votre client actuel est :
 
-## 3. Envoyer une requête de chat
+- `https://api.openai.com`
+- `https://api.openai.com/v1`
 
-```bash
-curl https://api.newapi.si/v1/chat/completions \
-  -H "Authorization: Bearer $NEWAPIS_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"model":"YOUR_MODEL_ID","messages":[{"role":"user","content":"Hello!"}]}'
-```
+Remplacez-les respectivement par :
 
-## Utiliser le SDK Python
+- `https://api.newapi.si`
+- `https://api.newapi.si`
+
+## Étape 3 : Lancer la première requête
+
+### Python
 
 ```python
-import os
 from openai import OpenAI
 
 client = OpenAI(
-    api_key=os.environ["NEWAPIS_API_KEY"],
-    base_url="https://api.newapi.si/v1",
+    api_key="YOUR_API_KEY",
+    base_url="https://api.newapi.si",
 )
+
 response = client.chat.completions.create(
-    model="YOUR_MODEL_ID",
-    messages=[{"role": "user", "content": "Hello!"}],
+    model="gpt-4o",
+    messages=[{"role": "user", "content": "Hello, what can you do?"}],
 )
+
 print(response.choices[0].message.content)
 ```
 
-Installez le SDK Python OpenAI dans votre environnement de développement. Le Base URL de SDK ne contient qu’une seule fois `/v1` ; pour appeler directement HTTP, utilisez le chemin complet de l’interface.
+### cURL
 
-Ensuite, consultez les [conventions d’interface](/fr/base-spec), la [sécurité des clés](/fr/security) et le [dépannage des erreurs](/fr/error-codes).
+```bash
+curl https://api.newapi.si/v1/chat/completions   -H "Content-Type: application/json"   -H "Authorization: Bearer YOUR_API_KEY"   -d '{
+    "model": "gpt-4o",
+    "messages": [{"role": "user", "content": "Hello world!"}]
+  }'
+```
+
+## Conseils d'intégration
+
+- Pour les nouveaux projets, commencez de préférence par l’interface compatible OpenAI
+- Pour l'édition d'images, veillez à respecter les exigences relatives à `multipart/form-data` et aux champs de fichiers
+- Pour l'interface des tâches vidéo, enregistrez d'abord le `task_id` ou le `operation_name` avant d'effectuer une requête
+- En cas d’échec du débogage, vérifiez d’abord le code de statut HTTP, `error.code` et `error.message`
+
+## Étapes suivantes
+
+- Débogage en ligne : voir `fr/online-debug%60
+- Génération de code par IA : voir `fr/ai-codegen%60
+- Groupes de modèles et capacités : voir `fr/models%60

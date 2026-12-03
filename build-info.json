@@ -1,6 +1,6 @@
 {
-  "source_repository": "btcfoxman/newapi-si",
-  "source_sha": "82015f76c6283dbf64825e5ed69983f4c83f135c",
+  "source_generator": "tools/newapi_docs_build/build_docs.py",
+  "reference_manifest_sha256": "7d69b2f13c8e83a73f7bd177bee643d257ed19214c162d0ed4d8bd6379811a28",
   "languages": [
     "cn",
     "en",
@@ -10,5 +10,37 @@
     "ru",
     "vi"
   ],
-  "endpoint_pages": 196
+  "operations": [
+    "GET /api/v1/tasks/{task_id}",
+    "GET /api/v3/contents/generations/tasks/{task_id}",
+    "GET /ent/v2/tasks/{task_id}/creations",
+    "GET /suno/fetch/{task_id}",
+    "GET /tasks",
+    "GET /v1/models",
+    "GET /v1/responses/{response_id}",
+    "GET /v1/videos/{task_id}",
+    "GET /v1/videos/{task_id}/content",
+    "GET /v1beta/models",
+    "GET /v1beta/{operation_name}",
+    "POST /api/v1/services/aigc/video-generation/video-synthesis",
+    "POST /api/v3/contents/generations/tasks",
+    "POST /ent/v2/img2video",
+    "POST /ent/v2/reference2video",
+    "POST /ent/v2/start-end2video",
+    "POST /ent/v2/text2video",
+    "POST /image-to-video/kling-4.0",
+    "POST /omni-video/kling-4.0",
+    "POST /suno/submit/music",
+    "POST /text-to-video/kling-4.0",
+    "POST /v1/chat/completions",
+    "POST /v1/images/edits",
+    "POST /v1/images/generations",
+    "POST /v1/responses",
+    "POST /v1/videos",
+    "POST /v1beta/models/{model}:generateContent",
+    "POST /v1beta/models/{model}:predictLongRunning"
+  ],
+  "endpoint_pages": 196,
+  "reference_guide_pages": 22,
+  "interface_inventory_match": true
 }

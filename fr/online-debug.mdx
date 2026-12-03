@@ -1,15 +1,22 @@
 ---
 title: "Débogage en ligne"
-description: "Renseignez les paramètres et vérifiez la requête et la réponse dans la page de référence API."
+description: "Vous pouvez lancer des requêtes directement dans le API Playground de la page de documentation, sans avoir à écrire de code au préalable."
 ---
 
-Ouvrez la [référence [API](/api-reference/fr/conventions), sélectionnez une interface et développez le panneau de débogage.
+## Étapes d'utilisation
 
-1. Saisissez votre propre clé API.
-2. Remplacez le modèle d’exemple par un modèle disponible pour votre compte.
-3. Renseignez les paramètres de la requête selon les descriptions des champs, puis vérifiez l’URL de la requête.
-4. Envoyez la requête et examinez le code d’état, le corps de la réponse ou l’ID de tâche.
+1. Ouvrez la page de l'interface cible et cliquez sur `试一试`.
+2. Remplissez `api_key` sur la page. Cette valeur est uniquement enregistrée localement dans le navigateur actuel ; elle ne sera pas synchronisée avec le serveur ni partagée avec les membres de l'équipe.
+3. Remplissez les paramètres de chemin (path), les paramètres de requête (query) ou le corps de la requête (body) selon les exigences de l'interface.
+4. Cliquez sur `发送` pour consulter les résultats et les messages d'erreur.
 
-Les requêtes de débogage appellent réellement l’interface et peuvent entraîner des frais. Pour la génération vidéo et d’images, commencez par utiliser des entrées de test de petite taille.
+## Conseils de débogage
 
-Il peut être préférable de déboguer les WebSocket, les téléversements de fichiers ou les tâches de streaming de longue durée dans un environnement SDK local. En cas d’échec, consultez d’abord le [dépannage des erreurs](/fr/error-codes).
+- Vérifiez d’abord si Base URL, le chemin de l’API et le nom du modèle sont corrects.
+- Pour les interfaces de tâches longues, enregistrez en priorité le `task_id` ou `operation_name` renvoyé avant d'appeler l'interface de consultation.
+- Si l'interface prend en charge plusieurs modes de paramètres, utilisez d'abord l'exemple de corps de requête de la documentation pour valider les paramètres minimaux viables.
+
+## Utilisation avec du code généré par l'IA
+
+Il est recommandé d'effectuer d'abord une validation de requête minimale viable sur la page de documentation, puis de cliquer sur « Copier la page » pour envoyer l'intégralité du contenu à l'IA afin de générer le code d'appel officiel.
+Ainsi, l’IA reçoit le contenu de la page d’API déjà validé manuellement, ce qui réduit les risques d’erreur concernant le chemin, le mode d’authentification et le schéma des paramètres.

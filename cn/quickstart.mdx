@@ -1,53 +1,68 @@
 ---
 title: "快速开始"
-description: "创建 API 密钥并发送第一次模型请求。"
+description: "获取 API Key、替换 Base URL 并发起首个请求。"
 ---
 
-## 1. 创建密钥
+## 第一步：获取 API Key
 
-登录 [NewAPIs 控制台](https://www.newapi.si/dashboard/overview)，在 API 密钥页面创建密钥。检查账户余额、分组和密钥的模型访问权限。
+1. 登录 [NewAPIs API 控制台](https://www.newapi.si/dashboard/overview)
+2. 进入令牌页面创建 API Key
+3. 后续通过 `Authorization: Bearer YOUR_API_KEY` 使用
 
-在你的开发环境设置环境变量。不要把真实密钥写入源代码。
-
-```bash
-export NEWAPIS_API_KEY="YOUR_API_KEY"
-```
-
-## 2. 查询可用模型
+## 第二步：配置 Base URL
 
 ```bash
-curl https://api.newapi.si/v1/models \
-  -H "Authorization: Bearer $NEWAPIS_API_KEY"
+API_BASE_URL="https://api.newapi.si"
 ```
 
-从返回结果中选择支持聊天的模型，将下面的 `YOUR_MODEL_ID` 替换成该模型的完整 ID。若列表为空，请先确认账户权限与平台可用渠道。
+如果现有客户端默认写的是：
 
-## 3. 发送聊天请求
+- `https://api.openai.com`
+- `https://api.openai.com/v1`
 
-```bash
-curl https://api.newapi.si/v1/chat/completions \
-  -H "Authorization: Bearer $NEWAPIS_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"model":"YOUR_MODEL_ID","messages":[{"role":"user","content":"Hello!"}]}'
-```
+则分别替换为：
 
-## 使用 Python SDK
+- `https://api.newapi.si`
+- `https://api.newapi.si`
+
+## 第三步：发起第一个请求
+
+### Python
 
 ```python
-import os
 from openai import OpenAI
 
 client = OpenAI(
-    api_key=os.environ["NEWAPIS_API_KEY"],
-    base_url="https://api.newapi.si/v1",
+    api_key="YOUR_API_KEY",
+    base_url="https://api.newapi.si",
 )
+
 response = client.chat.completions.create(
-    model="YOUR_MODEL_ID",
-    messages=[{"role": "user", "content": "Hello!"}],
+    model="gpt-4o",
+    messages=[{"role": "user", "content": "Hello, what can you do?"}],
 )
+
 print(response.choices[0].message.content)
 ```
 
-请在开发环境安装 OpenAI Python SDK。SDK 的 Base URL 只包含一次 `/v1`；直接调用 HTTP 时使用完整接口路径。
+### cURL
 
-接下来阅读[接口约定](/cn/base-spec)、[密钥安全](/cn/security)和[错误排查](/cn/error-codes)。
+```bash
+curl https://api.newapi.si/v1/chat/completions   -H "Content-Type: application/json"   -H "Authorization: Bearer YOUR_API_KEY"   -d '{
+    "model": "gpt-4o",
+    "messages": [{"role": "user", "content": "Hello world!"}]
+  }'
+```
+
+## 接入建议
+
+- 新项目优先从 OpenAI 兼容接口开始
+- 图片编辑必须注意 `multipart/form-data` 与文件字段要求
+- 视频任务接口应先保存 `task_id` 或 `operation_name` 再查询
+- 调试失败时优先看 HTTP 状态码、`error.code` 和 `error.message`
+
+## 下一步
+
+- 在线调试：见 `cn/online-debug`
+- AI 生成调用代码：见 `cn/ai-codegen`
+- 模型分组与能力：见 `cn/models`

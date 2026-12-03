@@ -1,53 +1,68 @@
 ---
 title: "快速上手"
-description: "建立 API 金鑰並送出第一次模型請求。"
+description: "取得 API Key、替換 Base URL 並發起第一個請求。"
 ---
 
-## 1. 建立金鑰
+## 第一步：取得 API Key
 
-登入 [NewAPIs 控制台](https://www.newapi.si/dashboard/overview)，在 API 金鑰頁面建立金鑰。確認帳戶餘額、分組和金鑰的模型存取權限。
+1. 登入 [NewAPIs API 控制台](https://www.newapi.si/dashboard/overview)
+2. 進入令牌頁面建立 API Key
+3. 後續透過 `Authorization: Bearer YOUR_API_KEY` 使用
 
-在你的開發環境中設定環境變數。不要將實際金鑰寫入原始碼。
-
-```bash
-export NEWAPIS_API_KEY="YOUR_API_KEY"
-```
-
-## 2. 查詢可用模型
+## 第二步：設定 Base URL
 
 ```bash
-curl https://api.newapi.si/v1/models \
-  -H "Authorization: Bearer $NEWAPIS_API_KEY"
+API_BASE_URL="https://api.newapi.si"
 ```
 
-從回傳結果中選擇支援聊天的模型，將下方的 `YOUR_MODEL_ID` 替換為該模型的完整 ID。若清單為空，請先確認帳戶權限與平台可用渠道。
+如果現有用戶端預設寫的是：
 
-## 3. 傳送聊天請求
+- `https://api.openai.com`
+- `https://api.openai.com/v1`
 
-```bash
-curl https://api.newapi.si/v1/chat/completions \
-  -H "Authorization: Bearer $NEWAPIS_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"model":"YOUR_MODEL_ID","messages":[{"role":"user","content":"Hello!"}]}'
-```
+則分別替換為：
 
-## 使用 Python SDK
+- `https://api.newapi.si`
+- `https://api.newapi.si`
+
+## 第三步：發起第一個請求
+
+### Python
 
 ```python
-import os
 from openai import OpenAI
 
 client = OpenAI(
-    api_key=os.environ["NEWAPIS_API_KEY"],
-    base_url="https://api.newapi.si/v1",
+    api_key="YOUR_API_KEY",
+    base_url="https://api.newapi.si",
 )
+
 response = client.chat.completions.create(
-    model="YOUR_MODEL_ID",
-    messages=[{"role": "user", "content": "Hello!"}],
+    model="gpt-4o",
+    messages=[{"role": "user", "content": "Hello, what can you do?"}],
 )
+
 print(response.choices[0].message.content)
 ```
 
-請在開發環境中安裝 OpenAI Python SDK。SDK 的 Base URL 只包含一次 `/v1`；直接呼叫 HTTP 時，請使用完整介面路徑。
+### cURL
 
-接著閱讀[介面約定](/zh-tw/base-spec)、[金鑰安全](/zh-tw/security)和[錯誤排查](/zh-tw/error-codes)。
+```bash
+curl https://api.newapi.si/v1/chat/completions   -H "Content-Type: application/json"   -H "Authorization: Bearer YOUR_API_KEY"   -d '{
+    "model": "gpt-4o",
+    "messages": [{"role": "user", "content": "Hello world!"}]
+  }'
+```
+
+## 接入建議
+
+- 新專案優先從 OpenAI 相容介面開始
+- 圖片編輯必須注意 `multipart/form-data` 與檔案欄位要求
+- 影片任務介面應先儲存 `task_id` 或 `operation_name` 再查詢
+- 除錯失敗時優先查看 HTTP 狀態碼、`error.code` 和 `error.message`
+
+## 下一步
+
+- 線上除錯：見  `zh-tw/online-debug%60
+- AI 生成呼叫程式碼：見  `zh-tw/ai-codegen%60
+- 模型分組與能力：見  `zh-tw/models%60

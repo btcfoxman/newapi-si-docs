@@ -1,25 +1,114 @@
 ---
-title: "NewAPIs 开发文档"
-description: "从一个 API 入口连接你的 AI 应用。"
+title: "服务概览"
+description: "当前中文文档以 `new-api` 实际公开接口为准，同时保留更易理解的产品化概览，便于先理解能力范围，再进入具体接口页。"
 ---
 
-NewAPIs 将模型调用、密钥管理和用量记录放在同一个控制台。你可以使用兼容的 SDK，也可以直接发送 HTTP 请求。
-
 <CardGroup cols={2}>
-  <Card title="快速开始" icon="rocket" href="/cn/quickstart">
-    创建密钥，查询可用模型，完成第一次调用。
+  <Card title="统一接入" icon="code">
+    优先提供 OpenAI 兼容格式，已有基于 OpenAI SDK 或 HTTP 的应用通常只需要替换 Base URL 和 API Key。
   </Card>
-  <Card title="API 参考" icon="code" href="/api-reference/cn/conventions">
-    查看请求字段、响应结构和交互式示例。
+  <Card title="多种视频协议" icon="film">
+    同时公开 `/v1/videos`、Seedance 原生格式、Omni 与 Veo 格式说明，以及部分模型专用视频接口。
+  </Card>
+  <Card title="图像能力" icon="image">
+    提供 OpenAI 图片生成与编辑接口，并保留 Gemini 图片生成等模型专用格式。
+  </Card>
+  <Card title="音乐生成" icon="music">
+    提供音乐生成任务接口，支持提示词描述、轻音乐/纯伴奏、歌词高级模式，并通过任务 ID 查询结果。
+  </Card>
+  <Card title="长任务查询" icon="clock">
+    视频、音乐与部分生成任务统一使用任务 ID、response id 或 operation name 查询，适合异步集成与回查。
   </Card>
 </CardGroup>
 
-## 三个常用地址
+## 当前公开能力总览
 
-| 用途 | 地址 |
-| --- | --- |
-| 网站与控制台 | [www.newapi.si](https://www.newapi.si) |
-| API 服务 | `https://api.newapi.si` |
-| OpenAI SDK Base URL | `https://api.newapi.si/v1` |
+### 文本与响应
+- `POST /v1/chat/completions`
+- `POST /v1/responses`
 
-文档介绍平台支持的调用协议。实际可用模型、权限与价格以你的账户、模型列表和[价格页面](https://www.newapi.si/pricing)为准。
+### 图像
+- `POST /v1/images/generations`
+- `POST /v1/images/edits`
+- `POST /v1beta/models/{model}:generateContent`
+
+### 音乐
+- `POST /suno/submit/music`
+- `GET /suno/fetch/{task_id}`
+
+### 视频
+- `POST /v1/videos`
+- `GET /v1/videos/{task_id}`
+- `POST /api/v3/contents/generations/tasks`
+- `GET /api/v3/contents/generations/tasks/{task_id}`
+- `POST /api/v1/services/aigc/video-generation/video-synthesis`
+- `GET /api/v1/tasks/{task_id}`
+- `POST /ent/v2/text2video`
+- `POST /ent/v2/img2video`
+- `POST /ent/v2/start-end2video`
+- `POST /ent/v2/reference2video`
+- `GET /ent/v2/tasks/{task_id}/creations`
+- `POST /v1beta/models/{model}:predictLongRunning`
+- `GET /v1beta/{operation_name}`
+- Kling 等模型专用视频接口
+
+## 当前公开模型族
+### SeedMusic
+- 共 1 个公开模型
+- `sd-music-1.0-preview`
+
+### Seedream
+- 共 3 个公开模型
+- `seedream-5.0-flash`、`seedream-5.0-pro`、`seedream-5.5`
+
+### Magi
+- 共 1 个公开模型
+- `magi-2-1080p`
+
+### Nano Banana
+- 共 7 个公开模型
+- `nano-banana`、`nano-banana-2`、`nano-banana-2-2k`、`nano-banana-2-4k`、`nano-banana-pro`、`nano-banana-pro-2k`、`nano-banana-pro-4k`
+
+### Sora
+- 共 2 个公开模型
+- `sora-2`、`sora-2-pro`
+
+### Gemini Omni
+- 共 1 个公开模型
+- `gemini-omni`
+
+### HappyHorse
+- 共 7 个公开模型
+- `happyhorse-1.0`、`happyhorse-1.0-i2v`、`happyhorse-1.0-t2v`、`happyhorse-1.0-r2v`、`happyhorse-1.0-video-edit`、`happyhorse-1.1`、`happyhorse-1.1-1080p`
+
+### Wan
+- 共 5 个公开模型
+- `wan-3.0`、`wan-3.0-480p`、`wan-3.0-1080p`、`wan-3.0-prime`、`wan-3.0-prime-1080p`
+
+### Veo
+- 共 12 个公开模型
+- `veo3`、`veo3-fast`、`veo3-fast-frames`、`veo3-frames`、`veo3-pro`、`veo3-pro-frames`、`veo3.1`、`veo3.1-4k`、`veo3.1-components`、`veo3.1-fast`、`veo3.1-pro`、`veo3.1-pro-4k`
+
+### Grok
+- 共 3 个公开模型
+- `grok-imagine-1.0-video`、`grok-imagine-video-1.5-preview`、`grok-video-3`
+
+### Seedance
+- 共 10 个公开模型
+- `sd-2-5-4k`、`sd-2-5-flash`、`sd-2-5-flash-480p`、`doubao-seedance-1-0-lite-i2v-250428`、`doubao-seedance-1-0-lite-t2v-250428`、`doubao-seedance-1-0-pro-250528`、`doubao-seedance-1-0-pro-fast-251015`、`doubao-seedance-1-5-pro-251215`、`doubao-seedance-2-0-260128`、`doubao-seedance-2-0-fast-260128`
+
+### Kolors Virtual Try-On
+- 共 2 个公开模型
+- `kolors-virtual-try-on-v1`、`kolors-virtual-try-on-v1-5`
+
+### Kling Videos
+- 共 2 个公开模型
+- `kling-4.0`、`kling-4.0-1080p`
+
+### MiniMax / Hailuo
+- 共 3 个公开模型
+- `minimax-h3`、`hailuo-2.3`、`hailuo*`
+
+### Vidu
+- 共 6 个公开模型
+- `vidu-q4`、`vidu-q4-540p`、`viduq3-turbo`、`viduq2`、`vidu2.0`、`vidu*`

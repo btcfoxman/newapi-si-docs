@@ -1,15 +1,11 @@
 ---
-title: "Khắc phục sự cố"
-description: "Xác định vấn đề từ khâu xác thực, quyền truy cập mô hình, tham số yêu cầu và trạng thái dịch vụ."
+title: "Mã lỗi"
+description: "Các lỗi thường gặp và gợi ý xử lý"
 ---
 
-| Mã trạng thái | Hướng kiểm tra |
-| --- | --- |
-| 400 | Kiểm tra định dạng yêu cầu, tên mô hình, các trường bắt buộc và những tham số được mô hình hỗ trợ. |
-| 401 | Kiểm tra khóa có chính xác và còn hiệu lực không, cũng như định dạng của tiêu đề yêu cầu Authorization. |
-| 403 | Kiểm tra tài khoản, nhóm, quyền của khóa và các giới hạn truy cập. |
-| 404 | Kiểm tra Base URL và đường dẫn giao diện, tránh thêm `/v1` lần nữa. |
-| 429 | Kiểm tra số dư, hạn mức và thông tin giới hạn tốc độ; giảm mức độ đồng thời phù hợp và thử lại theo cơ chế lùi. |
-| 500 / 502 / 503 | Lưu mã định danh yêu cầu trong phản hồi, thử lại sau và kiểm tra trạng thái dịch vụ cũng như kênh. |
-
-Nguyên nhân cụ thể được xác định theo thông tin `error` trong nội dung phản hồi. Khi báo cáo vấn đề, hãy cung cấp thời gian, mô hình, đường dẫn giao diện, mã trạng thái và mã định danh yêu cầu; ẩn khóa và dữ liệu đầu vào nhạy cảm.
+| HTTP | Ý nghĩa |
+|---|---|
+| 400 | Lỗi tham số yêu cầu |
+| 401 | Xác thực thất bại |
+| 429 | Kích hoạt giới hạn lưu lượng |
+| 500 | Lỗi phía máy chủ |

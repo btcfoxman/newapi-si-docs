@@ -1,0 +1,24 @@
+---
+title: "NewAPIs Music"
+description: "Create music generation tasks and query their results by task ID with NewAPIs."
+---
+
+`newapi-music` mặc định gọi `https://api.newapi.si` và đọc thông tin xác thực từ `NEWAPI_API_KEY`.
+
+## Các lệnh được hỗ trợ
+
+| Lệnh | API | Mục đích |
+| --- | --- | --- |
+| `models` | `GET /v1/models` | Truy vấn các model khả dụng |
+| `create` | `POST /suno/submit/music` | Tạo tác vụ nhạc |
+| `status` | `GET /suno/fetch/{task_id}` | Truy vấn tác vụ nhạc theo ID |
+
+## Ví dụ gọi
+
+```bash
+node scripts/newapi-music.mjs models
+node scripts/newapi-music.mjs create --json music-request.json
+node scripts/newapi-music.mjs status --id task_xxx
+```
+
+Sau khi tạo tác vụ, hãy lưu ID tác vụ được trả về, rồi dùng lệnh truy vấn tương ứng để lấy trạng thái. Với tác vụ dài, đừng giữ một yêu cầu HTTP duy nhất để chờ.

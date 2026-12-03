@@ -1,25 +1,114 @@
 ---
-title: "NewAPIs Developer Documentation"
-description: "Connect your AI application through a single API endpoint."
+title: "Service Overview"
+description: "The current documentation is based on the actual public interfaces of the `new-api`. It includes a user-friendly product overview to help you understand the scope of capabilities before diving into specific API reference pages."
 ---
 
-NewAPIs brings model calls, key management, and usage records together in one console. You can use a compatible SDK or send HTTP requests directly.
-
 <CardGroup cols={2}>
-  <Card title="Quickstart" icon="rocket" href="/en/quickstart">
-    Create a key, find available models, and make your first call.
+  <Card title="Unified Access" icon="code">
+    We prioritize providing a OpenAI-compatible format. Existing applications built on OpenAI SDK or HTTP usually only need to replace the Base URL and API keys.
   </Card>
-  <Card title="API Reference" icon="code" href="/api-reference/en/conventions">
-    View request fields, response structures, and interactive examples.
+  <Card title="Multi-Protocol Video Support" icon="film">
+    Also exposes `/v1/videos`, Seedance native format, Omni, and Veo format specifications, as well as video APIs dedicated to certain models.
+  </Card>
+  <Card title="Imaging Capabilities" icon="image">
+    We provide OpenAI image generation and editing endpoints, while retaining model-specific formats such as Gemini image generation.
+  </Card>
+  <Card title="Music Generation" icon="music">
+    Provides music generation task APIs, supporting prompt-based descriptions, light music/instrumental-only, and advanced lyrics mode, with results queried by task ID.
+  </Card>
+  <Card title="Long-Running Task Query" icon="clock">
+    Video, music, and some generation tasks are queried uniformly by task ID, response id, or operation name, making them suitable for asynchronous integration and polling.
   </Card>
 </CardGroup>
 
-## Three commonly used URLs
+## Overview of Currently Public Capabilities
 
-| Purpose | URL |
-| --- | --- |
-| Website and console | [www.newapi.si](https://www.newapi.si) |
-| API service | `https://api.newapi.si` |
-| OpenAI SDK Base URL | `https://api.newapi.si/v1` |
+### Text and Response
+- `POST /v1/chat/completions`
+- `POST /v1/responses`
 
-The documentation describes the API protocols supported by the platform. The models, permissions, and pricing actually available to you depend on your account, model list, and the [pricing page](https://www.newapi.si/pricing).
+### Image
+- `POST /v1/images/generations`
+- `POST /v1/images/edits`
+- `POST /v1beta/models/{model}:generateContent`
+
+### Music
+- `POST /suno/submit/music`
+- `GET /suno/fetch/{task_id}`
+
+### Video
+- `POST /v1/videos`
+- `GET /v1/videos/{task_id}`
+- `POST /api/v3/contents/generations/tasks`
+- `GET /api/v3/contents/generations/tasks/{task_id}`
+- `POST /api/v1/services/aigc/video-generation/video-synthesis`
+- `GET /api/v1/tasks/{task_id}`
+- `POST /ent/v2/text2video`
+- `POST /ent/v2/img2video`
+- `POST /ent/v2/start-end2video`
+- `POST /ent/v2/reference2video`
+- `GET /ent/v2/tasks/{task_id}/creations`
+- `POST /v1beta/models/{model}:predictLongRunning`
+- `GET /v1beta/{operation_name}`
+- Model-specific video endpoints such as Kling
+
+## Currently Public Model Families
+### SeedMusic
+- 1 public model in total
+- `sd-music-1.0-preview`
+
+### Seedream
+- 3 public models in total
+- `seedream-5.0-flash`、`seedream-5.0-pro`、`seedream-5.5`
+
+### Magi
+- 1 public model in total
+- `magi-2-1080p`
+
+### Nano Banana
+- 7 public models in total
+- `nano-banana`、`nano-banana-2`、`nano-banana-2-2k`、`nano-banana-2-4k`、`nano-banana-pro`、`nano-banana-pro-2k`、`nano-banana-pro-4k`
+
+### Sora
+- 2 public models in total
+- `sora-2`、`sora-2-pro`
+
+### Gemini Omni
+- 1 public model in total
+- `gemini-omni`
+
+### HappyHorse
+- 7 public models in total
+- `happyhorse-1.0`、`happyhorse-1.0-i2v`、`happyhorse-1.0-t2v`、`happyhorse-1.0-r2v`、`happyhorse-1.0-video-edit`、`happyhorse-1.1`、`happyhorse-1.1-1080p`
+
+### Wan
+- A total of 5 public models
+- `wan-3.0`、`wan-3.0-480p`、`wan-3.0-1080p`、`wan-3.0-prime`、`wan-3.0-prime-1080p`
+
+### Veo
+- 12 public models in total
+- `veo3`、`veo3-fast`、`veo3-fast-frames`、`veo3-frames`、`veo3-pro`、`veo3-pro-frames`、`veo3.1`、`veo3.1-4k`、`veo3.1-components`、`veo3.1-fast`、`veo3.1-pro`、`veo3.1-pro-4k`
+
+### Grok
+- 3 public models in total
+- `grok-imagine-1.0-video`、`grok-imagine-video-1.5-preview`、`grok-video-3`
+
+### Seedance
+- 10 public models in total
+- `sd-2-5-4k`、`sd-2-5-flash`、`sd-2-5-flash-480p`、`doubao-seedance-1-0-lite-i2v-250428`、`doubao-seedance-1-0-lite-t2v-250428`、`doubao-seedance-1-0-pro-250528`、`doubao-seedance-1-0-pro-fast-251015`、`doubao-seedance-1-5-pro-251215`、`doubao-seedance-2-0-260128`、`doubao-seedance-2-0-fast-260128`
+
+### Kolors Virtual Try-On
+- 2 public models in total
+- `kolors-virtual-try-on-v1`、`kolors-virtual-try-on-v1-5`
+
+### Kling Videos
+- 2 public models in total
+- `kling-4.0`、`kling-4.0-1080p`
+
+### MiniMax / Hailuo
+- 3 public models in total
+- `minimax-h3`、`hailuo-2.3`、`hailuo*`
+
+### Vidu
+- 6 public models in total
+- `vidu-q4`、`vidu-q4-540p`、`viduq3-turbo`、`viduq2`、`vidu2.0`、`vidu*`

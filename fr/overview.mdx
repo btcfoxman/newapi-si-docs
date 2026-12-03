@@ -1,25 +1,114 @@
 ---
-title: "Documentation de développement NewAPIs"
-description: "Connectez votre application d’IA à l’aide d’un point d’entrée API."
+title: "Présentation du service"
+description: "La documentation actuelle en chinois se base sur les interfaces publiques réelles de `new-api`, tout en conservant une présentation orientée produit plus accessible. Cela permet de comprendre l'étendue des fonctionnalités avant de consulter les pages d'API spécifiques."
 ---
 
-NewAPIs regroupe les appels de modèles, la gestion des clés et le suivi de l’utilisation dans une même console. Vous pouvez utiliser un SDK compatible ou envoyer directement des requêtes HTTP.
-
 <CardGroup cols={2}>
-  <Card title="Démarrage rapide" icon="rocket" href="/fr/quickstart">
-    Créez une clé, recherchez les modèles disponibles et effectuez votre premier appel.
+  <Card title="Accès unifié" icon="code">
+    Fournit en priorité un format compatible avec OpenAI ; les applications existantes basées sur OpenAI SDK ou HTTP n'ont généralement qu'à remplacer les clés Base URL et API.
   </Card>
-  <Card title="Référence API" icon="code" href="/api-reference/fr/conventions">
-    Consultez les champs de requête, la structure des réponses et les exemples interactifs.
+  <Card title="Protocoles vidéo multiples" icon="film">
+    Publie également les spécifications des formats natifs `/v1/videos` et Seedance, ainsi que des formats Omni et Veo, et certaines interfaces vidéo spécifiques à certains modèles.
+  </Card>
+  <Card title="Capacités d'imagerie" icon="image">
+    Fournit des interfaces de génération et de modification d’images OpenAI, tout en conservant les formats spécifiques à certains modèles, comme la génération d’images Gemini.
+  </Card>
+  <Card title="Génération musicale" icon="music">
+    Fournit une interface de tâche de génération musicale, prenant en charge la description par prompt, la musique légère / l’accompagnement instrumental seul, le mode avancé avec paroles, et permet de consulter le résultat via un ID de tâche.
+  </Card>
+  <Card title="Requête de tâches longues" icon="clock">
+    Les tâches de génération de vidéo, de musique et certaines autres tâches utilisent de façon unifiée un ID de tâche, un response id ou un operation name pour la consultation, ce qui convient aux intégrations asynchrones et aux vérifications ultérieures.
   </Card>
 </CardGroup>
 
-## Trois adresses utiles
+## Aperçu des capacités publiques actuelles
 
-| Usage | Adresse |
-| --- | --- |
-| Site web et console | [www.newapi.si](https://www.newapi.si) |
-| Service API | `https://api.newapi.si` |
-| OpenAI SDK Base URL | `https://api.newapi.si/v1` |
+### Texte et réponse
+- `POST /v1/chat/completions`
+- `POST /v1/responses`
 
-La documentation présente les protocoles d’appel pris en charge par la plateforme. Les modèles réellement disponibles, les autorisations et les tarifs dépendent de votre compte, de la liste des modèles et de la [page des tarifs](https://www.newapi.si/pricing).
+### Image
+- `POST /v1/images/generations`
+- `POST /v1/images/edits`
+- `POST /v1beta/models/{model}:generateContent`
+
+### Musique
+- `POST /suno/submit/music`
+- `GET /suno/fetch/{task_id}`
+
+### Vidéo
+- `POST /v1/videos`
+- `GET /v1/videos/{task_id}`
+- `POST /api/v3/contents/generations/tasks`
+- `GET /api/v3/contents/generations/tasks/{task_id}`
+- `POST /api/v1/services/aigc/video-generation/video-synthesis`
+- `GET /api/v1/tasks/{task_id}`
+- `POST /ent/v2/text2video`
+- `POST /ent/v2/img2video`
+- `POST /ent/v2/start-end2video`
+- `POST /ent/v2/reference2video`
+- `GET /ent/v2/tasks/{task_id}/creations`
+- `POST /v1beta/models/{model}:predictLongRunning`
+- `GET /v1beta/{operation_name}`
+- Interfaces vidéo spécifiques à certains modèles, comme Kling
+
+## Familles de modèles publics actuels
+### SeedMusic
+- 1 modèle public au total
+- `sd-music-1.0-preview`
+
+### Seedream
+- Au total, 3 modèles publics
+- `seedream-5.0-flash`、`seedream-5.0-pro`、`seedream-5.5`
+
+### Magi
+- 1 modèle public au total
+- `magi-2-1080p`
+
+### Nano Banana
+- 7 modèles publics au total
+- `nano-banana`、`nano-banana-2`、`nano-banana-2-2k`、`nano-banana-2-4k`、`nano-banana-pro`、`nano-banana-pro-2k`、`nano-banana-pro-4k`
+
+### Sora
+- 2 modèles publics au total
+- `sora-2`、`sora-2-pro`
+
+### Gemini Omni
+- 1 modèle public au total
+- `gemini-omni`
+
+### HappyHorse
+- 7 modèles publics au total
+- `happyhorse-1.0`、`happyhorse-1.0-i2v`、`happyhorse-1.0-t2v`、`happyhorse-1.0-r2v`、`happyhorse-1.0-video-edit`、`happyhorse-1.1`、`happyhorse-1.1-1080p`
+
+### Wan
+- 5 modèles publics au total
+- `wan-3.0`、`wan-3.0-480p`、`wan-3.0-1080p`、`wan-3.0-prime`、`wan-3.0-prime-1080p`
+
+### Veo
+- 12 modèles publics au total
+- `veo3`、`veo3-fast`、`veo3-fast-frames`、`veo3-frames`、`veo3-pro`、`veo3-pro-frames`、`veo3.1`、`veo3.1-4k`、`veo3.1-components`、`veo3.1-fast`、`veo3.1-pro`、`veo3.1-pro-4k`
+
+### Grok
+- Au total, 3 modèles publics
+- `grok-imagine-1.0-video`、`grok-imagine-video-1.5-preview`、`grok-video-3`
+
+### Seedance
+- 10 modèles publics au total
+- `sd-2-5-4k`、`sd-2-5-flash`、`sd-2-5-flash-480p`、`doubao-seedance-1-0-lite-i2v-250428`、`doubao-seedance-1-0-lite-t2v-250428`、`doubao-seedance-1-0-pro-250528`、`doubao-seedance-1-0-pro-fast-251015`、`doubao-seedance-1-5-pro-251215`、`doubao-seedance-2-0-260128`、`doubao-seedance-2-0-fast-260128`
+
+### Kolors Virtual Try-On
+- 2 modèles publics au total
+- `kolors-virtual-try-on-v1`、`kolors-virtual-try-on-v1-5`
+
+### Kling Videos
+- 2 modèles publics au total
+- `kling-4.0`、`kling-4.0-1080p`
+
+### MiniMax / Hailuo
+- Au total, 3 modèles publics
+- `minimax-h3`、`hailuo-2.3`、`hailuo*`
+
+### Vidu
+- 6 modèles publics au total
+- `vidu-q4`、`vidu-q4-540p`、`viduq3-turbo`、`viduq2`、`vidu2.0`、`vidu*`

@@ -1,14 +1,31 @@
 ---
-title: "Key Security"
-description: "Protect your API key and control your application's access permissions."
+title: "Authentication and Security"
+description: "Protect your API tokens and data"
 ---
 
-Pass the key using `Authorization: Bearer YOUR_API_KEY`. Use only HTTPS.
+## Token Authentication
 
-- Store keys in server-side environment variables or a key management service.
-- Create separate keys for different applications, and set appropriate quotas, expiration dates, and model permissions.
-- Do not put keys in frontend JavaScript, public repositories, screenshots, or shared links.
-- If a key is compromised, revoke it in the console immediately, then create a new key and review the usage records.
-- Redact the Authorization request header and personal information in request bodies from logs.
+Outbound API uses the standard Bearer Token mechanism for authentication.
 
-Interactive debugging in the documentation uses the key you enter. Use it only on trusted devices, and clear the key when you are done debugging.
+### Header Format
+```text
+Authorization: Bearer YOUR_API_KEY
+```
+
+## Token Security Standards
+
+### 1. Principle of Least Privilege
+If you distribute the API Key to external partners, restrict the following for that Key in the console:
+- **Model Scope**: Only allow calls to specific models.
+- **Expiration Time**: Set short-term expiration to reduce risk.
+- **IP Whitelist**: Restrict the IP addresses of the caller.
+
+### 2. No Client-Side Hardcoding
+Never hard-code the `sk-` token in frontend JavaScript or mobile app code. All API calls should be proxied through a backend server, or use our secure distribution system to generate short-lived tokens.
+
+### 3. Data Privacy
+We do not store your conversation content. API acts only as a high-performance relay node; conversation content flows through memory and is passed directly to the underlying service provider.
+
+## Monitoring and Auditing
+
+You can monitor the details of every API call in real time on the “Logs” page in the console. If you have security questions, get help through [Contact and Feedback](https://www.newapi.si/about).

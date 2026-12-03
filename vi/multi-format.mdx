@@ -1,0 +1,57 @@
+---
+title: "Hướng dẫn truy cập đa giao thức và đa định dạng"
+description: "Dự án hiện tại không chỉ có một giao thức duy nhất. Để giảm chi phí tích hợp, tài liệu công khai ưu tiên cung cấp định dạng thống nhất; đồng thời vẫn giữ lại một số ít định dạng gốc của mô hình hoặc định dạng chuyên dụng."
+---
+
+## 1. Định dạng tương thích OpenAI
+
+Phù hợp với hầu hết các kịch bản tích hợp mới, nên ưu tiên cân nhắc:
+
+- `POST /v1/chat/completions`
+- `POST /v1/responses`
+- `GET /v1/responses/{response_id}`
+- `POST /v1/images/generations`
+- `POST /v1/images/edits`
+- `POST /v1/videos`
+- `GET /v1/videos/{task_id}`
+
+Đặc điểm:
+- Hệ sinh thái SDK trưởng thành
+- Phong cách các trường thống nhất
+- Phù hợp để chuyển đổi giữa nhiều mô hình
+
+## 2. Định dạng gốc của mô hình
+
+Khi bản thân mô hình yêu cầu các trường chuyên dụng, cấu trúc nhiệm vụ chuyên dụng hoặc giao thức truy vấn gốc, hãy công khai giao diện gốc:
+
+- Seedance：`/api/v3/contents/generations/tasks`
+- MiniMax / Hailuo: `minimax-h3` và `hailuo-2.3` có thể sử dụng `/v1/videos`, cũng có thể tích hợp thông qua định dạng tác vụ của `/api/v3/contents/generations/tasks`
+- HappyHorse: `/api/v1/services/aigc/video-generation/video-synthesis` và `/api/v1/tasks/{task_id}`
+- Vidu：`/ent/v2/text2video`、`/ent/v2/img2video`、`/ent/v2/start-end2video`、`/ent/v2/reference2video` 和 `/ent/v2/tasks/{task_id}/creations`
+- Omni và Veo: `gemini-omni` sử dụng `/v1/videos` hoặc `/api/v3/contents/generations/tasks`; đường dẫn dự trữ gốc của Veo là `/v1beta/models/{model}:predictLongRunning` và `/v1beta/{operation_name}`
+- Gemini tạo hình ảnh: `/v1beta/models/{model}:generateContent`
+- Tạo nhạc: `/suno/submit/music` và `/suno/fetch/{task_id}`, hỗ trợ chế độ mô tả bằng prompt, nhạc nhẹ/nhạc đệm thuần, chế độ nâng cao cho lời bài hát
+
+`gemini-omni` là tên mô hình video công khai, không cần quan tâm đến mô hình upstream nội bộ; khi gọi video ưu tiên dùng `/v1/videos`, cũng có thể dùng định dạng tác vụ Seedance `/api/v3/contents/generations/tasks`. `mode=t2v/r2v/edit` lần lượt biểu thị tạo video từ văn bản, tạo theo tham chiếu và chỉnh sửa video; trường thời lượng sẽ tự động khớp với các mốc 4 / 6 / 8 / 10 giây.
+
+Phù hợp cho:
+- Có nhiều trường đặc thù của mô hình
+- Cần cấu trúc body request gốc
+- Cần duy trì sự gần gũi với định dạng chính thức của thượng nguồn (upstream)
+
+## 3. Giao diện video chuyên dụng của mô hình
+
+Hiện tại vẫn công khai một số ít giao diện chuyên dụng của mô hình, ví dụ:
+
+- Kling 4.0: `POST /api/v3/contents/generations/tasks` hoặc `POST /v1/videos`, sử dụng trực tiếp Seedance `content/duration/resolution/ratio/mode` tiêu chuẩn hoặc OpenAI/Sora `prompt/seconds/size/input_reference`, không cần thêm `contents/settings/options`; các phong bì cũ vẫn tiếp tục tương thích.
+- `mode` của Kling có thể là `t2v`, `i2v`, `i2v_first_last`, `reference_images` hoặc `reference_material`. Nếu bỏ qua, mặc định là `reference_material` khi có tư liệu tham chiếu và `t2v` khi không có tư liệu tham chiếu; khi cần khung hình đầu và cuối, hãy chỉ định rõ chế độ tương ứng.
+Phù hợp cho:
+- Đã tích hợp dựa trên giao thức chuyên dụng của mô hình tương ứng
+- Cần sử dụng chế độ tham số chuyên dụng của mô hình đó
+
+## 4. Gợi ý lựa chọn
+
+1. Dự án mới ưu tiên sử dụng định dạng tương thích OpenAI.
+2. Nếu định dạng tương thích không thể bao quát các trường đặc thù của mô hình, hãy chuyển sang định dạng gốc.
+3. Giao diện nhiệm vụ dài nên phân biệt rõ ràng giữa "Giao diện tạo" và "Giao diện truy vấn
+4. Khi một mô hình có nhiều định dạng gọi, hãy căn cứ vào các trường được hỗ trợ trên trang giao diện tương ứng, không dùng lẫn lộn body request.

@@ -1,0 +1,29 @@
+---
+title: "Skills"
+description: "Install NewAPIs's image, video, and music generation capabilities into Agent tools."
+---
+
+NewAPIs Skills provides stable media generation workflows for agents such as Codex and Claude Code.
+
+## Available Skills
+
+| Skill | Capabilities |
+| --- | --- |
+| `newapi-image` | Image generation, image editing, asynchronous image task queries |
+| `newapi-video` | Sora and Seedance video task creation, querying, and result retrieval |
+| `newapi-music` | Music task creation and query by ID |
+
+## Installation
+
+```bash
+npx skills add https://docs.newapi.si
+```
+
+After installation, configure `NEWAPI_API_KEY`, then follow the instructions for the corresponding Skill to run tasks.
+
+## How It Works
+
+- The model performs queries through `/v1/models` at runtime.
+- Video, music, and asynchronous image tasks use separate creation and query steps.
+- Complex requests are passed in via JSON files.
+- Skills do not output API keys, full base64, or media binary content.

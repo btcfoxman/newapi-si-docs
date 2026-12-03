@@ -1,15 +1,11 @@
 ---
-title: "Troubleshooting"
-description: "Troubleshoot issues with authentication, model permissions, request parameters, and service status."
+title: "Error Codes"
+description: "Common Errors and Troubleshooting"
 ---
 
-| Status Code | Troubleshooting |
-| --- | --- |
-| 400 | Check the request format, model name, required fields, and parameters supported by the model. |
-| 401 | Check that the key is correct and valid, and verify the format of the Authorization header. |
-| 403 | Check the account, group, key permissions, and access restrictions. |
-| 404 | Check Base URL and the API path; avoid adding `/v1` more than once. |
-| 429 | Check your balance, quota, and rate limit information. Reduce concurrency as appropriate and retry with backoff. |
-| 500 / 502 / 503 | Save the request ID from the response, try again later, and check the status of the service and channel. |
-
-Refer to the `error` information in the response body for the specific cause. When reporting an issue, provide the time, model, API path, status code, and request ID; redact keys and sensitive inputs.
+| HTTP | Meaning |
+|---|---|
+| 400 | Invalid request parameters |
+| 401 | Authentication failed |
+| 429 | Rate limit exceeded |
+| 500 | Internal server error |

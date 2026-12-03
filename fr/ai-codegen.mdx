@@ -1,14 +1,29 @@
 ---
-title: "Intégration assistée par l’IA"
-description: "Fournissez la documentation de l’API à votre assistant de programmation pour générer du code d’appel adapté à votre projet."
+title: "Générer le code d'appel par IA"
+description: "Plus besoin d'extraire manuellement les URL d'interface, les corps de requête ou les structures de réponse. Utilisez simplement « Copier la page » sur la documentation et envoyez l'intégralité du contenu à l'IA."
 ---
 
-Sur la page de l’interface, utilisez la fonction de copie pour fournir à l’assistant de programmation le contenu de la documentation ainsi que les consignes suivantes :
+## Flux de travail recommandé
 
-- Utilisez `https://api.newapi.si` et conservez le chemin d’interface indiqué dans la documentation.
-- Lisez la clé API depuis une variable d’environnement.
-- Utilisez l’ID d’un modèle réellement disponible pour le compte.
-- Définissez un délai d’expiration raisonnable et gérez les réponses d’erreur ainsi que la sortie en continu.
-- Masquez les clés dans les journaux et évitez les nouvelles tentatives sans limite.
+1. Ouvrez la page de l'API cible et cliquez sur « Copier la page » en haut à droite ou dans les actions contextuelles.
+2. Envoyez le contenu complet de la page copiée directement à GPT, Claude ou tout autre modèle de génération de code.
+3. Précisez simplement votre langage cible, les paramètres métier et le traitement des réponses souhaité ; il n'est pas nécessaire de restructurer manuellement les chemins d'accès, le corps de la requête ou la structure de la réponse.
+4. Une fois le code généré remis dans le projet local, revenez sur la page de documentation pour vérifier Base URL, la méthode d’authentification et les champs obligatoires.
 
-Après la génération du code, vérifiez d’abord l’URL de la requête, la méthode d’authentification et le corps de la requête, puis effectuez quelques requêtes de test. N’envoyez pas de véritable clé à l’assistant de programmation.
+## Conseils de prompt
+
+> Le contenu suivant est la page complète que j’ai copiée directement depuis la page de documentation de API.
+> Veuillez générer du code d’appel en Python/Node.js/Go à partir de ce contenu.
+> Exigences :
+> 1. Utiliser l’authentification Bearer Token
+> 2. Base URL utilise https://api.newapi.si
+> 3. Conserver le corps de requête complet et la gestion des erreurs
+> 4. Utilisez des commentaires pour indiquer le model à remplacer, la clé API et les paramètres métier
+> 5. Si cette interface est une interface de tâche asynchrone, ajouter un exemple de requête pour consulter le résultat de la tâche
+
+## Vérification avant livraison
+
+- Le bon Base URL a-t-il été renseigné ?
+- Le chemin de l'interface utilisé est-il correct ?
+- Le `Authorization: Bearer YOUR_API_KEY` est-il inclus ?
+- Les champs obligatoires ont-ils été transmis conformément à la documentation ?

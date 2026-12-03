@@ -1,19 +1,258 @@
 ---
-title: "Mô hình và giao thức"
-description: "Chọn cách gọi dựa trên các mô hình khả dụng trong tài khoản và giao thức API."
+title: "Ma trận mô hình và năng lực"
+description: "Trang này hiển thị các mô hình hiện có trong các giao diện công khai của `new-api`, không phải là danh sách ví dụ tĩnh."
 ---
 
-Sử dụng `GET /v1/models` để truy vấn các mô hình mà khóa hiện tại có thể xem. Việc mô hình xuất hiện trong danh sách không có nghĩa là mô hình đó hỗ trợ mọi giao diện; hãy kiểm tra cả khả năng của mô hình lẫn cấu hình kênh.
+## Nhóm mô hình
 
-| Nhu cầu | Giao diện thường dùng |
-| --- | --- |
-| Trò chuyện và đầu vào đa phương thức | `/v1/chat/completions` |
-| Giao thức Responses | `/v1/responses` |
-| Giao thức Claude Messages | `/v1/messages` |
-| Tạo nội dung Gemini | `/v1beta/models/{model}:generateContent` |
-| Tạo và chỉnh sửa hình ảnh | `/v1/images/generations`、`/v1/images/edits` |
-| Giọng nói và âm thanh | `/v1/audio/speech`、`/v1/audio/transcriptions` |
-| Vector văn bản và xếp hạng lại | `/v1/embeddings`、`/v1/rerank` |
-| Tạo video | Xem giao thức video tương ứng trong tài liệu tham khảo API |
+### SeedMusic
 
-Không thêm tên nhóm hoặc nhãn hiển thị vào ID mô hình. Xem [trang giá](https://www.newapi.si/pricing) và nhật ký lệnh gọi trong bảng điều khiển để biết giá và cách tính phí.
+Sử dụng định dạng client Suno. Khi gửi yêu cầu, truyền `model=suno_music` và `upstream_model=sd-music-1.0-preview`; tra cứu một bản âm thanh bằng ID tác vụ. Thời lượng từ 30 đến 360 giây, tính phí theo từng bản.
+
+| Mô hình | Phương thức truy cập chính |
+
+|---|---|
+
+| `sd-music-1.0-preview` | `POST /suno/submit/music` / `GET /suno/fetch/{task_id}` |
+
+### Seedream
+
+5.0 Flash và Pro hỗ trợ 1.5K, 2K. 5.5 hỗ trợ 1.5K, 2K.
+
+| Mô hình | Phương thức truy cập chính |
+
+|---|---|
+
+| `seedream-5.0-flash` | `/v1/images/generations` |
+
+| `seedream-5.0-pro` | `/v1/images/generations` |
+
+| `seedream-5.5` | `/v1/images/generations` |
+
+### Magi
+
+`magi-2-1080p` hỗ trợ hai định dạng OpenAI `/v1/videos` và Ark `/api/v3/contents/generations/tasks`, có thể truy vấn lần lượt qua `GET /{task_id}` của đường dẫn tương ứng. Độ phân giải cố định là 1080p, thời lượng tạo từ 4 đến 30 giây. Hỗ trợ các tỷ lệ khung hình 16:9, 9:16, 1:1, 4:3, 3:4, 21:9; đầu ra 1:1 có độ phân giải 1440×1440. Chế độ tham chiếu hỗ trợ tối đa 10 ảnh, 5 video và 5 đoạn âm thanh, tổng cộng 20 tài nguyên. Mỗi video và đoạn âm thanh dài từ 2 đến 30 giây; tổng thời lượng video không quá 30 giây và tổng thời lượng âm thanh cũng không quá 30 giây. Giới hạn dung lượng ảnh là 30 MB, video là 200 MB và âm thanh là 15 MB. Chế độ khung hình đầu và cuối không thể kết hợp với các ảnh, video hoặc âm thanh tham chiếu khác. Trong câu lệnh, có thể dùng `<<<image_1>>>`, `<<<video_1>>>`, `<<<audio_1>>>` để tham chiếu tài nguyên theo thứ tự nhập của từng loại. Hiện chưa có điểm truy cập riêng cho định dạng chính thức của sand.ai.
+
+| Mô hình | Phương thức truy cập chính |
+
+|---|---|
+
+| `magi-2-1080p` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
+
+### Nano Banana
+
+Chủ yếu được sử dụng để tạo và chỉnh sửa hình ảnh, đồng thời hỗ trợ truy cập định dạng gốc của Gemini.
+
+| Mô hình | Phương thức truy cập chính |
+
+|---|---|
+
+| `nano-banana` | `/v1/images/generations` / `/v1/images/edits` / `/v1beta/...` |
+
+| `nano-banana-2` | `/v1/images/generations` / `/v1/images/edits` / `/v1beta/...` |
+
+| `nano-banana-2-2k` | `/v1/images/generations` / `/v1/images/edits` / `/v1beta/...` |
+
+| `nano-banana-2-4k` | `/v1/images/generations` / `/v1/images/edits` / `/v1beta/...` |
+
+| `nano-banana-pro` | `/v1/images/generations` / `/v1/images/edits` / `/v1beta/...` |
+
+| `nano-banana-pro-2k` | `/v1/images/generations` / `/v1/images/edits` / `/v1beta/...` |
+
+| `nano-banana-pro-4k` | `/v1/images/generations` / `/v1/images/edits` / `/v1beta/...` |
+
+### Sora
+
+Ưu tiên dùng định dạng video tương thích `/v1/videos` OpenAI, phù hợp cho việc tích hợp video thống nhất.
+
+| Mô hình | Phương thức truy cập chính |
+
+|---|---|
+
+| `sora-2` | `/v1/videos` |
+
+| `sora-2-pro` | `/v1/videos` |
+
+### Gemini Omni
+
+`gemini-omni` dùng new-api để công khai tên mô hình ra ngoài, có thể gọi qua `/v1/videos` hoặc `/api/v3/contents/generations/tasks`; dùng `mode=t2v/r2v/edit` để phân biệt tạo từ văn bản, tạo tham chiếu và chỉnh sửa video, thời lượng sẽ tự động khớp thành các mức 4 / 6 / 8 / 10 giây.
+
+| Mô hình | Phương thức truy cập chính |
+
+|---|---|
+
+| `gemini-omni` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
+
+### HappyHorse
+
+Hỗ trợ định dạng tạo video chính thức của Ali DashScope, đồng thời cũng hỗ trợ tích hợp tương thích qua `/v1/videos`.
+
+| Mô hình | Phương thức truy cập chính |
+
+|---|---|
+
+| `happyhorse-1.0` | `/api/v1/services/aigc/video-generation/video-synthesis` / `/v1/videos` |
+
+| `happyhorse-1.0-i2v` | `/api/v1/services/aigc/video-generation/video-synthesis` / `/v1/videos` |
+
+| `happyhorse-1.0-t2v` | `/api/v1/services/aigc/video-generation/video-synthesis` / `/v1/videos` |
+
+| `happyhorse-1.0-r2v` | `/api/v1/services/aigc/video-generation/video-synthesis` / `/v1/videos` |
+
+| `happyhorse-1.0-video-edit` | `/api/v1/services/aigc/video-generation/video-synthesis` / `/v1/videos` |
+
+| `happyhorse-1.1` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
+
+| `happyhorse-1.1-1080p` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
+
+### Wan
+
+Vui lòng tham khảo tài liệu API cụ thể.
+
+| Mô hình | Phương thức truy cập chính |
+
+|---|---|
+
+| `wan-3.0` | `/v1/videos` |
+
+| `wan-3.0-480p` | `/v1/videos` |
+
+| `wan-3.0-1080p` | `/v1/videos` |
+
+| `wan-3.0-prime` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
+
+| `wan-3.0-prime-1080p` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
+
+### Veo
+
+Mô hình chính Veo ưu tiên dùng định dạng tương thích `/v1/videos`; `/v1beta/...` là phần mô tả dành riêng cho giao thức nguyên bản của Veo. `gemini-omni` không đi theo đường dẫn nguyên bản của Google, vui lòng dùng `/v1/videos` hoặc định dạng tác vụ Seedance.
+
+| Mô hình | Phương thức truy cập chính |
+
+|---|---|
+
+| `veo3` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3-fast` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3-fast-frames` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3-frames` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3-pro` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3-pro-frames` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3.1` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3.1-4k` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3.1-components` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3.1-fast` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3.1-pro` | `/v1/videos` / `/v1beta/...` |
+
+| `veo3.1-pro-4k` | `/v1/videos` / `/v1beta/...` |
+
+### Grok
+
+Hiện tại các mô hình tạo video đã được công khai, khuyến nghị ưu tiên truy cập thông qua giao diện video thống nhất.
+
+| Mô hình | Phương thức truy cập chính |
+
+|---|---|
+
+| `grok-imagine-1.0-video` | `/v1/videos` |
+
+| `grok-imagine-video-1.5-preview` | `/v1/videos` |
+
+| `grok-video-3` | `/v1/videos` |
+
+### Seedance
+
+Hỗ trợ cả định dạng nguyên bản `/api/v3/contents/generations/tasks`, cũng hỗ trợ tích hợp tương thích qua `/v1/videos`; `gemini-omni` có thể tái sử dụng định dạng tác vụ này và dùng `mode=t2v/r2v/edit` để phân biệt năng lực.
+
+| Mô hình | Phương thức truy cập chính |
+
+|---|---|
+
+| `sd-2-5-4k` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+| `sd-2-5-flash` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+| `sd-2-5-flash-480p` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+| `doubao-seedance-1-0-lite-i2v-250428` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+| `doubao-seedance-1-0-lite-t2v-250428` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+| `doubao-seedance-1-0-pro-250528` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+| `doubao-seedance-1-0-pro-fast-251015` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+| `doubao-seedance-1-5-pro-251215` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+| `doubao-seedance-2-0-260128` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+| `doubao-seedance-2-0-fast-260128` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
+
+### Kolors Virtual Try-On
+
+Dịch vụ thử đồ ảo độc lập, truyền ảnh người mẫu và ảnh trang phục qua `/v1/images/generations`; không thuộc mô hình video Kling 4.0.
+
+| Mô hình | Phương thức truy cập chính |
+
+|---|---|
+
+| `kolors-virtual-try-on-v1` | `/v1/images/generations` |
+
+| `kolors-virtual-try-on-v1-5` | `/v1/images/generations` |
+
+### Kling Videos
+
+Kling 4.0 hỗ trợ trực tiếp các trường chuẩn của OpenAI/Sora: prompt/seconds/size/input_reference, cũng như content/duration/resolution/ratio/mode của Seedance, không cần thêm contents/settings/options. Các envelope cũ vẫn tiếp tục được tương thích. mode=t2v/i2v/i2v_first_last/reference_images/reference_material dùng để phân biệt các tình huống; nếu có tư liệu tham chiếu thì mặc định là reference_material, nếu không có tư liệu thì mặc định là t2v.
+
+| Mô hình | Phương thức truy cập chính |
+
+|---|---|
+
+| `kling-4.0` | `/api/v3/contents/generations/tasks` / `/v1/videos` / `/text-to-video/kling-4.0` / `/image-to-video/kling-4.0` / `/omni-video/kling-4.0` |
+
+| `kling-4.0-1080p` | `/api/v3/contents/generations/tasks` / `/v1/videos` / `/text-to-video/kling-4.0` / `/image-to-video/kling-4.0` / `/omni-video/kling-4.0` |
+
+### MiniMax / Hailuo
+
+Sử dụng khả năng video thống nhất để tích hợp. `minimax-h3` Hỗ trợ tạo video từ văn bản, tham chiếu hình ảnh và tham chiếu âm thanh; `hailuo-2.3` cần ảnh khung hình đầu tiên, phù hợp cho tạo video từ ảnh khung hình đầu tiên.
+
+| Mô hình | Phương thức truy cập chính |
+
+|---|---|
+
+| `minimax-h3` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
+
+| `hailuo-2.3` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
+
+| `hailuo*` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
+
+### Vidu
+
+Vidu Q4: `vidu-q4` cố định ở 720p, `vidu-q4-540p` cố định ở 540p, hỗ trợ tạo video dài 3–16 giây. Yêu cầu ít nhất 1 hình ảnh và hỗ trợ tối đa 15 hình ảnh tham chiếu; quá trình tạo từ tham chiếu có thể kèm tối đa 3 đoạn âm thanh MP3, mỗi đoạn dài 3–12 giây và tối đa 50MB. Không hỗ trợ chỉ tạo từ văn bản, chỉ định khung hình đầu/cuối hoặc video tham chiếu. Nhiều hình ảnh được dùng làm tham chiếu chung, không biểu thị vị trí đầu/cuối. Có thể tạo tác vụ thông qua `POST /v1/videos`, `POST /api/v3/contents/generations/tasks`, hoặc định dạng Vidu `POST /ent/v2/img2video`, `POST /ent/v2/reference2video`. Nên sử dụng `mode=reference_images` làm điểm truy cập thống nhất; khi có âm thanh, hãy dùng `mode=reference_material`. Có thể dùng `audio_urls` cho âm thanh tham chiếu; ở định dạng Seedance, cũng có thể dùng mục `audio_url` của `content` tiêu chuẩn; trường boolean `audio` biểu thị công tắc tạo âm thanh và được sử dụng riêng với danh sách URL âm thanh tham chiếu. Độ phân giải phải khớp với tên mô hình. Các mô hình Q3/Q2/V2 cũ tiếp tục sử dụng giao diện ban đầu theo khả năng tương ứng.
+
+| Mô hình | Phương thức truy cập chính |
+
+|---|---|
+
+| `vidu-q4` | `/ent/v2/...` / `/v1/videos` |
+
+| `vidu-q4-540p` | `/ent/v2/...` / `/v1/videos` |
+
+| `viduq3-turbo` | `/ent/v2/...` / `/v1/videos` |
+
+| `viduq2` | `/ent/v2/...` / `/v1/videos` |
+
+| `vidu2.0` | `/ent/v2/...` / `/v1/videos` |
+
+| `vidu*` | `/ent/v2/...` / `/v1/videos` |
+
+Để biết thông tin chi phí, vui lòng truy cập: [Trang tính phí](https://www.newapi.si/pricing).

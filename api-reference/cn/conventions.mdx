@@ -1,19 +1,85 @@
 ---
-title: "API 参考"
-description: "NewAPIs 公共接口的认证、请求结构与调用示例。"
+title: "调用约定"
+description: "鉴权、错误结构、常用枚举与异步任务查询说明。"
 ---
 
-所有接口通过 `https://api.newapi.si` 访问。文档中的示例模型仅用于说明参数结构，使用前请替换为账户支持的模型。
+## 鉴权方式
 
-通过 `Authorization: Bearer YOUR_API_KEY` 传递 API 密钥。不要将网站登录会话当作调用密钥。
+所有公开接口默认使用 Bearer Token：
 
-<CardGroup cols={2}>
-  <Card title="第一次调用" icon="rocket" href="/cn/quickstart">
-    查询模型并发送聊天请求。
-  </Card>
-  <Card title="在线调试" icon="terminal" href="/cn/online-debug">
-    使用接口页面的交互式请求面板。
-  </Card>
-</CardGroup>
+```http
+Authorization: Bearer YOUR_API_KEY
+```
 
-接口是否可用取决于账户权限、可用渠道与模型能力。详情见[模型与协议](/cn/models)和[接口约定](/cn/base-spec)。
+基础地址：
+
+```text
+https://api.newapi.si
+```
+
+部分原生格式或模型专用接口虽然路径不同，但仍沿用同一套 API Key 鉴权方式。
+
+## 错误结构
+
+排查失败请求时，优先关注：
+
+- HTTP 状态码
+- `error.code`
+- `error.message`
+
+典型结构：
+
+```json
+{
+  "error": {
+    "code": "invalid_request_error",
+    "message": "the reason why error occurred"
+  }
+}
+```
+
+## 常见状态码
+
+| HTTP | 含义 | 建议 |
+|---|---|---|
+| 400 | 请求参数错误 | 检查必填字段、模型名、路径参数 |
+| 401 | 鉴权失败 | 检查 API Key 是否有效 |
+| 404 | 路径或任务不存在 | 检查查询路径和任务 ID |
+| 429 | 触发限流 | 降低频率或重试 |
+| 500 | 服务端错误 | 记录请求并重试或联系支持 |
+
+## 常用状态枚举
+
+常见角色枚举：
+
+- `system`
+- `user`
+- `assistant`
+
+常见长任务状态：
+
+- `queued`
+- `running`
+- `succeeded`
+- `failed`
+- `in_progress`
+- `completed`
+
+不同视频接口返回的状态字段可能略有差异，但语义都围绕“排队 / 运行中 / 已完成 / 失败”。
+
+## 异步任务查询
+
+当前公开文档以“主动查询任务结果”为主，常见方式包括：
+
+- `GET /v1/videos/{task_id}`
+- `GET /v1/responses/{response_id}`
+- `GET /api/v3/contents/generations/tasks/{task_id}`
+- `GET /suno/fetch/{task_id}`
+- `GET /ent/v2/tasks/{task_id}/creations`
+- `GET /v1beta/{operation_name}`
+
+接入侧建议：
+
+- 对任务查询做重试与退避
+- 持久化保存 `task_id` 或 `operation_name`
+- 结果查询作为异步任务回查的兜底方式

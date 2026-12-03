@@ -1,25 +1,114 @@
 ---
-title: "NewAPIs 開発者向けドキュメント"
-description: "1 つの API エンドポイントから AI アプリケーションを接続します。"
+title: "サービスの概要"
+description: "現在のドキュメントは `new-api` で実際に公開されているインターフェースを基準としていますが、機能範囲を把握しやすくするために、製品ベースの概要も残しています。まず全体像を理解してから、各インターフェースの詳細ページに進むことができます。"
 ---
 
-NewAPIs では、モデル呼び出し、キー管理、使用量の記録を1つのコンソールで管理できます。互換性のある SDK を使用することも、HTTP リクエストを直接送信することもできます。
-
 <CardGroup cols={2}>
-  <Card title="クイックスタート" icon="rocket" href="/ja/quickstart">
-    キーを作成し、利用可能なモデルを確認して、最初の呼び出しを行います。
+  <Card title="統合アクセス" icon="code">
+    OpenAI 互換形式を優先的に提供し、すでに OpenAI SDK または HTTP をベースにしたアプリケーションは、通常 Base URL と API Key を置き換えるだけで済みます。
   </Card>
-  <Card title="API リファレンス" icon="code" href="/api-reference/ja/conventions">
-    リクエストのフィールド、レスポンスの構造、インタラクティブなサンプルを確認します。
+  <Card title="マルチビデオプロトコル" icon="film">
+    同時に `/v1/videos`、Seedance のネイティブ形式、Omni および Veo 形式の説明、ならびに一部のモデル専用動画インターフェースを公開します。
+  </Card>
+  <Card title="画像処理機能" icon="image">
+    OpenAI の画像生成および編集インターフェースを提供し、Gemini 画像生成などのモデル専用形式も引き続きサポートします。
+  </Card>
+  <Card title="音楽生成" icon="music">
+    音楽生成タスクのインターフェースを提供し、プロンプト記述、軽音楽/インストゥルメンタル、歌詞の高度モードに対応し、タスク ID で結果を照会できます。
+  </Card>
+  <Card title="長時間タスクのクエリ" icon="clock">
+    動画、音楽、一部の生成タスクは、タスク ID、response id、または operation name で統一的に照会でき、非同期連携や結果の再確認に適しています。
   </Card>
 </CardGroup>
 
-## よく使う3つの URL
+## 現在公開中の機能概要
 
-| 用途 | URL |
-| --- | --- |
-| Web サイトとコンソール | [www.newapi.si](https://www.newapi.si) |
-| API サービス | `https://api.newapi.si` |
-| OpenAI SDK Base URL | `https://api.newapi.si/v1` |
+### テキストとレスポンス
+- `POST /v1/chat/completions`
+- `POST /v1/responses`
 
-このドキュメントでは、プラットフォームがサポートする呼び出しプロトコルを紹介します。実際に利用可能なモデル、権限、料金は、アカウント、モデル一覧、および[料金ページ](https://www.newapi.si/pricing)でご確認ください。
+### 画像
+- `POST /v1/images/generations`
+- `POST /v1/images/edits`
+- `POST /v1beta/models/{model}:generateContent`
+
+### 音楽
+- `POST /suno/submit/music`
+- `GET /suno/fetch/{task_id}`
+
+### ビデオ
+- `POST /v1/videos`
+- `GET /v1/videos/{task_id}`
+- `POST /api/v3/contents/generations/tasks`
+- `GET /api/v3/contents/generations/tasks/{task_id}`
+- `POST /api/v1/services/aigc/video-generation/video-synthesis`
+- `GET /api/v1/tasks/{task_id}`
+- `POST /ent/v2/text2video`
+- `POST /ent/v2/img2video`
+- `POST /ent/v2/start-end2video`
+- `POST /ent/v2/reference2video`
+- `GET /ent/v2/tasks/{task_id}/creations`
+- `POST /v1beta/models/{model}:predictLongRunning`
+- `GET /v1beta/{operation_name}`
+- Kling などのモデル専用動画インターフェース
+
+## 現在公開中のモデルファミリー
+### SeedMusic
+- 計 1 つの公開モデル
+- `sd-music-1.0-preview`
+
+### Seedream
+- 公開モデルは 3 つ
+- `seedream-5.0-flash`、`seedream-5.0-pro`、`seedream-5.5`
+
+### Magi
+- 計 1 つの公開モデル
+- `magi-2-1080p`
+
+### Nano Banana
+- 計 7 つの公開モデル
+- `nano-banana`、`nano-banana-2`、`nano-banana-2-2k`、`nano-banana-2-4k`、`nano-banana-pro`、`nano-banana-pro-2k`、`nano-banana-pro-4k`
+
+### Sora
+- 計 2 つの公開モデル
+- `sora-2`、`sora-2-pro`
+
+### Gemini Omni
+- 計 1 つの公開モデル
+- `gemini-omni`
+
+### HappyHorse
+- 計 7 つの公開モデル
+- `happyhorse-1.0`、`happyhorse-1.0-i2v`、`happyhorse-1.0-t2v`、`happyhorse-1.0-r2v`、`happyhorse-1.0-video-edit`、`happyhorse-1.1`、`happyhorse-1.1-1080p`
+
+### Wan
+- 公開モデルは計 5 つ
+- `wan-3.0`、`wan-3.0-480p`、`wan-3.0-1080p`、`wan-3.0-prime`、`wan-3.0-prime-1080p`
+
+### Veo
+- 計 12 の公開モデル
+- `veo3`、`veo3-fast`、`veo3-fast-frames`、`veo3-frames`、`veo3-pro`、`veo3-pro-frames`、`veo3.1`、`veo3.1-4k`、`veo3.1-components`、`veo3.1-fast`、`veo3.1-pro`、`veo3.1-pro-4k`
+
+### Grok
+- 公開モデルは 3 つ
+- `grok-imagine-1.0-video`、`grok-imagine-video-1.5-preview`、`grok-video-3`
+
+### Seedance
+- 公開モデルは合計10個
+- `sd-2-5-4k`、`sd-2-5-flash`、`sd-2-5-flash-480p`、`doubao-seedance-1-0-lite-i2v-250428`、`doubao-seedance-1-0-lite-t2v-250428`、`doubao-seedance-1-0-pro-250528`、`doubao-seedance-1-0-pro-fast-251015`、`doubao-seedance-1-5-pro-251215`、`doubao-seedance-2-0-260128`、`doubao-seedance-2-0-fast-260128`
+
+### Kolors Virtual Try-On
+- 計 2 つの公開モデル
+- `kolors-virtual-try-on-v1`、`kolors-virtual-try-on-v1-5`
+
+### Kling Videos
+- 計 2 つの公開モデル
+- `kling-4.0`、`kling-4.0-1080p`
+
+### MiniMax / Hailuo
+- 公開モデルは 3 つ
+- `minimax-h3`、`hailuo-2.3`、`hailuo*`
+
+### Vidu
+- 公開モデルは全部で 6 個
+- `vidu-q4`、`vidu-q4-540p`、`viduq3-turbo`、`viduq2`、`vidu2.0`、`vidu*`

@@ -1,25 +1,114 @@
 ---
-title: "Документация для разработчиков NewAPIs"
-description: "Подключите свое ИИ-приложение через единый интерфейс API."
+title: "Обзор сервиса"
+description: "Текущая документация на китайском языке основывается на фактических открытых интерфейсах `new-api`. При этом в ней сохранен упрощенный обзор продукта, что позволяет сначала изучить его возможности, а затем перейти к страницам конкретных API."
 ---
 
-NewAPIs объединяет вызовы моделей, управление ключами и учет использования в одной консоли. Вы можете использовать совместимый SDK или отправлять запросы HTTP напрямую.
-
 <CardGroup cols={2}>
-  <Card title="Быстрый старт" icon="rocket" href="/ru/quickstart">
-    Создайте ключ, найдите доступные модели и выполните первый вызов.
+  <Card title="Единый доступ" icon="code">
+    В приоритете — совместимые форматы OpenAI; существующим приложениям, основанным на OpenAI SDK или HTTP, обычно нужно лишь заменить ключи Base URL и API.
   </Card>
-  <Card title="Справочник по API" icon="code" href="/api-reference/ru/conventions">
-    Ознакомьтесь с полями запросов, структурой ответов и интерактивными примерами.
+  <Card title="Поддержка видеопротоколов" icon="film">
+    При этом также публикуются описания нативных форматов `/v1/videos` и Seedance, а также Omni и Veo, а также некоторые специализированные видеоинтерфейсы для отдельных моделей.
+  </Card>
+  <Card title="Возможности обработки изображений" icon="image">
+    Предоставляются интерфейсы OpenAI для генерации и редактирования изображений, а также сохраняются специализированные форматы для моделей, таких как генерация изображений Gemini.
+  </Card>
+  <Card title="Создание музыки" icon="music">
+    Предоставляет интерфейс для задач генерации музыки, поддерживает описание по промпту, лёгкую музыку/только инструментал, а также продвинутый режим с текстом песни; результаты можно запрашивать по ID задачи.
+  </Card>
+  <Card title="Запрос длительных задач" icon="clock">
+    Для видео, музыки и части задач генерации используется единый способ запроса по ID задачи, response id или operation name; подходит для асинхронной интеграции и повторной проверки.
   </Card>
 </CardGroup>
 
-## Три часто используемых адреса
+## Обзор текущих доступных возможностей
 
-| Назначение | Адрес |
-| --- | --- |
-| Сайт и консоль | [www.newapi.si](https://www.newapi.si) |
-| Сервис API | `https://api.newapi.si` |
-| OpenAI SDK Base URL | `https://api.newapi.si/v1` |
+### Текст и ответы
+- `POST /v1/chat/completions`
+- `POST /v1/responses`
 
-В документации описаны протоколы вызова, поддерживаемые платформой. Фактическая доступность моделей, разрешения и цены зависят от вашей учетной записи, списка моделей и [страницы цен](https://www.newapi.si/pricing).
+### Изображения
+- `POST /v1/images/generations`
+- `POST /v1/images/edits`
+- `POST /v1beta/models/{model}:generateContent`
+
+### Музыка
+- `POST /suno/submit/music`
+- `GET /suno/fetch/{task_id}`
+
+### Видео
+- `POST /v1/videos`
+- `GET /v1/videos/{task_id}`
+- `POST /api/v3/contents/generations/tasks`
+- `GET /api/v3/contents/generations/tasks/{task_id}`
+- `POST /api/v1/services/aigc/video-generation/video-synthesis`
+- `GET /api/v1/tasks/{task_id}`
+- `POST /ent/v2/text2video`
+- `POST /ent/v2/img2video`
+- `POST /ent/v2/start-end2video`
+- `POST /ent/v2/reference2video`
+- `GET /ent/v2/tasks/{task_id}/creations`
+- `POST /v1beta/models/{model}:predictLongRunning`
+- `GET /v1beta/{operation_name}`
+- Специализированные видеоинтерфейсы для моделей, таких как Kling
+
+## Текущие публичные семейства моделей
+### SeedMusic
+- Всего 1 публичная модель
+- `sd-music-1.0-preview`
+
+### Seedream
+- Всего 3 публичные модели
+- `seedream-5.0-flash`、`seedream-5.0-pro`、`seedream-5.5`
+
+### Magi
+- Всего 1 публичная модель
+- `magi-2-1080p`
+
+### Nano Banana
+- Всего 7 публичных моделей
+- `nano-banana`、`nano-banana-2`、`nano-banana-2-2k`、`nano-banana-2-4k`、`nano-banana-pro`、`nano-banana-pro-2k`、`nano-banana-pro-4k`
+
+### Sora
+- Всего 2 публичные модели
+- `sora-2`、`sora-2-pro`
+
+### Gemini Omni
+- Всего 1 публичная модель
+- `gemini-omni`
+
+### HappyHorse
+- Всего 7 публичных моделей
+- `happyhorse-1.0`、`happyhorse-1.0-i2v`、`happyhorse-1.0-t2v`、`happyhorse-1.0-r2v`、`happyhorse-1.0-video-edit`、`happyhorse-1.1`、`happyhorse-1.1-1080p`
+
+### Wan
+- Всего 5 открытых моделей
+- `wan-3.0`、`wan-3.0-480p`、`wan-3.0-1080p`、`wan-3.0-prime`、`wan-3.0-prime-1080p`
+
+### Veo
+- Всего 12 публичных моделей
+- `veo3`、`veo3-fast`、`veo3-fast-frames`、`veo3-frames`、`veo3-pro`、`veo3-pro-frames`、`veo3.1`、`veo3.1-4k`、`veo3.1-components`、`veo3.1-fast`、`veo3.1-pro`、`veo3.1-pro-4k`
+
+### Grok
+- Всего 3 публичные модели
+- `grok-imagine-1.0-video`、`grok-imagine-video-1.5-preview`、`grok-video-3`
+
+### Seedance
+- Всего 10 общедоступных моделей
+- `sd-2-5-4k`、`sd-2-5-flash`、`sd-2-5-flash-480p`、`doubao-seedance-1-0-lite-i2v-250428`、`doubao-seedance-1-0-lite-t2v-250428`、`doubao-seedance-1-0-pro-250528`、`doubao-seedance-1-0-pro-fast-251015`、`doubao-seedance-1-5-pro-251215`、`doubao-seedance-2-0-260128`、`doubao-seedance-2-0-fast-260128`
+
+### Kolors Virtual Try-On
+- Всего 2 публичные модели
+- `kolors-virtual-try-on-v1`、`kolors-virtual-try-on-v1-5`
+
+### Kling Videos
+- Всего 2 публичные модели
+- `kling-4.0`、`kling-4.0-1080p`
+
+### MiniMax / Hailuo
+- Всего 3 публичные модели
+- `minimax-h3`、`hailuo-2.3`、`hailuo*`
+
+### Vidu
+- Всего 6 общедоступных моделей
+- `vidu-q4`、`vidu-q4-540p`、`viduq3-turbo`、`viduq2`、`vidu2.0`、`vidu*`

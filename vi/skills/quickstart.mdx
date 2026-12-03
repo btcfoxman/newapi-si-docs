@@ -1,0 +1,32 @@
+---
+title: "Cài đặt nhanh"
+description: "Cài đặt NewAPIs Skills, cấu hình API Key và xác minh Agent có thể truy cập NewAPIs."
+---
+
+## Yêu cầu môi trường
+
+- Node.js 18 hoặc phiên bản cao hơn
+- NewAPIs API Key hợp lệ
+- Công cụ hỗ trợ Agent Skills
+
+## Cài đặt Skills
+
+```bash
+npx skills add https://docs.newapi.si
+```
+
+## Cấu hình biến môi trường
+
+```bash
+export NEWAPI_BASE_URL="https://api.newapi.si"
+export NEWAPI_API_KEY="YOUR_API_KEY"
+```
+
+PowerShell：
+
+```powershell
+$env:NEWAPI_BASE_URL="https://api.newapi.si"
+$env:NEWAPI_API_KEY="YOUR_API_KEY"
+```
+
+Không đưa API Key thật vào kho lưu trữ, tệp Skill hoặc phản hồi chat. Sau khi cấu hình, hãy để Agent chạy lệnh `models` của bất kỳ Skill nào để xác minh.

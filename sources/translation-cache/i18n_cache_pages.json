@@ -16686,6 +16686,42 @@
       "domain": "mdx_body_v2",
       "source": "5.0 Flash 和 Pro 支持 1.5K、2K。5.5 支持 1.5K、2K。",
       "translated": "5.0 Flash và Pro hỗ trợ 1.5K, 2K. 5.5 hỗ trợ 1.5K, 2K."
+    },
+    "21bdf6fd8948b3ca0c9d3871a825c45c9bde64df0b7a47c3edf8aa38505ca2a6": {
+      "target_language": "English",
+      "domain": "mdx_body_v2",
+      "source": "您可以在控制台的“日志”页面实时监控每一笔 [[TERM_19]] 调用的详情。如有安全疑问，请通过[联系与反馈]([[KEEP_0]])获取帮助。",
+      "translated": "You can monitor the details of every [[TERM_19]] call in real time on the “Logs” page in the console. If you have security questions, get help through [Contact and Feedback]([[KEEP_0]])."
+    },
+    "58916f78e00800aeea2b180d80724c5cf3a07c59a5b055c63f14e5290c632122": {
+      "target_language": "Traditional Chinese",
+      "domain": "mdx_body_v2",
+      "source": "您可以在控制台的“日志”页面实时监控每一笔 [[TERM_19]] 调用的详情。如有安全疑问，请通过[联系与反馈]([[KEEP_0]])获取帮助。",
+      "translated": "您可以在控制台的「日誌」頁面即時監控每一筆 [[TERM_19]] 呼叫的詳細資訊。如有安全疑慮，請透過[聯絡與回饋]([[KEEP_0]])取得協助。"
+    },
+    "99f759f6c4f5abf40983e461374c8acbac4a1ad27ee233b5b09f83b6ad7e0749": {
+      "target_language": "French",
+      "domain": "mdx_body_v2",
+      "source": "您可以在控制台的“日志”页面实时监控每一笔 [[TERM_19]] 调用的详情。如有安全疑问，请通过[联系与反馈]([[KEEP_0]])获取帮助。",
+      "translated": "Vous pouvez suivre en temps réel les détails de chaque appel [[TERM_19]] sur la page « Journaux » de la console. Si vous avez des questions concernant la sécurité, obtenez de l’aide via [Contact et commentaires]([[KEEP_0]])."
+    },
+    "359a746d4abeeae2e8a235af6f7e834890d6f3c6e9c7e6eed007c5184d30b692": {
+      "target_language": "Japanese",
+      "domain": "mdx_body_v2",
+      "source": "您可以在控制台的“日志”页面实时监控每一笔 [[TERM_19]] 调用的详情。如有安全疑问，请通过[联系与反馈]([[KEEP_0]])获取帮助。",
+      "translated": "コンソールの「ログ」ページで、[[TERM_19]] の各呼び出しの詳細をリアルタイムで監視できます。セキュリティに関するご質問は、[お問い合わせとフィードバック]([[KEEP_0]])からサポートにお問い合わせください。"
+    },
+    "d8488b8f0e05e64a72e1fec7afdc509eafa5b63705b5ab825cef947111e545eb": {
+      "target_language": "Russian",
+      "domain": "mdx_body_v2",
+      "source": "您可以在控制台的“日志”页面实时监控每一笔 [[TERM_19]] 调用的详情。如有安全疑问，请通过[联系与反馈]([[KEEP_0]])获取帮助。",
+      "translated": "Вы можете в режиме реального времени отслеживать подробности каждого вызова [[TERM_19]] на странице «Журналы» в консоли. Если у вас есть вопросы по безопасности, обратитесь за помощью через раздел [Контакты и обратная связь]([[KEEP_0]])."
+    },
+    "f8d3dd92f3878d3c4b679256ef18d933db6fa346b9589d6ce52dd2b3f5bad970": {
+      "target_language": "Vietnamese",
+      "domain": "mdx_body_v2",
+      "source": "您可以在控制台的“日志”页面实时监控每一笔 [[TERM_19]] 调用的详情。如有安全疑问，请通过[联系与反馈]([[KEEP_0]])获取帮助。",
+      "translated": "Bạn có thể theo dõi chi tiết từng lệnh gọi [[TERM_19]] theo thời gian thực trên trang “Nhật ký” trong bảng điều khiển. Nếu có thắc mắc về bảo mật, hãy nhận trợ giúp qua [Liên hệ và phản hồi]([[KEEP_0]])."
     }
   }
 }

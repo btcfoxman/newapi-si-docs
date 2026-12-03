@@ -1,53 +1,68 @@
 ---
 title: "Quickstart"
-description: "Create a API key and send your first model request."
+description: "Get your API Key, replace Base URL, and make your first request."
 ---
 
-## 1. Create a key
+## Step 1: Obtain the API Key
 
-Sign in to the [NewAPIs console](https://www.newapi.si/dashboard/overview) and create a key on the API keys page. Check your account balance, group, and the key's model access permissions.
+1. Log in to the [API Console for Overseas Operations](https://www.newapi.si/dashboard/overview)
+2. Go to the token page and create a API Key
+3. Then use it via `Authorization: Bearer YOUR_API_KEY`
 
-Set an environment variable in your development environment. Do not write real keys into your source code.
-
-```bash
-export NEWAPIS_API_KEY="YOUR_API_KEY"
-```
-
-## 2. Find available models
+## Step 2: Configure Base URL
 
 ```bash
-curl https://api.newapi.si/v1/models \
-  -H "Authorization: Bearer $NEWAPIS_API_KEY"
+API_BASE_URL="https://api.newapi.si"
 ```
 
-Choose a model that supports chat from the results, and replace `YOUR_MODEL_ID` below with its full ID. If the list is empty, first check your account permissions and the platform's available channels.
+If the existing client default is set to:
 
-## 3. Send a chat request
+- `https://api.openai.com`
+- `https://api.openai.com/v1`
 
-```bash
-curl https://api.newapi.si/v1/chat/completions \
-  -H "Authorization: Bearer $NEWAPIS_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"model":"YOUR_MODEL_ID","messages":[{"role":"user","content":"Hello!"}]}'
-```
+Then replace them with:
 
-## Using the Python SDK
+- `https://api.newapi.si`
+- `https://api.newapi.si`
+
+## Step 3: Send your first request
+
+### Python
 
 ```python
-import os
 from openai import OpenAI
 
 client = OpenAI(
-    api_key=os.environ["NEWAPIS_API_KEY"],
-    base_url="https://api.newapi.si/v1",
+    api_key="YOUR_API_KEY",
+    base_url="https://api.newapi.si",
 )
+
 response = client.chat.completions.create(
-    model="YOUR_MODEL_ID",
-    messages=[{"role": "user", "content": "Hello!"}],
+    model="gpt-4o",
+    messages=[{"role": "user", "content": "Hello, what can you do?"}],
 )
+
 print(response.choices[0].message.content)
 ```
 
-Install the OpenAI Python SDK in your development environment. The Base URL for SDK includes `/v1` only once; when calling HTTP directly, use the full endpoint path.
+### cURL
 
-Next, read [API conventions](/en/base-spec), [Key security](/en/security), and [Troubleshooting](/en/error-codes).
+```bash
+curl https://api.newapi.si/v1/chat/completions   -H "Content-Type: application/json"   -H "Authorization: Bearer YOUR_API_KEY"   -d '{
+    "model": "gpt-4o",
+    "messages": [{"role": "user", "content": "Hello world!"}]
+  }'
+```
+
+## Integration Recommendations
+
+- For new projects, start with the OpenAI compatible API first
+- For image editing, be sure to pay attention to `multipart/form-data` and the file field requirements
+- For the video task API, save `task_id` or `operation_name` first before querying
+- If debugging fails, first check the HTTP status code, `error.code`, and `error.message`
+
+## Next Steps
+
+- Online debugging: see `en/online-debug`
+- AI-generated calling code: see `en/ai-codegen`
+- Model groups and capabilities: see `en/models`

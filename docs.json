@@ -27,26 +27,10 @@
               {
                 "group": "概览",
                 "pages": [
-                  "api-reference/cn/conventions"
-                ]
-              },
-              {
-                "group": "Claude格式(Messages)",
-                "pages": [
-                  "api-reference/cn/claude格式messages/claude-聊天"
-                ]
-              },
-              {
-                "group": "Gemini格式",
-                "pages": [
-                  "api-reference/cn/gemini格式/gemini-嵌入embeddings",
-                  "api-reference/cn/gemini格式/gemini-内容生成"
-                ]
-              },
-              {
-                "group": "Moderations",
-                "pages": [
-                  "api-reference/cn/moderations/内容审核"
+                  "api-reference/cn/conventions",
+                  "api-reference/cn/quickstart",
+                  "api-reference/cn/online-debug",
+                  "api-reference/cn/ai-codegen"
                 ]
               },
               {
@@ -56,43 +40,23 @@
                 ]
               },
               {
-                "group": "OpenAI格式(Embeddings)",
-                "pages": [
-                  "api-reference/cn/openai格式embeddings/创建文本嵌入"
-                ]
-              },
-              {
                 "group": "OpenAI格式(Responses)",
                 "pages": [
                   "api-reference/cn/openai格式responses/创建响应",
-                  "api-reference/cn/openai格式responses/压缩对话-openai-responses-api"
+                  "api-reference/cn/openai格式responses/查询响应-openai-responses-api"
                 ]
               },
               {
-                "group": "OpenAI音频(Audio)",
+                "group": "图片生成Gemini格式",
                 "pages": [
-                  "api-reference/cn/openai音频audio/文本转语音",
-                  "api-reference/cn/openai音频audio/音频转录",
-                  "api-reference/cn/openai音频audio/音频翻译"
+                  "api-reference/cn/图片生成gemini格式/gemini图片nano-banana"
                 ]
               },
               {
-                "group": "Realtime",
+                "group": "图片生成OpenAI DALL-E格式",
                 "pages": [
-                  "api-reference/cn/realtime/实时-websocket-连接"
-                ]
-              },
-              {
-                "group": "图像",
-                "pages": [
-                  "api-reference/cn/图像/编辑图像",
-                  "api-reference/cn/图像/生成图像"
-                ]
-              },
-              {
-                "group": "文本补全(Completions)",
-                "pages": [
-                  "api-reference/cn/文本补全completions/创建文本补全"
+                  "api-reference/cn/图片生成openai-dall-e格式/编辑图像",
+                  "api-reference/cn/图片生成openai-dall-e格式/生成图像"
                 ]
               },
               {
@@ -103,23 +67,37 @@
                 ]
               },
               {
-                "group": "视频生成",
+                "group": "视频生成HappyHorse与Wan",
                 "pages": [
-                  "api-reference/cn/视频生成/创建视频生成任务",
-                  "api-reference/cn/视频生成/获取视频生成任务状态"
+                  "api-reference/cn/视频生成happyhorse与wan/创建视频happyhorse与wan",
+                  "api-reference/cn/视频生成happyhorse与wan/查询任务happyhorse与wan"
                 ]
               },
               {
-                "group": "视频生成/Kling格式",
+                "group": "视频生成Kling格式",
                 "pages": [
                   "api-reference/cn/视频生成kling格式/kling图生视频",
-                  "api-reference/cn/视频生成kling格式/获取kling图生视频任务状态",
-                  "api-reference/cn/视频生成kling格式/kling文生视频",
-                  "api-reference/cn/视频生成kling格式/获取kling文生视频任务状态"
+                  "api-reference/cn/视频生成kling格式/kling-全能参考",
+                  "api-reference/cn/视频生成kling格式/批量查询-kling-任务",
+                  "api-reference/cn/视频生成kling格式/kling文生视频"
                 ]
               },
               {
-                "group": "视频生成/Sora兼容格式",
+                "group": "视频生成Omni与Veo格式",
+                "pages": [
+                  "api-reference/cn/视频生成omni与veo格式/创建视频（omni与veo格式）",
+                  "api-reference/cn/视频生成omni与veo格式/查询任务（omni与veo格式）"
+                ]
+              },
+              {
+                "group": "视频生成Seedance格式",
+                "pages": [
+                  "api-reference/cn/视频生成seedance格式/创建视频（seedance）",
+                  "api-reference/cn/视频生成seedance格式/查询任务（seedance）"
+                ]
+              },
+              {
+                "group": "视频生成Sora兼容格式",
                 "pages": [
                   "api-reference/cn/视频生成sora兼容格式/创建视频",
                   "api-reference/cn/视频生成sora兼容格式/获取视频任务状态",
@@ -127,15 +105,42 @@
                 ]
               },
               {
-                "group": "视频生成/即梦格式",
+                "group": "视频生成Vidu格式",
                 "pages": [
-                  "api-reference/cn/视频生成-即梦格式/即梦视频生成"
+                  "api-reference/cn/视频生成vidu格式/创建图生视频vidu",
+                  "api-reference/cn/视频生成vidu格式/创建参考生视频vidu",
+                  "api-reference/cn/视频生成vidu格式/创建首尾帧视频vidu",
+                  "api-reference/cn/视频生成vidu格式/查询任务vidu",
+                  "api-reference/cn/视频生成vidu格式/创建文生视频vidu"
                 ]
               },
               {
-                "group": "重排序(Rerank)",
+                "group": "音乐生成任务格式",
                 "pages": [
-                  "api-reference/cn/重排序rerank/文档重排序"
+                  "api-reference/cn/音乐生成任务格式/按-id-查询音乐任务",
+                  "api-reference/cn/音乐生成任务格式/创建音乐或声音生成任务"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Skills",
+            "groups": [
+              {
+                "group": "开始使用",
+                "pages": [
+                  "cn/skills/overview",
+                  "cn/skills/quickstart",
+                  "cn/skills/agent-install",
+                  "cn/skills/security"
+                ]
+              },
+              {
+                "group": "媒体 Skills",
+                "pages": [
+                  "cn/skills/image",
+                  "cn/skills/video",
+                  "cn/skills/music"
                 ]
               }
             ]
@@ -156,7 +161,8 @@
                 "pages": [
                   "cn/base-spec",
                   "cn/error-codes",
-                  "cn/models"
+                  "cn/models",
+                  "cn/multi-format"
                 ]
               },
               {
@@ -164,6 +170,17 @@
                 "pages": [
                   "cn/online-debug",
                   "cn/ai-codegen"
+                ]
+              },
+              {
+                "group": "集成与工具",
+                "pages": [
+                  "cn/tools-cursor",
+                  "cn/tools-claude-code",
+                  "cn/tools-windsurf",
+                  "cn/sdk-python",
+                  "cn/sdk-nodejs",
+                  "cn/sdk-go"
                 ]
               }
             ]
@@ -199,27 +216,23 @@
               {
                 "group": "Overview",
                 "pages": [
-                  "api-reference/en/conventions"
+                  "api-reference/en/conventions",
+                  "api-reference/en/quickstart",
+                  "api-reference/en/online-debug",
+                  "api-reference/en/ai-codegen"
                 ]
               },
               {
-                "group": "Claude format (Messages)",
+                "group": "Gemini Format for Image Generation",
                 "pages": [
-                  "api-reference/en/claude-format-messages/claude-chat"
+                  "api-reference/en/image-generation-gemini-format/gemini-images-nano-banana"
                 ]
               },
               {
-                "group": "Gemini format",
+                "group": "Image generationOpenAI DALL-E format",
                 "pages": [
-                  "api-reference/en/gemini-format/gemini-embeddings",
-                  "api-reference/en/gemini-format/gemini-content-generation"
-                ]
-              },
-              {
-                "group": "Images",
-                "pages": [
-                  "api-reference/en/images/edit-images",
-                  "api-reference/en/images/generate-images"
+                  "api-reference/en/image-generation-openai-dall-e-format/edit-images-openai-dall-e-compatible",
+                  "api-reference/en/image-generation-openai-dall-e-format/generate-images-compatible-with-openai-dall-e"
                 ]
               },
               {
@@ -230,17 +243,17 @@
                 ]
               },
               {
-                "group": "Moderations",
+                "group": "Music generation task format",
                 "pages": [
-                  "api-reference/en/moderations/content-moderation"
+                  "api-reference/en/music-generation-task-format/query-a-music-task-by-id",
+                  "api-reference/en/music-generation-task-format/create-a-music-or-sound-generation-task"
                 ]
               },
               {
-                "group": "OpenAI Audio",
+                "group": "OpenAI Format (Responses)",
                 "pages": [
-                  "api-reference/en/openai-audio/text-to-speech",
-                  "api-reference/en/openai-audio/audio-transcription",
-                  "api-reference/en/openai-audio/audio-translation"
+                  "api-reference/en/openai-format-responses/create-response",
+                  "api-reference/en/openai-format-responses/query-responses-openai-responses-api"
                 ]
               },
               {
@@ -250,64 +263,73 @@
                 ]
               },
               {
-                "group": "OpenAI format (Embeddings)",
-                "pages": [
-                  "api-reference/en/openai-format-embeddings/create-text-embeddings"
-                ]
-              },
-              {
-                "group": "OpenAI format (Responses)",
-                "pages": [
-                  "api-reference/en/openai-format-responses/create-a-response-openai-responses-api",
-                  "api-reference/en/openai-format-responses/compact-a-conversation-openai-responses-api"
-                ]
-              },
-              {
-                "group": "Realtime",
-                "pages": [
-                  "api-reference/en/realtime/real-time-websocket-connection"
-                ]
-              },
-              {
-                "group": "Reranking (Rerank)",
-                "pages": [
-                  "api-reference/en/reranking-rerank/document-reranking"
-                ]
-              },
-              {
-                "group": "Text completions (Completions)",
-                "pages": [
-                  "api-reference/en/text-completions-completions/create-a-text-completion"
-                ]
-              },
-              {
-                "group": "Video generation",
-                "pages": [
-                  "api-reference/en/video-generation/create-a-video-generation-task",
-                  "api-reference/en/video-generation/get-the-status-of-a-video-generation-task"
-                ]
-              },
-              {
-                "group": "Video generation/Jimeng format",
-                "pages": [
-                  "api-reference/en/video-generation-jimeng-format/jimeng-video-generation"
-                ]
-              },
-              {
-                "group": "Video generation/Kling format",
+                "group": "Video generation Kling format",
                 "pages": [
                   "api-reference/en/video-generation-kling-format/create-kling-image-to-video",
-                  "api-reference/en/video-generation-kling-format/get-the-status-of-a-kling-image-to-video-task",
-                  "api-reference/en/video-generation-kling-format/create-kling-text-to-video",
-                  "api-reference/en/video-generation-kling-format/get-the-status-of-a-kling-text-to-video-task"
+                  "api-reference/en/video-generation-kling-format/kling-all-in-one-reference",
+                  "api-reference/en/video-generation-kling-format/batch-query-kling-tasks",
+                  "api-reference/en/video-generation-kling-format/create-kling-text-to-video"
                 ]
               },
               {
-                "group": "Video generation/Sora-compatible format",
+                "group": "Video generation Omni and Veo formats",
                 "pages": [
-                  "api-reference/en/video-generation-sora-compatible-format/create-video",
-                  "api-reference/en/video-generation-sora-compatible-format/get-video-task-status",
-                  "api-reference/en/video-generation-sora-compatible-format/get-video-content"
+                  "api-reference/en/video-generation-omni-and-veo-formats/create-video-omni-and-veo-formats",
+                  "api-reference/en/video-generation-omni-and-veo-formats/query-tasks-omni-and-veo-formats"
+                ]
+              },
+              {
+                "group": "Video generation Seedance",
+                "pages": [
+                  "api-reference/en/video-generation-seedance/create-video-seedance",
+                  "api-reference/en/video-generation-seedance/get-task-seedance"
+                ]
+              },
+              {
+                "group": "Video generation Sora compatible formats",
+                "pages": [
+                  "api-reference/en/video-generation-sora-compatible-formats/create-video",
+                  "api-reference/en/video-generation-sora-compatible-formats/get-video-task-status",
+                  "api-reference/en/video-generation-sora-compatible-formats/get-video-content"
+                ]
+              },
+              {
+                "group": "Video generation Vidu",
+                "pages": [
+                  "api-reference/en/video-generation-vidu/create-image-to-video-vidu",
+                  "api-reference/en/video-generation-vidu/create-reference-generated-videovidu",
+                  "api-reference/en/video-generation-vidu/create-a-start-and-end-frame-videovidu",
+                  "api-reference/en/video-generation-vidu/query-tasksvidu",
+                  "api-reference/en/video-generation-vidu/create-text-to-video-vidu"
+                ]
+              },
+              {
+                "group": "Video generationHappyHorse and Wan",
+                "pages": [
+                  "api-reference/en/video-generationhappyhorse-and-wan/create-video-happyhorse-and-wan",
+                  "api-reference/en/video-generationhappyhorse-and-wan/query-taskhappyhorse-and-wan"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Skills",
+            "groups": [
+              {
+                "group": "Get started",
+                "pages": [
+                  "en/skills/overview",
+                  "en/skills/quickstart",
+                  "en/skills/agent-install",
+                  "en/skills/security"
+                ]
+              },
+              {
+                "group": "Media Skills",
+                "pages": [
+                  "en/skills/image",
+                  "en/skills/video",
+                  "en/skills/music"
                 ]
               }
             ]
@@ -328,7 +350,8 @@
                 "pages": [
                   "en/base-spec",
                   "en/error-codes",
-                  "en/models"
+                  "en/models",
+                  "en/multi-format"
                 ]
               },
               {
@@ -336,6 +359,17 @@
                 "pages": [
                   "en/online-debug",
                   "en/ai-codegen"
+                ]
+              },
+              {
+                "group": "Tools",
+                "pages": [
+                  "en/tools-cursor",
+                  "en/tools-claude-code",
+                  "en/tools-windsurf",
+                  "en/sdk-python",
+                  "en/sdk-nodejs",
+                  "en/sdk-go"
                 ]
               }
             ]
@@ -371,102 +405,84 @@
               {
                 "group": "概覽",
                 "pages": [
-                  "api-reference/zh-tw/conventions"
+                  "api-reference/zh-tw/conventions",
+                  "api-reference/zh-tw/quickstart",
+                  "api-reference/zh-tw/online-debug",
+                  "api-reference/zh-tw/ai-codegen"
                 ]
               },
               {
-                "group": "Claude 格式（Messages）",
+                "group": "OpenAI格式（Chat）",
                 "pages": [
-                  "api-reference/zh-tw/claude-格式（messages）/claude-聊天"
+                  "api-reference/zh-tw/openai格式（chat）/建立聊天對話"
                 ]
               },
               {
-                "group": "Gemini 格式",
+                "group": "OpenAI格式（Responses）",
                 "pages": [
-                  "api-reference/zh-tw/gemini-格式/gemini-嵌入（embeddings）",
-                  "api-reference/zh-tw/gemini-格式/gemini-內容生成"
+                  "api-reference/zh-tw/openai格式（responses）/建立回應-openai-responses-api",
+                  "api-reference/zh-tw/openai格式（responses）/查詢回應-openai-responses-api"
                 ]
               },
               {
-                "group": "Moderations",
+                "group": "圖片生成 Gemini 格式",
                 "pages": [
-                  "api-reference/zh-tw/moderations/內容審核"
+                  "api-reference/zh-tw/圖片生成-gemini-格式/gemini-圖片nano-banana"
                 ]
               },
               {
-                "group": "OpenAI 格式（Chat）",
+                "group": "圖片生成OpenAI DALL-E 格式",
                 "pages": [
-                  "api-reference/zh-tw/openai-格式（chat）/建立聊天對話"
+                  "api-reference/zh-tw/圖片生成openai-dall-e-格式/編輯圖像（openai-dall-e-相容）",
+                  "api-reference/zh-tw/圖片生成openai-dall-e-格式/生成圖像（openai-與-dall-e-相容）"
                 ]
               },
               {
-                "group": "OpenAI 格式（Embeddings）",
+                "group": "影片生成 Omni 與 Veo 格式",
                 "pages": [
-                  "api-reference/zh-tw/openai-格式（embeddings）/建立文字嵌入"
+                  "api-reference/zh-tw/影片生成-omni-與-veo-格式/建立影片（omni-與-veo-格式）",
+                  "api-reference/zh-tw/影片生成-omni-與-veo-格式/查詢任務（omni-與veo格式）"
                 ]
               },
               {
-                "group": "OpenAI 格式（Responses）",
+                "group": "影片生成 Seedance 格式",
                 "pages": [
-                  "api-reference/zh-tw/openai-格式（responses）/建立回應（openai-responses-api）",
-                  "api-reference/zh-tw/openai-格式（responses）/壓縮對話（openai-responses-api）"
+                  "api-reference/zh-tw/影片生成-seedance-格式/建立影片（seedance）",
+                  "api-reference/zh-tw/影片生成-seedance-格式/查詢任務（seedance）"
                 ]
               },
               {
-                "group": "OpenAI 音訊（Audio）",
+                "group": "影片生成 Vidu 格式",
                 "pages": [
-                  "api-reference/zh-tw/openai-音訊（audio）/文字轉語音",
-                  "api-reference/zh-tw/openai-音訊（audio）/音訊轉錄",
-                  "api-reference/zh-tw/openai-音訊（audio）/音訊翻譯"
+                  "api-reference/zh-tw/影片生成-vidu-格式/建立圖生影片vidu",
+                  "api-reference/zh-tw/影片生成-vidu-格式/建立參考生視頻vidu",
+                  "api-reference/zh-tw/影片生成-vidu-格式/建立首尾幀影片vidu",
+                  "api-reference/zh-tw/影片生成-vidu-格式/查詢任務vidu",
+                  "api-reference/zh-tw/影片生成-vidu-格式/建立文生影片vidu"
                 ]
               },
               {
-                "group": "Realtime",
+                "group": "影片生成HappyHorse與 Wan",
                 "pages": [
-                  "api-reference/zh-tw/realtime/即時-websocket-連線"
+                  "api-reference/zh-tw/影片生成happyhorse與-wan/建立影片happyhorse與-wan",
+                  "api-reference/zh-tw/影片生成happyhorse與-wan/查詢任務happyhorse與-wan"
                 ]
               },
               {
-                "group": "圖像",
+                "group": "影片生成Kling格式",
                 "pages": [
-                  "api-reference/zh-tw/圖像/編輯圖像",
-                  "api-reference/zh-tw/圖像/生成圖像"
+                  "api-reference/zh-tw/影片生成kling格式/kling-圖生影片",
+                  "api-reference/zh-tw/影片生成kling格式/kling-全能參考",
+                  "api-reference/zh-tw/影片生成kling格式/批量查詢-kling-任務",
+                  "api-reference/zh-tw/影片生成kling格式/kling-文生影片"
                 ]
               },
               {
-                "group": "影片生成",
+                "group": "影片生成Sora相容格式",
                 "pages": [
-                  "api-reference/zh-tw/影片生成/建立影片生成任務",
-                  "api-reference/zh-tw/影片生成/取得影片生成任務狀態"
-                ]
-              },
-              {
-                "group": "影片生成/Kling 格式",
-                "pages": [
-                  "api-reference/zh-tw/影片生成-kling-格式/kling-圖片生成影片",
-                  "api-reference/zh-tw/影片生成-kling-格式/取得-kling-圖片生成影片任務狀態",
-                  "api-reference/zh-tw/影片生成-kling-格式/kling-文字生成影片",
-                  "api-reference/zh-tw/影片生成-kling-格式/取得-kling-文字生成影片任務狀態"
-                ]
-              },
-              {
-                "group": "影片生成/Sora 相容格式",
-                "pages": [
-                  "api-reference/zh-tw/影片生成-sora-相容格式/建立影片",
-                  "api-reference/zh-tw/影片生成-sora-相容格式/取得影片任務狀態",
-                  "api-reference/zh-tw/影片生成-sora-相容格式/獲取影片內容"
-                ]
-              },
-              {
-                "group": "影片生成/即夢格式",
-                "pages": [
-                  "api-reference/zh-tw/影片生成-即夢格式/即夢影片生成"
-                ]
-              },
-              {
-                "group": "文字補全（Completions）",
-                "pages": [
-                  "api-reference/zh-tw/文字補全（completions）/建立文字補全"
+                  "api-reference/zh-tw/影片生成sora相容格式/建立影片",
+                  "api-reference/zh-tw/影片生成sora相容格式/取得影片任務狀態",
+                  "api-reference/zh-tw/影片生成sora相容格式/獲取影片內容"
                 ]
               },
               {
@@ -477,9 +493,32 @@
                 ]
               },
               {
-                "group": "重新排序（Rerank）",
+                "group": "音樂生成任務格式",
                 "pages": [
-                  "api-reference/zh-tw/重新排序（rerank）/文件重新排序"
+                  "api-reference/zh-tw/音樂生成任務格式/依-id-查詢音樂任務",
+                  "api-reference/zh-tw/音樂生成任務格式/建立音樂或聲音生成任務"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Skills",
+            "groups": [
+              {
+                "group": "開始使用",
+                "pages": [
+                  "zh-tw/skills/overview",
+                  "zh-tw/skills/quickstart",
+                  "zh-tw/skills/agent-install",
+                  "zh-tw/skills/security"
+                ]
+              },
+              {
+                "group": "媒體 Skills",
+                "pages": [
+                  "zh-tw/skills/image",
+                  "zh-tw/skills/video",
+                  "zh-tw/skills/music"
                 ]
               }
             ]
@@ -500,7 +539,8 @@
                 "pages": [
                   "zh-tw/base-spec",
                   "zh-tw/error-codes",
-                  "zh-tw/models"
+                  "zh-tw/models",
+                  "zh-tw/multi-format"
                 ]
               },
               {
@@ -508,6 +548,17 @@
                 "pages": [
                   "zh-tw/online-debug",
                   "zh-tw/ai-codegen"
+                ]
+              },
+              {
+                "group": "整合與工具",
+                "pages": [
+                  "zh-tw/tools-cursor",
+                  "zh-tw/tools-claude-code",
+                  "zh-tw/tools-windsurf",
+                  "zh-tw/sdk-python",
+                  "zh-tw/sdk-nodejs",
+                  "zh-tw/sdk-go"
                 ]
               }
             ]
@@ -543,96 +594,85 @@
               {
                 "group": "Aperçu",
                 "pages": [
-                  "api-reference/fr/conventions"
+                  "api-reference/fr/conventions",
+                  "api-reference/fr/quickstart",
+                  "api-reference/fr/online-debug",
+                  "api-reference/fr/ai-codegen"
                 ]
               },
               {
-                "group": "Audio OpenAI (Audio)",
+                "group": "Format Gemini pour la génération d’images",
                 "pages": [
-                  "api-reference/fr/audio-openai-audio/synthèse-vocale",
-                  "api-reference/fr/audio-openai-audio/transcription-audio",
-                  "api-reference/fr/audio-openai-audio/traduction-audio"
+                  "api-reference/fr/format-gemini-pour-la-génération-d’images/images-gemini-nano-banana"
                 ]
               },
               {
-                "group": "Complétions de texte (Completions)",
+                "group": "Format Omni de génération vidéo et Veo",
                 "pages": [
-                  "api-reference/fr/complétions-de-texte-completions/créer-une-complétion-de-texte"
+                  "api-reference/fr/format-omni-de-génération-vidéo-et-veo/créer-une-vidéo-format-omni-et-veo",
+                  "api-reference/fr/format-omni-de-génération-vidéo-et-veo/interroger-les-tâches-formats-omni-et-veo"
                 ]
               },
               {
-                "group": "Format Claude (Messages)",
+                "group": "Format OpenAI(Responses)",
                 "pages": [
-                  "api-reference/fr/format-claude-messages/chat-claude"
+                  "api-reference/fr/format-openairesponses/créer-une-réponse-openai-responses-api",
+                  "api-reference/fr/format-openairesponses/réponses-de-requête-openai-responses-api"
                 ]
               },
               {
-                "group": "Format Gemini",
+                "group": "Format de génération vidéo Kling",
                 "pages": [
-                  "api-reference/fr/format-gemini/embeddings-gemini",
-                  "api-reference/fr/format-gemini/génération-de-contenu-gemini"
+                  "api-reference/fr/format-de-génération-vidéo-kling/kling-image-vers-vidéo",
+                  "api-reference/fr/format-de-génération-vidéo-kling/kling-référence-complète",
+                  "api-reference/fr/format-de-génération-vidéo-kling/interroger-par-lot-les-tâches-kling",
+                  "api-reference/fr/format-de-génération-vidéo-kling/kling-génération-de-vidéo-à-partir-de-texte"
                 ]
               },
               {
-                "group": "Format OpenAI (Chat)",
+                "group": "Format de tâche de génération musicale",
                 "pages": [
-                  "api-reference/fr/format-openai-chat/créer-une-conversation-de-chat"
+                  "api-reference/fr/format-de-tâche-de-génération-musicale/interroger-la-tâche-musicale-par-id",
+                  "api-reference/fr/format-de-tâche-de-génération-musicale/créer-une-tâche-de-génération-de-musique-ou-de-son"
                 ]
               },
               {
-                "group": "Format OpenAI (Embeddings)",
+                "group": "Formats compatibles avec la génération de vidéosSora",
                 "pages": [
-                  "api-reference/fr/format-openai-embeddings/créer-des-embeddings-de-texte"
+                  "api-reference/fr/formats-compatibles-avec-la-génération-de-vidéossora/créer-une-vidéo",
+                  "api-reference/fr/formats-compatibles-avec-la-génération-de-vidéossora/obtenir-le-statut-de-la-tâche-vidéo",
+                  "api-reference/fr/formats-compatibles-avec-la-génération-de-vidéossora/obtenir-le-contenu-de-la-vidéo"
                 ]
               },
               {
-                "group": "Format OpenAI (Responses)",
+                "group": "Génération d’imagesOpenAI au format DALL-E",
                 "pages": [
-                  "api-reference/fr/format-openai-responses/créer-une-réponse-openai-responses-api",
-                  "api-reference/fr/format-openai-responses/compacter-une-conversation-openai-responses-api"
+                  "api-reference/fr/génération-d’imagesopenai-au-format-dall-e/modifier-l’image-compatible-avec-openai-dall-e",
+                  "api-reference/fr/génération-d’imagesopenai-au-format-dall-e/générer-des-images（openai-compatible-avec-dall-e）"
                 ]
               },
               {
-                "group": "Génération de vidéos",
+                "group": "Génération vidéo Seedance",
                 "pages": [
-                  "api-reference/fr/génération-de-vidéos/créer-une-tâche-de-génération-vidéo",
-                  "api-reference/fr/génération-de-vidéos/obtenir-l’état-d’une-tâche-de-génération-vidéo"
+                  "api-reference/fr/génération-vidéo-seedance/créer-une-vidéo（seedance）",
+                  "api-reference/fr/génération-vidéo-seedance/interroger-une-tâche-seedance"
                 ]
               },
               {
-                "group": "Génération de vidéos/format Jimeng",
+                "group": "Génération vidéo Vidu",
                 "pages": [
-                  "api-reference/fr/génération-de-vidéos-format-jimeng/génération-vidéo-jimeng"
+                  "api-reference/fr/génération-vidéo-vidu/créer-une-vidéo-à-partir-d’une-imagevidu",
+                  "api-reference/fr/génération-vidéo-vidu/créer-une-vidéo-de-référence-généréevidu",
+                  "api-reference/fr/génération-vidéo-vidu/créer-une-vidéo-à-partir-d’images-de-début-et-de-fin-vidu",
+                  "api-reference/fr/génération-vidéo-vidu/interroger-la-tâchevidu",
+                  "api-reference/fr/génération-vidéo-vidu/créer-une-vidéo-à-partir-de-textevidu"
                 ]
               },
               {
-                "group": "Génération de vidéos/format Kling",
+                "group": "Génération vidéoHappyHorse avec Wan",
                 "pages": [
-                  "api-reference/fr/génération-de-vidéos-format-kling/génération-de-vidéos-à-partir-d’images-avec-kling",
-                  "api-reference/fr/génération-de-vidéos-format-kling/obtenir-l’état-d’une-tâche-de-génération-de-vidéos-à-partir-d’images-avec-kling",
-                  "api-reference/fr/génération-de-vidéos-format-kling/génération-de-vidéos-à-partir-de-texte-avec-kling",
-                  "api-reference/fr/génération-de-vidéos-format-kling/obtenir-l’état-d’une-tâche-de-génération-de-vidéos-à-partir-de-texte-avec-kling"
-                ]
-              },
-              {
-                "group": "Génération de vidéos/format compatible avec Sora",
-                "pages": [
-                  "api-reference/fr/génération-de-vidéos-format-compatible-avec-sora/créer-une-vidéo",
-                  "api-reference/fr/génération-de-vidéos-format-compatible-avec-sora/obtenir-le-statut-de-la-tâche-vidéo",
-                  "api-reference/fr/génération-de-vidéos-format-compatible-avec-sora/obtenir-le-contenu-de-la-vidéo"
-                ]
-              },
-              {
-                "group": "Images",
-                "pages": [
-                  "api-reference/fr/images/modifier-des-images",
-                  "api-reference/fr/images/générer-des-images"
-                ]
-              },
-              {
-                "group": "Moderations",
-                "pages": [
-                  "api-reference/fr/moderations/modération-de-contenu"
+                  "api-reference/fr/génération-vidéohappyhorse-avec-wan/créer-une-vidéo-happyhorse-et-wan",
+                  "api-reference/fr/génération-vidéohappyhorse-avec-wan/interroger-la-tâche-happyhorse-et-wan"
                 ]
               },
               {
@@ -643,15 +683,31 @@
                 ]
               },
               {
-                "group": "Realtime",
+                "group": "OpenAIFormat (Chat)",
                 "pages": [
-                  "api-reference/fr/realtime/connexion-websocket-en-temps-réel"
+                  "api-reference/fr/openaiformat-chat/créer-une-conversation-de-chat"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Skills",
+            "groups": [
+              {
+                "group": "Bien démarrer",
+                "pages": [
+                  "fr/skills/overview",
+                  "fr/skills/quickstart",
+                  "fr/skills/agent-install",
+                  "fr/skills/security"
                 ]
               },
               {
-                "group": "Réordonnancement (Rerank)",
+                "group": "Skills multimédias",
                 "pages": [
-                  "api-reference/fr/réordonnancement-rerank/reclassement-de-documents"
+                  "fr/skills/image",
+                  "fr/skills/video",
+                  "fr/skills/music"
                 ]
               }
             ]
@@ -672,7 +728,8 @@
                 "pages": [
                   "fr/base-spec",
                   "fr/error-codes",
-                  "fr/models"
+                  "fr/models",
+                  "fr/multi-format"
                 ]
               },
               {
@@ -680,6 +737,17 @@
                 "pages": [
                   "fr/online-debug",
                   "fr/ai-codegen"
+                ]
+              },
+              {
+                "group": "Outils",
+                "pages": [
+                  "fr/tools-cursor",
+                  "fr/tools-claude-code",
+                  "fr/tools-windsurf",
+                  "fr/sdk-python",
+                  "fr/sdk-nodejs",
+                  "fr/sdk-go"
                 ]
               }
             ]
@@ -715,65 +783,40 @@
               {
                 "group": "概要",
                 "pages": [
-                  "api-reference/ja/conventions"
+                  "api-reference/ja/conventions",
+                  "api-reference/ja/quickstart",
+                  "api-reference/ja/online-debug",
+                  "api-reference/ja/ai-codegen"
                 ]
               },
               {
-                "group": "Claude形式（Messages）",
+                "group": "OpenAI形式(Chat)",
                 "pages": [
-                  "api-reference/ja/claude形式（messages）/claude-チャット"
-                ]
-              },
-              {
-                "group": "Gemini形式",
-                "pages": [
-                  "api-reference/ja/gemini形式/gemini-埋め込み（embeddings）",
-                  "api-reference/ja/gemini形式/gemini-コンテンツ生成"
-                ]
-              },
-              {
-                "group": "Moderations",
-                "pages": [
-                  "api-reference/ja/moderations/コンテンツモデレーション"
-                ]
-              },
-              {
-                "group": "OpenAI形式（Chat）",
-                "pages": [
-                  "api-reference/ja/openai形式（chat）/チャットセッションの作成"
-                ]
-              },
-              {
-                "group": "OpenAI形式（Embeddings）",
-                "pages": [
-                  "api-reference/ja/openai形式（embeddings）/テキスト埋め込みを作成"
+                  "api-reference/ja/openai形式chat/チャットセッションの作成"
                 ]
               },
               {
                 "group": "OpenAI形式（Responses）",
                 "pages": [
-                  "api-reference/ja/openai形式（responses）/レスポンスを作成（openai-responses-api）",
-                  "api-reference/ja/openai形式（responses）/会話を圧縮（openai-responses-api）"
+                  "api-reference/ja/openai形式（responses）/レスポンスを作成-openai-responses-api",
+                  "api-reference/ja/openai形式（responses）/クエリ応答-openai-responses-api"
                 ]
               },
               {
-                "group": "OpenAI音声（Audio）",
+                "group": "Video generation Seedance",
                 "pages": [
-                  "api-reference/ja/openai音声（audio）/テキスト読み上げ",
-                  "api-reference/ja/openai音声（audio）/音声の文字起こし",
-                  "api-reference/ja/openai音声（audio）/音声翻訳"
+                  "api-reference/ja/video-generation-seedance/動画を作成（seedance）",
+                  "api-reference/ja/video-generation-seedance/タスクを照会する（seedance）"
                 ]
               },
               {
-                "group": "Realtime",
+                "group": "Video generation Vidu",
                 "pages": [
-                  "api-reference/ja/realtime/リアルタイム-websocket-接続"
-                ]
-              },
-              {
-                "group": "テキスト補完（Completions）",
-                "pages": [
-                  "api-reference/ja/テキスト補完（completions）/テキスト補完を作成"
+                  "api-reference/ja/video-generation-vidu/画像から動画を作成するvidu",
+                  "api-reference/ja/video-generation-vidu/参照生成動画を作成vidu",
+                  "api-reference/ja/video-generation-vidu/開始フレームと終了フレームの動画を作成するvidu",
+                  "api-reference/ja/video-generation-vidu/タスクを照会するvidu",
+                  "api-reference/ja/video-generation-vidu/テキストから動画を作成vidu"
                 ]
               },
               {
@@ -784,46 +827,76 @@
                 ]
               },
               {
-                "group": "再ランキング（Rerank）",
+                "group": "動画生成HappyHorseとWan",
                 "pages": [
-                  "api-reference/ja/再ランキング（rerank）/ドキュメントの再ランキング"
+                  "api-reference/ja/動画生成happyhorseとwan/動画を作成するhappyhorseとwan",
+                  "api-reference/ja/動画生成happyhorseとwan/タスクを照会happyhorseとwan"
                 ]
               },
               {
-                "group": "動画生成",
+                "group": "動画生成Kling形式",
                 "pages": [
-                  "api-reference/ja/動画生成/動画生成タスクを作成",
-                  "api-reference/ja/動画生成/動画生成タスクの状態を取得"
+                  "api-reference/ja/動画生成kling形式/kling-イメージから動画生成",
+                  "api-reference/ja/動画生成kling形式/kling-オールインワンリファレンス",
+                  "api-reference/ja/動画生成kling形式/kling-タスクを一括照会",
+                  "api-reference/ja/動画生成kling形式/kling-テキストから動画を生成"
                 ]
               },
               {
-                "group": "動画生成/Kling形式",
+                "group": "動画生成OmniとVeo形式",
                 "pages": [
-                  "api-reference/ja/動画生成-kling形式/kling-画像から動画を生成",
-                  "api-reference/ja/動画生成-kling形式/kling-画像から動画を生成するタスクの状態を取得",
-                  "api-reference/ja/動画生成-kling形式/kling-テキストから動画を生成",
-                  "api-reference/ja/動画生成-kling形式/kling-テキストから動画を生成するタスクの状態を取得"
+                  "api-reference/ja/動画生成omniとveo形式/動画を作成する（omniおよびveo形式）",
+                  "api-reference/ja/動画生成omniとveo形式/タスクを検索する（omniとveo形式）"
                 ]
               },
               {
-                "group": "動画生成/Sora互換形式",
+                "group": "動画生成Sora対応形式",
                 "pages": [
-                  "api-reference/ja/動画生成-sora互換形式/動画の生成",
-                  "api-reference/ja/動画生成-sora互換形式/動画タスクステータスの取得",
-                  "api-reference/ja/動画生成-sora互換形式/動画コンテンツの取得"
+                  "api-reference/ja/動画生成sora対応形式/動画の生成",
+                  "api-reference/ja/動画生成sora対応形式/動画タスクステータスの取得",
+                  "api-reference/ja/動画生成sora対応形式/動画コンテンツの取得"
                 ]
               },
               {
-                "group": "動画生成/即夢形式",
+                "group": "画像生成Gemini形式",
                 "pages": [
-                  "api-reference/ja/動画生成-即夢形式/即梦動画生成"
+                  "api-reference/ja/画像生成gemini形式/gemini-画像nano-banana"
                 ]
               },
               {
-                "group": "画像",
+                "group": "画像生成OpenAI DALL-E形式",
                 "pages": [
-                  "api-reference/ja/画像/画像を編集",
-                  "api-reference/ja/画像/画像を生成"
+                  "api-reference/ja/画像生成openai-dall-e形式/画像を編集する（openai-dall-e互換）",
+                  "api-reference/ja/画像生成openai-dall-e形式/画像を生成（openai-dall-e互換）"
+                ]
+              },
+              {
+                "group": "音楽生成タスクの形式",
+                "pages": [
+                  "api-reference/ja/音楽生成タスクの形式/id-で音楽タスクを照会",
+                  "api-reference/ja/音楽生成タスクの形式/音楽または音声生成タスクを作成する"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Skills",
+            "groups": [
+              {
+                "group": "はじめに",
+                "pages": [
+                  "ja/skills/overview",
+                  "ja/skills/quickstart",
+                  "ja/skills/agent-install",
+                  "ja/skills/security"
+                ]
+              },
+              {
+                "group": "メディア Skills",
+                "pages": [
+                  "ja/skills/image",
+                  "ja/skills/video",
+                  "ja/skills/music"
                 ]
               }
             ]
@@ -844,7 +917,8 @@
                 "pages": [
                   "ja/base-spec",
                   "ja/error-codes",
-                  "ja/models"
+                  "ja/models",
+                  "ja/multi-format"
                 ]
               },
               {
@@ -852,6 +926,17 @@
                 "pages": [
                   "ja/online-debug",
                   "ja/ai-codegen"
+                ]
+              },
+              {
+                "group": "ツール",
+                "pages": [
+                  "ja/tools-cursor",
+                  "ja/tools-claude-code",
+                  "ja/tools-windsurf",
+                  "ja/sdk-python",
+                  "ja/sdk-nodejs",
+                  "ja/sdk-go"
                 ]
               }
             ]
@@ -887,76 +972,48 @@
               {
                 "group": "Обзор",
                 "pages": [
-                  "api-reference/ru/conventions"
+                  "api-reference/ru/conventions",
+                  "api-reference/ru/quickstart",
+                  "api-reference/ru/online-debug",
+                  "api-reference/ru/ai-codegen"
                 ]
               },
               {
-                "group": "Moderations",
+                "group": "Видео-генерация Omni и формат Veo",
                 "pages": [
-                  "api-reference/ru/moderations/модерация-контента"
+                  "api-reference/ru/видео-генерация-omni-и-формат-veo/создать-видео-форматы-omni-и-veo",
+                  "api-reference/ru/видео-генерация-omni-и-формат-veo/запрос-задачи-формат-omni-и-veo"
                 ]
               },
               {
-                "group": "Realtime",
+                "group": "Генерация видео Seedance",
                 "pages": [
-                  "api-reference/ru/realtime/подключение-websocket-в-реальном-времени"
+                  "api-reference/ru/генерация-видео-seedance/создать-видео（seedance）",
+                  "api-reference/ru/генерация-видео-seedance/запросить-задачу（seedance）"
                 ]
               },
               {
-                "group": "Аудио OpenAI (Audio)",
+                "group": "Генерация видео Vidu",
                 "pages": [
-                  "api-reference/ru/аудио-openai-audio/преобразование-текста-в-речь",
-                  "api-reference/ru/аудио-openai-audio/транскрибирование-аудио",
-                  "api-reference/ru/аудио-openai-audio/перевод-аудио"
+                  "api-reference/ru/генерация-видео-vidu/создать-видео-по-изображениюvidu",
+                  "api-reference/ru/генерация-видео-vidu/создать-видео-по-эталонному-видеоvidu",
+                  "api-reference/ru/генерация-видео-vidu/создать-видео-по-первой-и-последней-кадрамvidu",
+                  "api-reference/ru/генерация-видео-vidu/запрос-задачиvidu",
+                  "api-reference/ru/генерация-видео-vidu/создать-видео-по-текстуvidu"
                 ]
               },
               {
-                "group": "Генерация видео",
+                "group": "Генерация видеоHappyHorse и Wan",
                 "pages": [
-                  "api-reference/ru/генерация-видео/создать-задачу-генерации-видео",
-                  "api-reference/ru/генерация-видео/получить-статус-задачи-генерации-видео"
+                  "api-reference/ru/генерация-видеоhappyhorse-и-wan/создать-видеоhappyhorse-и-wan",
+                  "api-reference/ru/генерация-видеоhappyhorse-и-wan/запросить-задачу-happyhorse-и-wan"
                 ]
               },
               {
-                "group": "Генерация видео/совместимый формат Sora",
+                "group": "Генерация изображенийOpenAI в формате DALL-E",
                 "pages": [
-                  "api-reference/ru/генерация-видео-совместимый-формат-sora/создать-видео",
-                  "api-reference/ru/генерация-видео-совместимый-формат-sora/получить-статус-задачи-видео",
-                  "api-reference/ru/генерация-видео-совместимый-формат-sora/получение-видеоконтента"
-                ]
-              },
-              {
-                "group": "Генерация видео/формат Jimeng",
-                "pages": [
-                  "api-reference/ru/генерация-видео-формат-jimeng/генерация-видео-即梦"
-                ]
-              },
-              {
-                "group": "Генерация видео/формат Kling",
-                "pages": [
-                  "api-reference/ru/генерация-видео-формат-kling/генерация-видео-из-изображения-kling",
-                  "api-reference/ru/генерация-видео-формат-kling/получить-статус-задачи-генерации-видео-из-изображения-kling",
-                  "api-reference/ru/генерация-видео-формат-kling/генерация-видео-из-текста-kling",
-                  "api-reference/ru/генерация-видео-формат-kling/получить-статус-задачи-генерации-видео-из-текста-kling"
-                ]
-              },
-              {
-                "group": "Дополнение текста (Completions)",
-                "pages": [
-                  "api-reference/ru/дополнение-текста-completions/создание-текстового-дополнения"
-                ]
-              },
-              {
-                "group": "Изображения",
-                "pages": [
-                  "api-reference/ru/изображения/редактировать-изображение",
-                  "api-reference/ru/изображения/создать-изображение"
-                ]
-              },
-              {
-                "group": "Повторное ранжирование (Rerank)",
-                "pages": [
-                  "api-reference/ru/повторное-ранжирование-rerank/ранжирование-документов"
+                  "api-reference/ru/генерация-изображенийopenai-в-формате-dall-e/редактировать-изображение（openai-совместимо-с-dall-e）",
+                  "api-reference/ru/генерация-изображенийopenai-в-формате-dall-e/генерация-изображений-openai-совместимо-с-dall-e"
                 ]
               },
               {
@@ -967,16 +1024,17 @@
                 ]
               },
               {
-                "group": "Формат Claude (Messages)",
+                "group": "Совместимый формат для Sora генерации видео",
                 "pages": [
-                  "api-reference/ru/формат-claude-messages/чат-claude"
+                  "api-reference/ru/совместимый-формат-для-sora-генерации-видео/создать-видео",
+                  "api-reference/ru/совместимый-формат-для-sora-генерации-видео/получить-статус-задачи-видео",
+                  "api-reference/ru/совместимый-формат-для-sora-генерации-видео/получение-видеоконтента"
                 ]
               },
               {
-                "group": "Формат Gemini",
+                "group": "Формат Gemini для генерации изображений",
                 "pages": [
-                  "api-reference/ru/формат-gemini/эмбеддинги-gemini",
-                  "api-reference/ru/формат-gemini/генерация-контента-gemini"
+                  "api-reference/ru/формат-gemini-для-генерации-изображений/изображение-gemini-nano-banana"
                 ]
               },
               {
@@ -986,16 +1044,48 @@
                 ]
               },
               {
-                "group": "Формат OpenAI (Embeddings)",
-                "pages": [
-                  "api-reference/ru/формат-openai-embeddings/создание-текстовых-эмбеддингов"
-                ]
-              },
-              {
                 "group": "Формат OpenAI (Responses)",
                 "pages": [
                   "api-reference/ru/формат-openai-responses/создать-ответ-openai-responses-api",
-                  "api-reference/ru/формат-openai-responses/сжать-диалог-openai-responses-api"
+                  "api-reference/ru/формат-openai-responses/ответы-на-запрос-openai-responses-api"
+                ]
+              },
+              {
+                "group": "Формат задачи генерации музыки",
+                "pages": [
+                  "api-reference/ru/формат-задачи-генерации-музыки/запросить-музыкальную-задачу-по-id",
+                  "api-reference/ru/формат-задачи-генерации-музыки/создать-задачу-генерации-музыки-или-звука"
+                ]
+              },
+              {
+                "group": "ФорматKling генерации видео",
+                "pages": [
+                  "api-reference/ru/форматkling-генерации-видео/kling-генерация-видео-по-изображению",
+                  "api-reference/ru/форматkling-генерации-видео/kling-универсальный-справочник",
+                  "api-reference/ru/форматkling-генерации-видео/пакетный-запрос-задач-kling",
+                  "api-reference/ru/форматkling-генерации-видео/kling-генерация-видео-по-тексту"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Skills",
+            "groups": [
+              {
+                "group": "Начало работы",
+                "pages": [
+                  "ru/skills/overview",
+                  "ru/skills/quickstart",
+                  "ru/skills/agent-install",
+                  "ru/skills/security"
+                ]
+              },
+              {
+                "group": "Медиа Skills",
+                "pages": [
+                  "ru/skills/image",
+                  "ru/skills/video",
+                  "ru/skills/music"
                 ]
               }
             ]
@@ -1016,7 +1106,8 @@
                 "pages": [
                   "ru/base-spec",
                   "ru/error-codes",
-                  "ru/models"
+                  "ru/models",
+                  "ru/multi-format"
                 ]
               },
               {
@@ -1024,6 +1115,17 @@
                 "pages": [
                   "ru/online-debug",
                   "ru/ai-codegen"
+                ]
+              },
+              {
+                "group": "Инструменты",
+                "pages": [
+                  "ru/tools-cursor",
+                  "ru/tools-claude-code",
+                  "ru/tools-windsurf",
+                  "ru/sdk-python",
+                  "ru/sdk-nodejs",
+                  "ru/sdk-go"
                 ]
               }
             ]
@@ -1059,20 +1161,10 @@
               {
                 "group": "Tổng quan",
                 "pages": [
-                  "api-reference/vi/conventions"
-                ]
-              },
-              {
-                "group": "Hoàn thành văn bản (Completions)",
-                "pages": [
-                  "api-reference/vi/hoàn-thành-văn-bản-completions/tạo-phần-tiếp-nối-văn-bản"
-                ]
-              },
-              {
-                "group": "Hình ảnh",
-                "pages": [
-                  "api-reference/vi/hình-ảnh/chỉnh-sửa-hình-ảnh",
-                  "api-reference/vi/hình-ảnh/tạo-hình-ảnh"
+                  "api-reference/vi/conventions",
+                  "api-reference/vi/quickstart",
+                  "api-reference/vi/online-debug",
+                  "api-reference/vi/ai-codegen"
                 ]
               },
               {
@@ -1083,72 +1175,40 @@
                 ]
               },
               {
-                "group": "Moderations",
+                "group": "Tạo hình ảnhOpenAI định dạng DALL-E",
                 "pages": [
-                  "api-reference/vi/moderations/kiểm-duyệt-nội-dung"
+                  "api-reference/vi/tạo-hình-ảnhopenai-định-dạng-dall-e/chỉnh-sửa-hình-ảnh-tương-thích-với-openai-dall-e",
+                  "api-reference/vi/tạo-hình-ảnhopenai-định-dạng-dall-e/tạo-hình-ảnh-tương-thích-openai-dall-e"
                 ]
               },
               {
-                "group": "Realtime",
+                "group": "Tạo video HappyHorse và Wan",
                 "pages": [
-                  "api-reference/vi/realtime/kết-nối-websocket-thời-gian-thực"
+                  "api-reference/vi/tạo-video-happyhorse-và-wan/tạo-video-happyhorse-và-wan",
+                  "api-reference/vi/tạo-video-happyhorse-và-wan/truy-vấn-tác-vụ-happyhorse-và-wan"
                 ]
               },
               {
-                "group": "Tạo video",
+                "group": "Tạo video Seedance",
                 "pages": [
-                  "api-reference/vi/tạo-video/tạo-tác-vụ-tạo-video",
-                  "api-reference/vi/tạo-video/lấy-trạng-thái-tác-vụ-tạo-video"
+                  "api-reference/vi/tạo-video-seedance/tạo-video（seedance）",
+                  "api-reference/vi/tạo-video-seedance/truy-vấn-tác-vụ（seedance）"
                 ]
               },
               {
-                "group": "Tạo video/định dạng Jimeng",
+                "group": "Tạo video Vidu",
                 "pages": [
-                  "api-reference/vi/tạo-video-định-dạng-jimeng/tạo-video-bằng-jimeng"
+                  "api-reference/vi/tạo-video-vidu/tạo-video-từ-hình-ảnh-vidu",
+                  "api-reference/vi/tạo-video-vidu/tạo-video-sinh-tham-chiếuvidu",
+                  "api-reference/vi/tạo-video-vidu/tạo-video-khung-đầu-và-khung-cuối-vidu",
+                  "api-reference/vi/tạo-video-vidu/truy-vấn-tác-vụvidu",
+                  "api-reference/vi/tạo-video-vidu/tạo-video-từ-văn-bảnvidu"
                 ]
               },
               {
-                "group": "Tạo video/định dạng Kling",
+                "group": "Định dạng Gemini cho tạo ảnh",
                 "pages": [
-                  "api-reference/vi/tạo-video-định-dạng-kling/tạo-video-từ-hình-ảnh-bằng-kling",
-                  "api-reference/vi/tạo-video-định-dạng-kling/lấy-trạng-thái-tác-vụ-tạo-video-từ-hình-ảnh-bằng-kling",
-                  "api-reference/vi/tạo-video-định-dạng-kling/tạo-video-từ-văn-bản-bằng-kling",
-                  "api-reference/vi/tạo-video-định-dạng-kling/lấy-trạng-thái-tác-vụ-tạo-video-từ-văn-bản-bằng-kling"
-                ]
-              },
-              {
-                "group": "Tạo video/định dạng tương thích với Sora",
-                "pages": [
-                  "api-reference/vi/tạo-video-định-dạng-tương-thích-với-sora/tạo-video",
-                  "api-reference/vi/tạo-video-định-dạng-tương-thích-với-sora/lấy-trạng-thái-tác-vụ-video",
-                  "api-reference/vi/tạo-video-định-dạng-tương-thích-với-sora/lấy-nội-dung-video"
-                ]
-              },
-              {
-                "group": "Xếp hạng lại (Rerank)",
-                "pages": [
-                  "api-reference/vi/xếp-hạng-lại-rerank/sắp-xếp-lại-tài-liệu"
-                ]
-              },
-              {
-                "group": "Âm thanh OpenAI (Audio)",
-                "pages": [
-                  "api-reference/vi/âm-thanh-openai-audio/chuyển-văn-bản-thành-giọng-nói",
-                  "api-reference/vi/âm-thanh-openai-audio/chuyển-âm-thanh-thành-văn-bản",
-                  "api-reference/vi/âm-thanh-openai-audio/dịch-âm-thanh"
-                ]
-              },
-              {
-                "group": "Định dạng Claude (Messages)",
-                "pages": [
-                  "api-reference/vi/định-dạng-claude-messages/trò-chuyện-với-claude"
-                ]
-              },
-              {
-                "group": "Định dạng Gemini",
-                "pages": [
-                  "api-reference/vi/định-dạng-gemini/embedding-gemini",
-                  "api-reference/vi/định-dạng-gemini/tạo-nội-dung-bằng-gemini"
+                  "api-reference/vi/định-dạng-gemini-cho-tạo-ảnh/hình-ảnh-gemini-nano-banana"
                 ]
               },
               {
@@ -1158,16 +1218,63 @@
                 ]
               },
               {
-                "group": "Định dạng OpenAI (Embeddings)",
+                "group": "Định dạng OpenAI (Responses)",
                 "pages": [
-                  "api-reference/vi/định-dạng-openai-embeddings/tạo-embedding-văn-bản"
+                  "api-reference/vi/định-dạng-openai-responses/tạo-phản-hồi-openai-phản-hồi-api",
+                  "api-reference/vi/định-dạng-openai-responses/phản-hồi-truy-vấn-openai-responses-api"
                 ]
               },
               {
-                "group": "Định dạng OpenAI (Responses)",
+                "group": "Định dạng Video Generation Omni và Veo",
                 "pages": [
-                  "api-reference/vi/định-dạng-openai-responses/tạo-phản-hồi-api-responses-của-openai",
-                  "api-reference/vi/định-dạng-openai-responses/nén-cuộc-hội-thoại-api-responses-của-openai"
+                  "api-reference/vi/định-dạng-video-generation-omni-và-veo/tạo-video-định-dạng-omni-và-veo",
+                  "api-reference/vi/định-dạng-video-generation-omni-và-veo/truy-vấn-tác-vụ-định-dạng-omni-và-veo"
+                ]
+              },
+              {
+                "group": "Định dạng tác vụ tạo nhạc",
+                "pages": [
+                  "api-reference/vi/định-dạng-tác-vụ-tạo-nhạc/truy-vấn-tác-vụ-nhạc-theo-id",
+                  "api-reference/vi/định-dạng-tác-vụ-tạo-nhạc/tạo-tác-vụ-tạo-nhạc-hoặc-âm-thanh"
+                ]
+              },
+              {
+                "group": "Định dạng tương thích Sora cho tạo video",
+                "pages": [
+                  "api-reference/vi/định-dạng-tương-thích-sora-cho-tạo-video/tạo-video",
+                  "api-reference/vi/định-dạng-tương-thích-sora-cho-tạo-video/lấy-trạng-thái-tác-vụ-video",
+                  "api-reference/vi/định-dạng-tương-thích-sora-cho-tạo-video/lấy-nội-dung-video"
+                ]
+              },
+              {
+                "group": "Định dạngKling tạo video",
+                "pages": [
+                  "api-reference/vi/định-dạngkling-tạo-video/kling-chuyển-hình-ảnh-thành-video",
+                  "api-reference/vi/định-dạngkling-tạo-video/kling-tham-khảo-toàn-diện",
+                  "api-reference/vi/định-dạngkling-tạo-video/truy-vấn-hàng-loạt-các-tác-vụ-kling",
+                  "api-reference/vi/định-dạngkling-tạo-video/kling-tạo-video-từ-văn-bản"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Skills",
+            "groups": [
+              {
+                "group": "Bắt đầu",
+                "pages": [
+                  "vi/skills/overview",
+                  "vi/skills/quickstart",
+                  "vi/skills/agent-install",
+                  "vi/skills/security"
+                ]
+              },
+              {
+                "group": "Media Skills",
+                "pages": [
+                  "vi/skills/image",
+                  "vi/skills/video",
+                  "vi/skills/music"
                 ]
               }
             ]
@@ -1188,7 +1295,8 @@
                 "pages": [
                   "vi/base-spec",
                   "vi/error-codes",
-                  "vi/models"
+                  "vi/models",
+                  "vi/multi-format"
                 ]
               },
               {
@@ -1196,6 +1304,17 @@
                 "pages": [
                   "vi/online-debug",
                   "vi/ai-codegen"
+                ]
+              },
+              {
+                "group": "Công cụ",
+                "pages": [
+                  "vi/tools-cursor",
+                  "vi/tools-claude-code",
+                  "vi/tools-windsurf",
+                  "vi/sdk-python",
+                  "vi/sdk-nodejs",
+                  "vi/sdk-go"
                 ]
               }
             ]
@@ -1224,11 +1343,6 @@
       }
     ]
   },
-  "seo": {
-    "metatags": {
-      "canonical": "https://docs.newapi.si"
-    }
-  },
   "contextual": {
     "options": [
       "copy"
@@ -1237,6 +1351,11 @@
   "api": {
     "params": {
       "expanded": "all"
+    }
+  },
+  "seo": {
+    "metatags": {
+      "canonical": "https://docs.newapi.si"
     }
   }
 }

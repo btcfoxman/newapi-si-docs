@@ -1,0 +1,32 @@
+---
+title: "Быстрая установка"
+description: "Установите NewAPIs Skills, настройте API Key и убедитесь, что Agent может получить доступ к NewAPIs."
+---
+
+## Требования к среде
+
+- Node.js 18 или более поздняя версия
+- Действительный ключ NewAPIs API
+- Инструмент, поддерживающий Agent Skills
+
+## Установка Skills
+
+```bash
+npx skills add https://docs.newapi.si
+```
+
+## Настройка переменных окружения
+
+```bash
+export NEWAPI_BASE_URL="https://api.newapi.si"
+export NEWAPI_API_KEY="YOUR_API_KEY"
+```
+
+PowerShell：
+
+```powershell
+$env:NEWAPI_BASE_URL="https://api.newapi.si"
+$env:NEWAPI_API_KEY="YOUR_API_KEY"
+```
+
+Не записывайте реальный API Key в репозиторий, файлы Skill или ответы в чате. После настройки попросите Agent выполнить команду `models` для любой Skill, чтобы проверить.

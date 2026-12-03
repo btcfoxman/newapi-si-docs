@@ -1,14 +1,29 @@
 ---
-title: "AI-Assisted Integration"
-description: "Give the API documentation to your coding assistant to generate code tailored to your project."
+title: "AI-Generated Integration Code"
+description: "No need to manually parse endpoint URLs, request bodies, or response structures. Simply use \"Copy Page\" on the documentation page and send the entire content to the AI."
 ---
 
-Use the copy function on the API page to provide the documentation and the following requirements to your coding assistant:
+## Recommended Workflow
 
-- Use `https://api.newapi.si` and preserve the API paths in the documentation.
-- Read the API key from an environment variable.
-- Use a model ID that is available to your account.
-- Set reasonable timeouts and handle error responses and streaming output.
-- Redact keys in logs; avoid unlimited retries.
+1. Open the target API page and click "Copy Page" in the top right corner or the context menu.
+2. Send the copied page content directly to GPT, Claude, or other code generation models.
+3. Simply specify your target language, business parameters, and required response handling; there is no need to manually organize API paths, request bodies, or response structures.
+4. After copying the generated code back into your local project, return to the documentation page to verify Base URL, the authentication method, and required fields.
 
-After generating the code, check the request URL, authentication method, and request body, then validate with a small number of requests. Do not send real keys to your coding assistant.
+## Prompt Suggestions
+
+> The following is the full page content I copied directly from the API documentation page.
+> Please generate Python/Node.js/Go sample code based on this content.
+> Requirements:
+> 1. Use Bearer Token for authentication
+> 2. Base URL uses https://api.newapi.si
+> 3. Keep the complete request body and error handling
+> 4. Use comments to indicate the model, API Key, and business parameters that need to be replaced
+> 5. If this API is an asynchronous task API, also include an example for querying the task result
+
+## Pre-delivery Checklist
+
+- Whether you entered the correct Base URL
+- Check if the correct API path is used
+- Check if `Authorization: Bearer YOUR_API_KEY` is included
+- Check if all required fields are passed according to the documentation

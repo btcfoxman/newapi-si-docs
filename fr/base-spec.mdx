@@ -1,26 +1,11 @@
 ---
-title: "Conventions de l’API"
-description: "Découvrez les URL de requête, l’authentification, la sortie en continu et les tâches asynchrones."
 ---
 
-## URL de la requête
+﻿---
+title: "Normes de base"
+description: "Base URL, conseils sur les délais d'attente et les tentatives"
+---
 
-L’URL de base de API est `https://api.newapi.si`. Le Base URL de OpenAI SDK est `https://api.newapi.si/v1`. Les protocoles Gemini, Kling et les autres utilisent chacun leur chemin d’interface complet. N’ajoutez pas `/v1` une deuxième fois.
-
-## Format des requêtes
-
-Pour les interfaces JSON, utilisez `Content-Type: application/json`. Pour les interfaces de téléversement de fichiers, utilisez `multipart/form-data` ; le client SDK ou HTTP génère automatiquement la boundary.
-
-Utilisez l’ID complet renvoyé par `/v1/models` comme nom du modèle. Les paramètres pris en charge, les types d’entrée et la longueur du contexte peuvent varier selon les modèles.
-
-## Sortie en continu
-
-Pour les interfaces de chat qui prennent en charge la sortie en continu, vous pouvez définir `stream: true`. Le client doit lire les événements au fur et à mesure et gérer la fin de la connexion. Ne traitez pas une réponse en continu comme un objet JSON complet.
-
-## Tâches asynchrones
-
-Les interfaces vidéo renvoient généralement d’abord un ID de tâche. Utilisez ensuite l’interface de consultation correspondante pour obtenir son état. Une fois la tâche terminée, récupérez le contenu généré. Augmentez suffisamment l’intervalle entre les interrogations afin d’éviter de soumettre plusieurs fois la même requête de génération.
-
-## Délais d’expiration et nouvelles tentatives
-
-Un délai d’expiration réseau ne signifie pas nécessairement que le serveur n’a pas traité la requête. Avant de réessayer une requête de génération, consultez l’historique des appels ou l’état de la tâche. En cas d’erreur de limitation de débit, utilisez un délai exponentiel et limitez le nombre de nouvelles tentatives.
+- Base URL：`https://api.newapi.si`
+- Délai d'expiration suggéré : 30 secondes
+- `429/503` utilise un mécanisme de nouvelle tentative avec recul exponentiel

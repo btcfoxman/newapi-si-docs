@@ -1,53 +1,68 @@
 ---
 title: "Bắt đầu nhanh"
-description: "Tạo khóa API và gửi yêu cầu mô hình đầu tiên."
+description: "Lấy API Key, thay thế Base URL và gửi yêu cầu đầu tiên."
 ---
 
-## 1. Tạo khóa
+## Bước đầu tiên: Lấy API Key
 
-Đăng nhập vào [bảng điều khiển [NewAPIs](https://www.newapi.si/dashboard/overview) và tạo khóa trên trang khóa API. Kiểm tra số dư tài khoản, nhóm và quyền truy cập mô hình của khóa.
+1. Đăng nhập vào [bảng điều khiển API của NewAPIs](https://www.newapi.si/dashboard/overview)
+2. Vào trang mã token để tạo API Key
+3. Sau đó sử dụng thông qua `Authorization: Bearer YOUR_API_KEY`
 
-Đặt biến môi trường trong môi trường phát triển của bạn. Không ghi khóa thật vào mã nguồn.
-
-```bash
-export NEWAPIS_API_KEY="YOUR_API_KEY"
-```
-
-## 2. Truy vấn các mô hình hiện có
+## Bước thứ hai: Cấu hình Base URL
 
 ```bash
-curl https://api.newapi.si/v1/models \
-  -H "Authorization: Bearer $NEWAPIS_API_KEY"
+API_BASE_URL="https://api.newapi.si"
 ```
 
-Chọn một mô hình hỗ trợ trò chuyện từ kết quả trả về, rồi thay `YOUR_MODEL_ID` bên dưới bằng ID đầy đủ của mô hình đó. Nếu danh sách trống, trước tiên hãy xác nhận quyền của tài khoản và các kênh hiện có trên nền tảng.
+Nếu client hiện tại mặc định là:
 
-## 3. Gửi yêu cầu trò chuyện
+- `https://api.openai.com`
+- `https://api.openai.com/v1`
 
-```bash
-curl https://api.newapi.si/v1/chat/completions \
-  -H "Authorization: Bearer $NEWAPIS_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"model":"YOUR_MODEL_ID","messages":[{"role":"user","content":"Hello!"}]}'
-```
+Thì hãy thay thế tương ứng bằng:
 
-## Sử dụng SDK Python
+- `https://api.newapi.si`
+- `https://api.newapi.si`
+
+## Bước 3: Gửi yêu cầu đầu tiên
+
+### Python
 
 ```python
-import os
 from openai import OpenAI
 
 client = OpenAI(
-    api_key=os.environ["NEWAPIS_API_KEY"],
-    base_url="https://api.newapi.si/v1",
+    api_key="YOUR_API_KEY",
+    base_url="https://api.newapi.si",
 )
+
 response = client.chat.completions.create(
-    model="YOUR_MODEL_ID",
-    messages=[{"role": "user", "content": "Hello!"}],
+    model="gpt-4o",
+    messages=[{"role": "user", "content": "Hello, what can you do?"}],
 )
+
 print(response.choices[0].message.content)
 ```
 
-Hãy cài đặt OpenAI Python SDK trong môi trường phát triển. Base URL của SDK chỉ bao gồm `/v1` một lần; khi gọi trực tiếp HTTP, hãy dùng đường dẫn giao diện đầy đủ.
+### cURL
 
-Tiếp theo, hãy đọc [quy ước giao diện](/vi/base-spec), [bảo mật khóa](/vi/security) và [khắc phục sự cố](/vi/error-codes).
+```bash
+curl https://api.newapi.si/v1/chat/completions   -H "Content-Type: application/json"   -H "Authorization: Bearer YOUR_API_KEY"   -d '{
+    "model": "gpt-4o",
+    "messages": [{"role": "user", "content": "Hello world!"}]
+  }'
+```
+
+## Kiến nghị tích hợp
+
+- Dự án mới nên ưu tiên bắt đầu từ giao diện tương thích OpenAI
+- Khi chỉnh sửa ảnh, cần đặc biệt lưu ý `multipart/form-data` và yêu cầu đối với trường tệp
+- Với API tác vụ video, cần lưu trước `task_id` hoặc `operation_name` rồi mới truy vấn
+- Khi gỡ lỗi thất bại, ưu tiên xem mã trạng thái HTTP, `error.code` và `error.message`
+
+## Bước tiếp theo
+
+- Gỡ lỗi trực tuyến: Xem  `vi/online-debug%60
+- AI tạo mã gọi lệnh: Xem  `vi/ai-codegen%60
+- Nhóm mô hình và năng lực: Xem  `vi/models%60

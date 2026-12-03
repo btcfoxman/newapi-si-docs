@@ -1,14 +1,29 @@
 ---
-title: "Tích hợp với sự hỗ trợ của AI"
-description: "Cung cấp tài liệu API cho trợ lý lập trình để tạo mã gọi API phù hợp với dự án của bạn."
+title: "Mã gọi API do AI tạo"
+description: "Bạn không cần phải tự tách đường dẫn giao diện, cấu trúc body yêu cầu và phản hồi. Chỉ cần sử dụng tính năng \"Sao chép trang\" trực tiếp trên trang tài liệu và gửi toàn bộ nội dung cho AI."
 ---
 
-Sử dụng chức năng sao chép trên trang giao diện để cung cấp nội dung tài liệu cùng các yêu cầu sau cho trợ lý lập trình:
+## Quy trình đề xuất
 
-- Sử dụng `https://api.newapi.si` và giữ nguyên đường dẫn giao diện trong tài liệu.
-- Đọc khóa API từ biến môi trường.
-- Sử dụng ID mô hình thực sự khả dụng với tài khoản.
-- Đặt thời gian chờ hợp lý, xử lý phản hồi lỗi và đầu ra dạng luồng.
-- Ẩn khóa trong nhật ký; tránh thử lại không giới hạn.
+1. Mở trang API mục tiêu, nhấp vào "Sao chép trang" ở góc trên bên phải hoặc trong menu ngữ cảnh.
+2. Gửi trực tiếp toàn bộ nội dung trang đã sao chép cho GPT, Claude hoặc các mô hình tạo mã khác.
+3. Chỉ cần bổ sung ngôn ngữ mục tiêu, tham số nghiệp vụ và cách xử lý phản hồi mong muốn; không cần tự tay sắp xếp lại đường dẫn API, body yêu cầu và cấu trúc phản hồi.
+4. Sau khi đưa mã được tạo trở lại dự án cục bộ, hãy quay lại trang tài liệu để kiểm tra Base URL, phương thức xác thực và các trường bắt buộc.
 
-Sau khi tạo mã, hãy kiểm tra địa chỉ yêu cầu, phương thức xác thực và nội dung yêu cầu, sau đó xác minh bằng một số ít yêu cầu. Không gửi khóa thật cho trợ lý lập trình.
+## Gợi ý Prompt
+
+> Nội dung sau đây là toàn bộ nội dung trang mà tôi đã sao chép trực tiếp từ trang tài liệu API.
+> Vui lòng dựa trên các nội dung này để tạo mã gọi bằng Python/Node.js/Go.
+> Yêu cầu:
+> 1. Sử dụng Bearer Token để xác thực
+> 2. Base URL sử dụng https://api.newapi.si
+> 3. Giữ nguyên đầy đủ phần thân yêu cầu và xử lý lỗi
+> 4. Dùng chú thích để đánh dấu model, API Key và các tham số nghiệp vụ cần thay thế
+> 5. Nếu giao diện này là API tác vụ bất đồng bộ, hãy bổ sung ví dụ truy vấn kết quả tác vụ
+
+## Kiểm tra trước khi bàn giao
+
+- Đã điền đúng Base URL chưa
+- Đã sử dụng đúng đường dẫn API chưa
+- Đã kèm theo `Authorization: Bearer YOUR_API_KEY` chưa
+- Đã truyền các trường bắt buộc theo yêu cầu của tài liệu chưa
