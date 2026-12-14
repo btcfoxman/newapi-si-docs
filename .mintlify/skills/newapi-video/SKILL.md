@@ -1,21 +1,21 @@
 ---
 name: newapi-video
-description: Create and query Sora-compatible and Seedance-compatible video generation tasks with NewAPIs.
+description: Create and query Sora-compatible and Seedance-compatible video generation tasks with IAPI.
 license: Proprietary
-compatibility: Requires Node.js 18+ and a NewAPIs API key.
+compatibility: Requires Node.js 18+ and a IAPI API key.
 metadata:
-  author: NewAPIs
+  author: IAPI
   version: "1.0.0"
 ---
 
-# NewAPIs Video
+# IAPI Video
 
-Use this skill when the user asks to create or inspect NewAPIs video tasks.
+Use this skill when the user asks to create or inspect IAPI video tasks.
 
 ## Configuration
 
 - Read the API key only from `NEWAPI_API_KEY`.
-- Read the base URL from `NEWAPI_BASE_URL`; default to `https://api.newapi.si`.
+- Read the base URL from `NEWAPI_BASE_URL`; default to `https://api.iapi.si`.
 - Discover models through `/v1/models`; do not rely on a hardcoded model list.
 - Never print the API key, full base64 media, or binary payloads.
 

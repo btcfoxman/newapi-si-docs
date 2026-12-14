@@ -10505,7 +10505,7 @@ window.TEST_DOCS_DATA = {
       "interface_extension": {}
     }
   ],
-  "DEFAULT_BASE_URL": "https://api.newapi.si",
+  "DEFAULT_BASE_URL": "https://api.iapi.si",
   "DEFAULT_LITELLM_BASE_URL": "",
   "DEFAULT_LITELLM_API_KEY": ""
 };

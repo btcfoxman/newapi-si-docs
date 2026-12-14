@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { readFile, writeFile } from "node:fs/promises";
 
-const DEFAULT_BASE_URL = "https://api.newapi.si";
+const DEFAULT_BASE_URL = "https://api.iapi.si";
 const COMMANDS = {
   "models": {
     "method": "GET",

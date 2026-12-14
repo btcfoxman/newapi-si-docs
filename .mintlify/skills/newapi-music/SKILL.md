@@ -1,21 +1,21 @@
 ---
 name: newapi-music
-description: Create music generation tasks and query their results by task ID with NewAPIs.
+description: Create music generation tasks and query their results by task ID with IAPI.
 license: Proprietary
-compatibility: Requires Node.js 18+ and a NewAPIs API key.
+compatibility: Requires Node.js 18+ and a IAPI API key.
 metadata:
-  author: NewAPIs
+  author: IAPI
   version: "1.0.0"
 ---
 
-# NewAPIs Music
+# IAPI Music
 
-Use this skill when the user asks to create or inspect NewAPIs music tasks.
+Use this skill when the user asks to create or inspect IAPI music tasks.
 
 ## Configuration
 
 - Read the API key only from `NEWAPI_API_KEY`.
-- Read the base URL from `NEWAPI_BASE_URL`; default to `https://api.newapi.si`.
+- Read the base URL from `NEWAPI_BASE_URL`; default to `https://api.iapi.si`.
 - Discover models through `/v1/models`; do not rely on a hardcoded model list.
 - Never print the API key, full base64 media, or binary payloads.
 

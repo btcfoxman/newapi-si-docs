@@ -1,8 +1,8 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "NewAPIs",
-  "description": "NewAPIs API documentation",
+  "name": "IAPI",
+  "description": "IAPI documentation",
   "colors": {
     "primary": "#6d28d9",
     "light": "#f5f3ff",
@@ -190,17 +190,17 @@
           "links": [
             {
               "label": "支持",
-              "href": "https://www.newapi.si/about"
+              "href": "https://iapi.si/about"
             },
             {
               "label": "价格",
-              "href": "https://www.newapi.si/pricing"
+              "href": "https://iapi.si/pricing"
             }
           ],
           "primary": {
             "type": "button",
             "label": "控制台",
-            "href": "https://www.newapi.si/dashboard/overview"
+            "href": "https://iapi.si/dashboard/overview"
           }
         },
         "footer": {
@@ -379,17 +379,17 @@
           "links": [
             {
               "label": "Support",
-              "href": "https://www.newapi.si/about"
+              "href": "https://iapi.si/about"
             },
             {
               "label": "Pricing",
-              "href": "https://www.newapi.si/pricing"
+              "href": "https://iapi.si/pricing"
             }
           ],
           "primary": {
             "type": "button",
             "label": "Console",
-            "href": "https://www.newapi.si/dashboard/overview"
+            "href": "https://iapi.si/dashboard/overview"
           }
         },
         "footer": {
@@ -568,17 +568,17 @@
           "links": [
             {
               "label": "支援",
-              "href": "https://www.newapi.si/about"
+              "href": "https://iapi.si/about"
             },
             {
               "label": "價格",
-              "href": "https://www.newapi.si/pricing"
+              "href": "https://iapi.si/pricing"
             }
           ],
           "primary": {
             "type": "button",
             "label": "控制台",
-            "href": "https://www.newapi.si/dashboard/overview"
+            "href": "https://iapi.si/dashboard/overview"
           }
         },
         "footer": {
@@ -757,17 +757,17 @@
           "links": [
             {
               "label": "Support",
-              "href": "https://www.newapi.si/about"
+              "href": "https://iapi.si/about"
             },
             {
               "label": "Tarifs",
-              "href": "https://www.newapi.si/pricing"
+              "href": "https://iapi.si/pricing"
             }
           ],
           "primary": {
             "type": "button",
             "label": "Console",
-            "href": "https://www.newapi.si/dashboard/overview"
+            "href": "https://iapi.si/dashboard/overview"
           }
         },
         "footer": {
@@ -946,17 +946,17 @@
           "links": [
             {
               "label": "サポート",
-              "href": "https://www.newapi.si/about"
+              "href": "https://iapi.si/about"
             },
             {
               "label": "料金",
-              "href": "https://www.newapi.si/pricing"
+              "href": "https://iapi.si/pricing"
             }
           ],
           "primary": {
             "type": "button",
             "label": "コンソール",
-            "href": "https://www.newapi.si/dashboard/overview"
+            "href": "https://iapi.si/dashboard/overview"
           }
         },
         "footer": {
@@ -1135,17 +1135,17 @@
           "links": [
             {
               "label": "Поддержка",
-              "href": "https://www.newapi.si/about"
+              "href": "https://iapi.si/about"
             },
             {
               "label": "Тарифы",
-              "href": "https://www.newapi.si/pricing"
+              "href": "https://iapi.si/pricing"
             }
           ],
           "primary": {
             "type": "button",
             "label": "Консоль",
-            "href": "https://www.newapi.si/dashboard/overview"
+            "href": "https://iapi.si/dashboard/overview"
           }
         },
         "footer": {
@@ -1324,17 +1324,17 @@
           "links": [
             {
               "label": "Hỗ trợ",
-              "href": "https://www.newapi.si/about"
+              "href": "https://iapi.si/about"
             },
             {
               "label": "Bảng giá",
-              "href": "https://www.newapi.si/pricing"
+              "href": "https://iapi.si/pricing"
             }
           ],
           "primary": {
             "type": "button",
             "label": "Bảng điều khiển",
-            "href": "https://www.newapi.si/dashboard/overview"
+            "href": "https://iapi.si/dashboard/overview"
           }
         },
         "footer": {

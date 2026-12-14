@@ -5,14 +5,14 @@ description: "Trang này dành cho người dùng khu vực tham chiếu API, v�
 
 ## Thông tin bắt buộc
 
-- Base URL：`https://api.newapi.si`
+- Base URL：`https://api.iapi.si`
 - Header xác thực: `Authorization: Bearer YOUR_API_KEY`
 - Điểm bắt đầu khuyến nghị: `POST /v1/chat/completions`
 
 ## Ví dụ request tối thiểu
 
 ```bash
-curl https://api.newapi.si/v1/chat/completions   -H "Content-Type: application/json"   -H "Authorization: Bearer YOUR_API_KEY"   -d '{
+curl https://api.iapi.si/v1/chat/completions   -H "Content-Type: application/json"   -H "Authorization: Bearer YOUR_API_KEY"   -d '{
     "model": "gpt-4o",
     "messages": [{"role": "user", "content": "hello"}]
   }'

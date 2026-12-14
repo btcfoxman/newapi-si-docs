@@ -1,13 +1,13 @@
 {
   "openapi": "3.0.0",
   "info": {
-    "title": "Documentation de référence de NewAPIs API",
+    "title": "Documentation de référence de IAPI API",
     "version": "1.0.0",
     "description": "Public AI Gateway API Reference"
   },
   "servers": [
     {
-      "url": "https://api.newapi.si"
+      "url": "https://api.iapi.si"
     }
   ],
   "paths": {

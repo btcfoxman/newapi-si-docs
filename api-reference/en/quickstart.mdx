@@ -5,14 +5,14 @@ description: "This page is for users of the API reference section, with the goal
 
 ## Essential Information
 
-- Base URL：`https://api.newapi.si`
+- Base URL：`https://api.iapi.si`
 - Auth header: `Authorization: Bearer YOUR_API_KEY`
 - Recommended starting point: `POST /v1/chat/completions`
 
 ## Minimal Request Example
 
 ```bash
-curl https://api.newapi.si/v1/chat/completions   -H "Content-Type: application/json"   -H "Authorization: Bearer YOUR_API_KEY"   -d '{
+curl https://api.iapi.si/v1/chat/completions   -H "Content-Type: application/json"   -H "Authorization: Bearer YOUR_API_KEY"   -d '{
     "model": "gpt-4o",
     "messages": [{"role": "user", "content": "hello"}]
   }'

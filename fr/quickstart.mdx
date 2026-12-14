@@ -5,14 +5,14 @@ description: "Obtenez la clé API, remplacez Base URL et envoyez la première re
 
 ## Étape 1 : obtenir la clé API
 
-1. Connectez-vous à [la console API de Chuhaiying](https://www.newapi.si/dashboard/overview)
+1. Connectez-vous à [la console API de Chuhaiying](https://iapi.si/dashboard/overview)
 2. Accédez à la page des jetons pour créer une clé API
 3. Utilisez-la ensuite via `Authorization: Bearer YOUR_API_KEY`
 
 ## Étape 2 : configurer Base URL
 
 ```bash
-API_BASE_URL="https://api.newapi.si"
+API_BASE_URL="https://api.iapi.si"
 ```
 
 Si la configuration par défaut de votre client actuel est :
@@ -22,8 +22,8 @@ Si la configuration par défaut de votre client actuel est :
 
 Remplacez-les respectivement par :
 
-- `https://api.newapi.si`
-- `https://api.newapi.si`
+- `https://api.iapi.si`
+- `https://api.iapi.si`
 
 ## Étape 3 : Lancer la première requête
 
@@ -34,7 +34,7 @@ from openai import OpenAI
 
 client = OpenAI(
     api_key="YOUR_API_KEY",
-    base_url="https://api.newapi.si",
+    base_url="https://api.iapi.si",
 )
 
 response = client.chat.completions.create(
@@ -48,7 +48,7 @@ print(response.choices[0].message.content)
 ### cURL
 
 ```bash
-curl https://api.newapi.si/v1/chat/completions   -H "Content-Type: application/json"   -H "Authorization: Bearer YOUR_API_KEY"   -d '{
+curl https://api.iapi.si/v1/chat/completions   -H "Content-Type: application/json"   -H "Authorization: Bearer YOUR_API_KEY"   -d '{
     "model": "gpt-4o",
     "messages": [{"role": "user", "content": "Hello world!"}]
   }'

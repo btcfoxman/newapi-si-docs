@@ -5,14 +5,14 @@ description: "取得 API Key、替換 Base URL 並發起第一個請求。"
 
 ## 第一步：取得 API Key
 
-1. 登入 [NewAPIs API 控制台](https://www.newapi.si/dashboard/overview)
+1. 登入 [IAPI API 控制台](https://iapi.si/dashboard/overview)
 2. 進入令牌頁面建立 API Key
 3. 後續透過 `Authorization: Bearer YOUR_API_KEY` 使用
 
 ## 第二步：設定 Base URL
 
 ```bash
-API_BASE_URL="https://api.newapi.si"
+API_BASE_URL="https://api.iapi.si"
 ```
 
 如果現有用戶端預設寫的是：
@@ -22,8 +22,8 @@ API_BASE_URL="https://api.newapi.si"
 
 則分別替換為：
 
-- `https://api.newapi.si`
-- `https://api.newapi.si`
+- `https://api.iapi.si`
+- `https://api.iapi.si`
 
 ## 第三步：發起第一個請求
 
@@ -34,7 +34,7 @@ from openai import OpenAI
 
 client = OpenAI(
     api_key="YOUR_API_KEY",
-    base_url="https://api.newapi.si",
+    base_url="https://api.iapi.si",
 )
 
 response = client.chat.completions.create(
@@ -48,7 +48,7 @@ print(response.choices[0].message.content)
 ### cURL
 
 ```bash
-curl https://api.newapi.si/v1/chat/completions   -H "Content-Type: application/json"   -H "Authorization: Bearer YOUR_API_KEY"   -d '{
+curl https://api.iapi.si/v1/chat/completions   -H "Content-Type: application/json"   -H "Authorization: Bearer YOUR_API_KEY"   -d '{
     "model": "gpt-4o",
     "messages": [{"role": "user", "content": "Hello world!"}]
   }'

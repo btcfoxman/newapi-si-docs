@@ -5,14 +5,14 @@ description: "本頁面面向 API 參考區使用者，目標是盡快發出第�
 
 ## 必備資訊
 
-- Base URL：`https://api.newapi.si`
+- Base URL：`https://api.iapi.si`
 - 鑑權標頭：`Authorization: Bearer YOUR_API_KEY`
 - 推薦起點：`POST /v1/chat/completions`
 
 ## 最小請求範例
 
 ```bash
-curl https://api.newapi.si/v1/chat/completions   -H "Content-Type: application/json"   -H "Authorization: Bearer YOUR_API_KEY"   -d '{
+curl https://api.iapi.si/v1/chat/completions   -H "Content-Type: application/json"   -H "Authorization: Bearer YOUR_API_KEY"   -d '{
     "model": "gpt-4o",
     "messages": [{"role": "user", "content": "hello"}]
   }'
