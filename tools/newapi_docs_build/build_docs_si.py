@@ -8,6 +8,8 @@ import shutil
 import subprocess
 import sys
 
+from si_catalog import publish_catalog
+
 LANGUAGES = ['cn', 'en', 'zh-tw', 'fr', 'ja', 'ru', 'vi']
 GENERATED_DIRS = LANGUAGES + ['api-reference', 'public', '.mintlify']
 METHODS = {'get', 'post', 'put', 'patch', 'delete', 'head', 'options'}
@@ -106,6 +108,10 @@ def build(root: Path):
     write_json(output/'docs.json',config)
     bundle = (generator/'test_docs.data.js').read_text(encoding='utf-8-sig')
     (output/'test_docs.data.js').write_text(brand(bundle),encoding='utf-8')
+    models = publish_catalog(root, output, config)
+    write_json(output/'docs.json', config)
+    for lang in LANGUAGES:
+        assert operations(read_json(output/f'api-reference/{lang}/openapi.json')) == manifest['operations']
     for path in output.rglob('*'):
         if path.is_file() and path.suffix in {'.mdx','.md','.json','.mjs','.js'}:
             text = path.read_text(encoding='utf-8')
@@ -131,6 +137,6 @@ def build(root: Path):
         'languages':LANGUAGES, 'operations':manifest['operations'],
         'endpoint_pages':summary['api_reference_pages']['page_count'],
         'reference_guide_pages':len(manifest['guide_pages']),
-        'interface_inventory_match':True,
+        'interface_inventory_match':True, 'available_models':models,
     })
     print(f"Preserved all {len(manifest['operations'])} reference operations and {len(manifest['guide_pages'])} CN guide pages",flush=True)

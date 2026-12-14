@@ -1,0 +1,376 @@
+"""Apply the live IAPI model inventory to the seven reference builds."""
+import json
+from pathlib import Path
+import re
+import shutil
+
+import requests
+
+BASE = "https://api.iapi.si"
+MODELS = "/v1/models"
+CHAT = "/v1/chat/completions"
+IMAGE = "/v1/images/generations"
+EDIT = "/v1/images/edits"
+RESPONSES = "/v1/responses"
+VIDEO = "/v1/videos"
+STATUS = VIDEO + "/{task_id}"
+DOWNLOAD = STATUS + "/content"
+MESSAGES = "/v1/messages"
+ROUTES = {
+    MODELS: ("models", "list", None),
+    CHAT: ("chat", "send", "openai"),
+    IMAGE: ("image", "create", "image-generation"),
+    EDIT: ("image", "edit", "image-edit"),
+    RESPONSES: ("image", "responses", "openai-response"),
+    VIDEO: ("video", "submit", "openai-video"),
+    STATUS: ("video", "query", None),
+    DOWNLOAD: ("video", "download", None),
+}
+FIRST = {CHAT: "gpt-6-sol", IMAGE: "gpt-image-2", EDIT: "gpt-image-2",
+         RESPONSES: "gpt-image-2", VIDEO: "sd-2-5", MESSAGES: "claude-sonnet-4-6"}
+REFERENCE = {"vidu-q4", "vidu-q4-540p", "hailuo-2.3"}
+IMAGE_URL = "https://docs.iapi.si/public/assets/logo.webp"
+LANGS = ["cn", "en", "zh-tw", "fr", "ja", "ru", "vi"]
+
+
+def labels(lang):
+    result = {}
+    for line in Path(__file__).with_name("catalog_copy.txt").read_text("utf8").splitlines():
+        if line and not line.startswith("#"):
+            key, *values = line.split("|")
+            result[key] = dict(zip(LANGS, values, strict=True))[lang]
+    return result
+
+
+def inventory(root):
+    snapshot = json.loads((root / "sources/si-models.json").read_bytes())
+    try:
+        response = requests.get(BASE + "/api/pricing", headers={"Accept-Language": "en"}, timeout=15)
+        response.raise_for_status()
+    except requests.RequestException:
+        print("Catalog unavailable from runner. Using the reviewed public snapshot.")
+        return snapshot
+    raw = response.json()
+    assert raw["success"] and raw["data"]
+    active = {item["model_name"]: sorted(item["available_endpoint_types"])
+              for item in raw["data"] if item["available"]}
+    assert active == snapshot, "Refresh sources/si-models.json from /api/pricing before publishing"
+    return active
+
+
+def sample(path, name, t):
+    body = {"model": name}
+    if path in (CHAT, MESSAGES):
+        body["messages"] = [{"role": "user", "content": t["ask"]}]
+        if path == MESSAGES:
+            body["max_tokens"] = 128
+    elif path == RESPONSES:
+        body.update(input=t["scene"], tools=[{"type": "image_generation"}], stream=False)
+    elif path == EDIT:
+        body.update(prompt=t["change"], image=IMAGE_URL)
+    elif path == IMAGE:
+        body.update(prompt=t["scene"])
+    elif path == VIDEO:
+        body.update(prompt=t["scene"], duration=6 if name == "hailuo-2.3" else 5)
+        if name in REFERENCE:
+            body["image_urls"] = [IMAGE_URL]
+    return body
+
+
+def video_spec(name):
+    suffix = name.rsplit("-", 1)[-1]
+    size = suffix if suffix in {"480p", "540p", "768p", "1080p", "4k"} else "720p"
+    if name == "minimax-h3":
+        size = "1440p"
+    durations = {"sd-2-5": "4–30", "magi": "4–30", "kling": "4–30", "happywan": "4–45",
+                 "wan-3.0-prime": "4–15", "wan-3.0": "2–30", "vidu": "3–16", "hailuo": "6 / 10",
+                 "muse": "5 / 8 / 10", "minimax": "5–15", "happyhorse-1.0": "5–15"}
+    return size, next((v for k, v in durations.items() if name.startswith(k)), "4–15")
+
+
+def examples(active, t):
+    cases = {}
+    for path, (_, _, endpoint) in ROUTES.items():
+        if endpoint:
+            names = [n for n in active if endpoint in active[n]]
+            assert FIRST[path] in names
+            cases[path] = {n: sample(path, n, t) for n in sorted(names, key=lambda n: (n != FIRST[path], n))}
+    assert set().union(*cases.values()) == set(active)
+    assert set(cases[EDIT]) <= set(cases[IMAGE])
+    return cases
+
+
+def curl(path, body=None):
+    route = path.replace("{task_id}", "$TASK_ID")
+    lines = [f'curl "{BASE}{route}"', '-H "Authorization: Bearer $IAPI_API_KEY"']
+    if path == MESSAGES:
+        lines.append("-H 'anthropic-version: 2023-06-01'")
+    if body:
+        value = json.dumps(body, ensure_ascii=False).replace("'", "'\\''")
+        lines.extend(["-H 'Content-Type: application/json'", f"-d '{value}'"])
+    if path == DOWNLOAD:
+        lines.append("-L -o video.mp4")
+    return "```bash\n" + " \\\n  ".join(lines) + "\n```"
+
+
+def page(file, title, *blocks):
+    file.write_text("---\ntitle: " + json.dumps(title, ensure_ascii=False) + "\n---\n\n" +
+                    "\n\n".join(blocks).strip() + "\n", encoding="utf8")
+
+
+def matrix(active, cases, t, links):
+    blocks = [t["choose"]]
+    for path in (CHAT, IMAGE, VIDEO):
+        category, label, _ = ROUTES[path]
+        blocks.append(f'## {t[category]} ({len(cases[path])})')
+        blocks.append(f'[{t[label]}]({links[path]}) · `POST {path}`')
+        if path == VIDEO:
+            table = [f'| ID | {t["size"]} | {t["seconds"]} |', '| --- | --- | --- |']
+            for name in sorted(cases[path]):
+                size, duration = video_spec(name)
+                table.append(f"| `{name}`{' *' if name in REFERENCE else ''} | {size} | {duration} |")
+            table.append("\n\\* " + t["ref"])
+        else:
+            table = [f'| ID | {t["api"]} |', '| --- | --- |']
+            for name in sorted(cases[path]):
+                routes = [p for p in cases if name in cases[p]]
+                if "anthropic" in active[name]:
+                    routes.append(MESSAGES)
+                table.append(f'| `{name}` | ' + " · ".join(f"`{p}`" for p in routes) + " |")
+        blocks.append("\n".join(table))
+    return blocks
+
+
+def guides(output, lang, active, cases, t, links):
+    folder = output / lang
+    api = output / "api-reference" / lang
+    index = f'[{t["models"]}](/{lang}/models)'
+    key = "```http\nAuthorization: Bearer $IAPI_API_KEY\n```"
+    example = {path: curl(path, items[FIRST[path]]) for path, items in cases.items()}
+    claude = curl(MESSAGES, sample(MESSAGES, FIRST[MESSAGES], t))
+    video = [example[VIDEO], t["poll"], "```bash\nTASK_ID='your_task_id'\n```", curl(STATUS), curl(DOWNLOAD)]
+    sections = [f'### [{t[label]}]({links[path]})\n\n`{path}`'
+                for path, (_, label, _) in ROUTES.items()]
+    page(folder / "models.mdx", t["models"], *matrix(active, cases, t, links))
+    page(folder / "overview.mdx", "IAPI", index, *sections)
+    page(api / "conventions.mdx", "IAPI API", t["access"], key, t["choose"], curl(MODELS), index,
+         f'## {t["example"]}', example[CHAT], t["retry"])
+    for dest in (folder, api):
+        page(dest / "quickstart.mdx", t["start"], t["access"], t["choose"], curl(MODELS),
+             "## " + t["chat"], example[CHAT], "## " + t["image"], example[IMAGE],
+             "## " + t["video"], *video, index)
+        page(dest / "online-debug.mdx", t["debug"], t["try"],
+             *[f'[{t[ROUTES[p][1]]}]({links[p]})' for p in cases], t["retry"])
+        page(dest / "ai-codegen.mdx", t["example"], index, "## OpenAI", example[CHAT],
+             "## Anthropic Messages", claude, "## " + t["edit"], example[EDIT],
+             "## Responses", example[RESPONSES], "## " + t["video"], *video)
+    page(folder / "multi-format.mdx", t["api"], *sections, "### Anthropic Messages", claude)
+    page(folder / "base-spec.mdx", "IAPI API", "`https://api.iapi.si`", key, t["choose"], t["retry"])
+    page(folder / "security.mdx", "API Key", t["access"], key, t["secure"])
+    errors = folder / "error-codes.mdx"
+    errors.write_text(errors.read_text("utf8").rstrip() + "\n\n" + t["retry"] + "\n", encoding="utf8")
+    for tool in ("Cursor", "Windsurf"):
+        page(folder / f"tools-{tool.lower()}.mdx", tool, t["access"],
+             "```text\nBase URL  https://api.iapi.si/v1\nModel     gpt-6-sol\n```", index)
+    page(folder / "tools-claude-code.mdx", "Claude Code", t["access"],
+         '```bash\nexport ANTHROPIC_BASE_URL=https://api.iapi.si\nexport ANTHROPIC_AUTH_TOKEN="$IAPI_API_KEY"\n'
+         'claude --model claude-sonnet-4-6\n```', "## POST /v1/messages", claude)
+    for language, code in SDK.items():
+        page(folder / f"sdk-{language}.mdx", {"nodejs": "Node.js", "python": "Python", "go": "Go"}[language],
+             t["access"], code.replace("PROMPT", json.dumps(t["ask"], ensure_ascii=False)), index)
+    skills = folder / "skills"
+    install = "```bash\nnpx skills add https://docs.iapi.si\nexport NEWAPI_API_KEY=\\"$IAPI_API_KEY\\"\n```"
+    for name in ("overview", "quickstart", "agent-install"):
+        page(skills / (name + ".mdx"), "IAPI Skills" if name == "overview" else t["start"],
+             "Node.js 18+ · `newapi-image` · `newapi-video`", t["access"], install, t["secure"])
+    for kind, path, cmd in [("image", IMAGE, "generate"), ("video", VIDEO, "sora-create")]:
+        data = json.dumps(cases[path][FIRST[path]], ensure_ascii=False, indent=2)
+        page(skills / (kind + ".mdx"), t[kind], t["try"], "`request.json`",
+             f"```json\n{data}\n```", f"```bash\nnode scripts/newapi-{kind}.mjs {cmd} --json request.json\n```",
+             t["poll"] if path == VIDEO else index)
+    (skills / "music.mdx").unlink()
+
+SDK = {
+    "python": '''```python
+import os
+from openai import OpenAI
+
+client = OpenAI(api_key=os.environ["IAPI_API_KEY"], base_url="https://api.iapi.si/v1")
+result = client.chat.completions.create(
+    model="gpt-6-sol",
+    messages=[{"role": "user", "content": PROMPT}],
+)
+print(result.choices[0].message.content)
+```''',
+    "nodejs": '''```javascript
+import OpenAI from "openai"
+
+const client = new OpenAI({
+  apiKey: process.env.IAPI_API_KEY,
+  baseURL: "https://api.iapi.si/v1",
+})
+const result = await client.chat.completions.create({
+  model: "gpt-6-sol",
+  messages: [{role: "user", content: PROMPT}],
+})
+console.log(result.choices[0].message.content)
+```''',
+    "go": '''```go
+package main
+
+import (
+    "bytes"
+    "encoding/json"
+    "io"
+    "log"
+    "net/http"
+    "os"
+)
+
+func main() {
+    data, err := json.Marshal(map[string]any{
+        "model": "gpt-6-sol",
+        "messages": []map[string]string{{"role": "user", "content": PROMPT}},
+    })
+    if err != nil { log.Fatal(err) }
+    req, err := http.NewRequest("POST", "https://api.iapi.si/v1/chat/completions", bytes.NewReader(data))
+    if err != nil { log.Fatal(err) }
+    req.Header.Set("Authorization", "Bearer "+os.Getenv("IAPI_API_KEY"))
+    req.Header.Set("Content-Type", "application/json")
+    res, err := http.DefaultClient.Do(req)
+    if err != nil { log.Fatal(err) }
+    defer res.Body.Close()
+    if res.StatusCode != 200 { log.Fatal(res.Status) }
+    if _, err = io.Copy(os.Stdout, res.Body); err != nil { log.Fatal(err) }
+}
+```''',
+}
+
+# Retain request/response shapes and all reference operation IDs. Replace model
+# selections and samples only after validating the original inventory.
+OLD_COPY = re.compile(
+    r"compatib|kompatib|совместим|tương thích|兼容|相容|互換|legacy|"
+    r"\b(?:gpt|dall-e|veo|sora|gemini|suno|seedance|seedream|nano-banana|kolors|"
+    r"vidu|happyhorse|happywan|kling|magi|wan-|sd-|claude-|muse-|hailuo|minimax|grok-|doubao)", re.I)
+
+
+def clean_schema(value):
+    if isinstance(value, list):
+        for item in value:
+            clean_schema(item)
+    elif isinstance(value, dict):
+        for key, item in list(value.items()):
+            if key in ("example", "examples", "x-doc-source", "x-doc-drift-summary") or key.startswith("x-drift-"):
+                del value[key]
+            elif key == "description" and isinstance(item, str) and (len(item) > 210 or OLD_COPY.search(item)):
+                del value[key]
+            elif key == "default" and isinstance(item, str) and OLD_COPY.search(item):
+                del value[key]
+            elif key == "enum" and isinstance(item, list) and any(OLD_COPY.search(str(v)) for v in item):
+                del value[key]
+            else:
+                clean_schema(item)
+
+
+def publish_reference(output, lang, spec, active, cases, t, navigation):
+    clean_schema(spec)
+    spec["info"] = {"title": "IAPI", "version": spec["info"]["version"]}
+    spec["servers"] = [{"url": BASE}]
+    groups = {}
+    links = {}
+    for path, methods in spec["paths"].items():
+        for method, op in methods.items():
+            if not isinstance(op, dict) or "operationId" not in op:
+                continue
+            route = op["x-mint"]["href"]
+            endpoint = output / (route.lstrip("/") + ".mdx")
+            assert endpoint.exists(), route
+            for status, response in op["responses"].items():
+                if "$ref" not in response:
+                    response.setdefault("description", "HTTP " + status)
+            if path not in ROUTES:
+                op.update(summary=method.upper() + " " + path, description=t["hidden"], tags=["IAPI"])
+                page(endpoint, op["summary"], t["hidden"], f'[{t["models"]}](/{lang}/models)')
+                continue
+            category, title, _ = ROUTES[path]
+            links[path] = route
+            groups.setdefault(category, []).append(route.lstrip("/"))
+            op.update(summary=t[title], tags=[t[category]])
+            op["description"] = t["poll"] if path in (VIDEO, STATUS, DOWNLOAD) else t["choose"]
+            if path == VIDEO:
+                op["description"] += "\n\n" + ", ".join(sorted(REFERENCE)) + " — " + t["ref"]
+            if path == EDIT:
+                op["description"] = t["ref"]
+            endpoint.write_text("---\ntitle: " + json.dumps(t[title], ensure_ascii=False) +
+                                f'\nopenapi: "/api-reference/{lang}/openapi.json {method.upper()} {path}"\n'
+                                'generated: true\n---\n', encoding="utf8")
+            for content_type, entry in op.get("requestBody", {}).get("content", {}).items():
+                schema = entry["schema"]
+                if "$ref" in schema:
+                    schema = spec["components"]["schemas"][schema["$ref"].split("/")[-1]]
+                fields = schema["properties"]
+                fields["model"].update(enum=list(cases[path]), example=FIRST[path])
+                if path == VIDEO:
+                    fields["image_urls"] = {"type": "array", "items": {"type": "string", "format": "uri"}}
+                    fields["video_urls"] = {"type": "array", "items": {"type": "string", "format": "uri"}}
+                    fields["duration"] = {"type": "integer", "description": t["seconds"]}
+                if content_type == "application/json":
+                    if path == EDIT:
+                        fields["image"] = {"type": "string", "format": "uri"}
+                    entry["examples"] = {name: {"summary": name, "value": body}
+                                         for name, body in cases[path].items()}
+    assert links.keys() == ROUTES.keys()
+    tabs = navigation["tabs"]
+    tabs[0]["groups"] = [tabs[0]["groups"][0]] + [
+        {"group": t[k], "pages": groups[k]} for k in ("models", "chat", "image", "video")]
+    for tab in tabs:
+        for group in tab["groups"]:
+            group["pages"] = [p for p in group["pages"] if not p.endswith("/skills/music")]
+    spec["tags"] = [{"name": t[k]} for k in groups] + [{"name": "IAPI"}]
+    guides(output, lang, active, cases, t, links)
+
+
+def publish_catalog(root, output, config):
+    active = inventory(root)
+    for navigation in config["navigation"]["languages"]:
+        lang = navigation["language"].replace("zh-Hant", "zh-tw")
+        t = labels(lang)
+        cases = examples(active, t)
+        file = output / "api-reference" / lang / "openapi.json"
+        spec = json.loads(file.read_bytes())
+        publish_reference(output, lang, spec, active, cases, t, navigation)
+        for response in spec["components"]["responses"].values():
+            response.setdefault("description", "HTTP")
+        file.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
+        print(f"{lang} · {len(active)} models · {sum(map(len, cases.values()))} examples")
+    # The debugging bundle uses the same cases. Drop legacy model selectors,
+    # upstream metadata and inactive operations.
+    bundle = output / "test_docs.data.js"
+    data = json.loads(bundle.read_text("utf8").split("=", 1)[1].strip().rstrip(";"))
+    t = labels("en")
+    cases = examples(active, t)
+    data["OPS"] = [o for o in data["OPS"] if o["path"] in ROUTES]
+    for op in data["OPS"]:
+        path = op["path"]
+        category, title, _ = ROUTES[path]
+        clean_schema(op)
+        op.update(summary=t[title], tags=[t[category]], description=t["choose"],
+                  supported_models=list(cases.get(path, {})), interface_extension={},
+                  default_cases=[{"__body": v} for v in cases.get(path, {}).values()] or [{}])
+        for param in op["body_params"]:
+            if param["name"] == "model":
+                param["enum"] = op["supported_models"]
+    bundle.write_text("window.TEST_DOCS_DATA = " + json.dumps(data, ensure_ascii=False, indent=2) + ";\n", encoding="utf8")
+    shutil.rmtree(output / ".mintlify/skills/newapi-music")
+    video = output / ".mintlify/skills/newapi-video"
+    script = video / "scripts/newapi-video.mjs"
+    text = script.read_text("utf8")
+    prefix, table = text.split("const COMMANDS = ", 1)
+    original, suffix = table.split(";\nconst SLUG", 1)
+    commands = {key: value for key, value in json.loads(original).items() if value["path"] in ROUTES}
+    script.write_text(prefix + "const COMMANDS = " + json.dumps(commands, indent=2) + ";\nconst SLUG" + suffix, encoding="utf8")
+    skill = video / "SKILL.md"
+    lines = [line.replace("Sora-compatible and Seedance-compatible", "IAPI").replace("Sora-compatible ", "")
+             for line in skill.read_text("utf8").splitlines() if not line.startswith("- `seedance-")]
+    skill.write_text("\n".join(lines) + "\n", encoding="utf8")
+    return list(active)
