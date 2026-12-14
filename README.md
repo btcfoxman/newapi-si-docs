@@ -1,4 +1,4 @@
-# NewAPIs documentation
+# IAPI documentation
 
 Published at https://docs.newapi.si/ through the Mintlify GitHub App (main branch).
 
@@ -18,7 +18,7 @@ All builds and validation run on GitHub Actions, never on the application produc
 
 The build_docs_si entry point runs the complete original `tools/newapi_docs_build/build_docs.py` and its companion generators in an isolated runner workspace. The original new-api-docs project is untouched. The captured inputs contain the reference relay specification, DTO sources and public model documentation; production configurations and credentials are not imported.
 
-The pipeline retains public contract extraction, model/interface mapping, interface extensions, public OpenAPI export, CN guides, Skills documentation and installable packages, six translations with per-text caches, explicit endpoint MDX, test_docs.data.js, navigation and CSS. It then applies NewAPIs branding and the www.newapi.si / api.newapi.si / docs.newapi.si URLs.
+The pipeline retains public contract extraction, model/interface mapping, interface extensions, public OpenAPI export, CN guides, Skills documentation and installable packages, six translations with per-text caches, explicit endpoint MDX, test_docs.data.js, navigation and CSS. It then applies IAPI branding and the iapi.si / api.iapi.si / docs.newapi.si URLs.
 
 The nine existing CN reference guides that the original pipeline retains without regenerating (base specification, errors, security, SDKs and editor setup) are captured in `sources/reference-pages/`. CI seeds these pages before running the original generators, so clean builds preserve the complete original site.
 

@@ -1,4 +1,4 @@
-"""Run the complete reference build_docs pipeline, then apply NewAPIs branding."""
+"""Run the complete reference build_docs pipeline, then apply IAPI branding."""
 import hashlib
 import json
 import os
@@ -15,18 +15,21 @@ METHODS = {'get', 'post', 'put', 'patch', 'delete', 'head', 'options'}
 
 def brand(text):
     replacements = {
+        'NewAPIs': 'IAPI', 'NEWAPIS': 'IAPI',
+        'https://www.newapi.si': 'https://iapi.si',
+        'https://api.newapi.si': 'https://api.iapi.si',
         'https://docs.aiid.edu.kg': 'https://docs.newapi.si',
-        'https://api.aiid.edu.kg': 'https://api.newapi.si',
-        'https://aiid.edu.kg/console': 'https://www.newapi.si/dashboard/overview',
-        'https://aiid.edu.kg/register': 'https://www.newapi.si/sign-up',
-        'https://aiid.edu.kg': 'https://www.newapi.si',
-        'mailto:support@aiid.edu.kg': 'https://www.newapi.si/about',
-        'OverseasAPI': 'NewAPIs', 'Overseas API': 'NewAPIs',
-        '出海营': 'NewAPIs', '出海營': 'NewAPIs',
+        'https://api.aiid.edu.kg': 'https://api.iapi.si',
+        'https://aiid.edu.kg/console': 'https://iapi.si/dashboard/overview',
+        'https://aiid.edu.kg/register': 'https://iapi.si/sign-up',
+        'https://aiid.edu.kg': 'https://iapi.si',
+        'mailto:support@aiid.edu.kg': 'https://iapi.si/about',
+        'OverseasAPI': 'IAPI', 'Overseas API': 'IAPI',
+        '出海营': 'IAPI', '出海營': 'IAPI',
     }
     for before, after in replacements.items():
         text = text.replace(before, after)
-    return re.sub(r'(?<![A-Za-z0-9_])NewAPI(?![A-Za-z0-9_])', 'NewAPIs', text)
+    return re.sub(r'(?<![A-Za-z0-9_])NewAPI(?![A-Za-z0-9_])', 'IAPI', text)
 
 
 def read_json(path):
@@ -88,8 +91,8 @@ def build(root: Path):
             path.write_text(brand(path.read_text(encoding='utf-8')), encoding='utf-8')
     shutil.copytree(root/'sources/assets', output/'public/assets', dirs_exist_ok=True)
     config = read_json(output/'docs.json')
-    config['name'] = 'NewAPIs'
-    config['description'] = 'NewAPIs API documentation'
+    config['name'] = 'IAPI'
+    config['description'] = 'IAPI documentation'
     config['favicon'] = {'light':'/public/assets/logo.webp', 'dark':'/public/assets/logo.webp'}
     config['logo'] = {'light':'/public/assets/logo.webp', 'dark':'/public/assets/logo.webp'}
     config['seo'] = {'metatags':{'canonical':'https://docs.newapi.si'}}
@@ -102,7 +105,7 @@ def build(root: Path):
     for path in output.rglob('*'):
         if path.is_file() and path.suffix in {'.mdx','.md','.json','.mjs','.js'}:
             text = path.read_text(encoding='utf-8')
-            for forbidden in ['aiid.edu.kg','OverseasAPI','119.29.24.33','/data/docker','[[KEEP_']:
+            for forbidden in ['aiid.edu.kg','OverseasAPI','NewAPIs','api.newapi.si','www.newapi.si','119.29.24.33','/data/docker','[[KEEP_']:
                 assert forbidden not in text, f'Invalid public output: {path.relative_to(output)} / {forbidden}'
     # Publish only the completed output; old source-independent pages disappear
     # together, including interfaces introduced by the previous SI exporter.

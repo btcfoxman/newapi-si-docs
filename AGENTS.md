@@ -1,6 +1,6 @@
-# NewAPIs documentation
+# IAPI documentation
 
-- Site: https://docs.newapi.si. Website links use https://www.newapi.si; API examples use https://api.newapi.si.
+- Site: https://docs.newapi.si. Website links use https://iapi.si; API examples use https://api.iapi.si.
 - The complete original tools/newapi_docs_build/build_docs.py pipeline is the source of truth. Its supporting inputs are captured under sources/reference-root. Edit generators or source inputs, then regenerate; do not hand-edit generated language trees.
 - build_docs_si.py is the one-command entry point, adapted from the existing new-api-docs build_docs pipeline. Local invocation dispatches GitHub Actions. --push publishes validated output to main; Mintlify follows main.
 - Builds, translation and full validation run on the GitHub Actions runner. Never build or install dependencies on a production server.

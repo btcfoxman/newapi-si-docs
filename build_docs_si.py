@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-command NewAPIs docs build. Local commands dispatch the GitHub runner."""
+"""One-command IAPI docs build. Local commands dispatch the GitHub runner."""
 import argparse
 import os
 from pathlib import Path
