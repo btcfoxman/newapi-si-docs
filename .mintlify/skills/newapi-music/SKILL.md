@@ -29,4 +29,4 @@ Use this skill when the user asks to create or inspect IAPI music tasks.
 node scripts/newapi-music.mjs <command> [options]
 ```
 
-Use `--json request.json` for request bodies and `--id <task_id>` for status commands. Creation and status checks are separate operations. Before a billable request, confirm cost-sensitive parameters with the user. Full documentation: https://docs.newapi.si.
+Use `--json request.json` for request bodies and `--id <task_id>` for status commands. Creation and status checks are separate operations. Before a billable request, confirm cost-sensitive parameters with the user. Full documentation: https://docs.iapi.si.
