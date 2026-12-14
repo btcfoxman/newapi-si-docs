@@ -1,6 +1,6 @@
 # IAPI documentation
 
-Published at https://docs.newapi.si/ through the Mintlify GitHub App (main branch).
+Published at https://docs.iapi.si/ through the Mintlify GitHub App (main branch).
 
 ## Build and publish
 
@@ -18,7 +18,7 @@ All builds and validation run on GitHub Actions, never on the application produc
 
 The build_docs_si entry point runs the complete original `tools/newapi_docs_build/build_docs.py` and its companion generators in an isolated runner workspace. The original new-api-docs project is untouched. The captured inputs contain the reference relay specification, DTO sources and public model documentation; production configurations and credentials are not imported.
 
-The pipeline retains public contract extraction, model/interface mapping, interface extensions, public OpenAPI export, CN guides, Skills documentation and installable packages, six translations with per-text caches, explicit endpoint MDX, test_docs.data.js, navigation and CSS. It then applies IAPI branding and the iapi.si / api.iapi.si / docs.newapi.si URLs.
+The pipeline retains public contract extraction, model/interface mapping, interface extensions, public OpenAPI export, CN guides, Skills documentation and installable packages, six translations with per-text caches, explicit endpoint MDX, test_docs.data.js, navigation and CSS. It then applies IAPI branding and the iapi.si / api.iapi.si / docs.iapi.si URLs.
 
 The nine existing CN reference guides that the original pipeline retains without regenerating (base specification, errors, security, SDKs and editor setup) are captured in `sources/reference-pages/`. CI seeds these pages before running the original generators, so clean builds preserve the complete original site.
 
@@ -32,7 +32,7 @@ Repository secret: NEWAPI_DOCS_TRANSLATE_API_KEY.
 Repository variables: NEWAPI_DOCS_TRANSLATE_API_BASE and NEWAPI_DOCS_TRANSLATE_MODEL.
 GitHub Actions uses contents:write to publish validated output. Failed runs preserve translation cache recovery artifacts. No SSH access or production server credentials are needed.
 
-DNS: docs.newapi.si is a DNS-only CNAME to cname.mintlify.builders, with the verification TXT records required by the Mintlify project. The GitHub App must retain access to btcfoxman/newapi-si-docs.
+DNS: docs.iapi.si is a DNS-only CNAME to cname.mintlify.builders, with the verification TXT records required by the Mintlify project. The GitHub App must retain access to btcfoxman/newapi-si-docs.
 
 ## Attribution
 

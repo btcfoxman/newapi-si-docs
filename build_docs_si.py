@@ -26,7 +26,7 @@ def main():
                     '--repo', 'btcfoxman/newapi-si-docs', '--ref', args.source_ref,
                     '-f', 'publish=' + str(args.push).lower()], check=True, cwd=ROOT)
     print('Build dispatched: https://github.com/btcfoxman/newapi-si-docs/actions')
-    print('Publication: ' + ('main -> https://docs.newapi.si' if args.push else 'artifact only'))
+    print('Publication: ' + ('main -> https://docs.iapi.si' if args.push else 'artifact only'))
 
 
 if __name__ == '__main__':

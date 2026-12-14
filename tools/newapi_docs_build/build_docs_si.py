@@ -18,7 +18,8 @@ def brand(text):
         'NewAPIs': 'IAPI', 'NEWAPIS': 'IAPI',
         'https://www.newapi.si': 'https://iapi.si',
         'https://api.newapi.si': 'https://api.iapi.si',
-        'https://docs.aiid.edu.kg': 'https://docs.newapi.si',
+        'docs.newapi.si': 'docs.iapi.si',
+        'https://docs.aiid.edu.kg': 'https://docs.iapi.si',
         'https://api.aiid.edu.kg': 'https://api.iapi.si',
         'https://aiid.edu.kg/console': 'https://iapi.si/dashboard/overview',
         'https://aiid.edu.kg/register': 'https://iapi.si/sign-up',
@@ -95,7 +96,7 @@ def build(root: Path):
     config['description'] = 'IAPI documentation'
     config['favicon'] = {'light':'/public/assets/logo.webp', 'dark':'/public/assets/logo.webp'}
     config['logo'] = {'light':'/public/assets/logo.webp', 'dark':'/public/assets/logo.webp'}
-    config['seo'] = {'metatags':{'canonical':'https://docs.newapi.si'}}
+    config['seo'] = {'metatags':{'canonical':'https://docs.iapi.si'}}
     config['navigation']['languages'].sort(key=lambda item: item['language'] != 'cn')
     for language in config['navigation']['languages']:
         language.get('footer',{}).get('socials',{}).pop('telegram',None)
@@ -105,7 +106,7 @@ def build(root: Path):
     for path in output.rglob('*'):
         if path.is_file() and path.suffix in {'.mdx','.md','.json','.mjs','.js'}:
             text = path.read_text(encoding='utf-8')
-            for forbidden in ['aiid.edu.kg','OverseasAPI','NewAPIs','api.newapi.si','www.newapi.si','119.29.24.33','/data/docker','[[KEEP_']:
+            for forbidden in ['aiid.edu.kg','OverseasAPI','NewAPIs','docs.newapi.si','api.newapi.si','www.newapi.si','119.29.24.33','/data/docker','[[KEEP_']:
                 assert forbidden not in text, f'Invalid public output: {path.relative_to(output)} / {forbidden}'
     # Publish only the completed output; old source-independent pages disappear
     # together, including interfaces introduced by the previous SI exporter.
