@@ -1,32 +1,14 @@
 ---
-title: "快速安装"
-description: "安装 IAPI Skills，配置 API Key，并验证 Agent 可以访问 IAPI。"
+title: "快速开始"
 ---
 
-## 环境要求
+Node.js 18+ · `newapi-image` · `newapi-video`
 
-- Node.js 18 或更高版本
-- 有效的 IAPI API Key
-- 支持 Agent Skills 的工具
-
-## 安装 Skills
+在[控制台](https://iapi.si/keys)创建密钥，保存到环境变量 `IAPI_API_KEY`。
 
 ```bash
 npx skills add https://docs.iapi.si
+export NEWAPI_API_KEY="$IAPI_API_KEY"
 ```
 
-## 配置环境变量
-
-```bash
-export NEWAPI_BASE_URL="https://api.iapi.si"
-export NEWAPI_API_KEY="YOUR_API_KEY"
-```
-
-PowerShell：
-
-```powershell
-$env:NEWAPI_BASE_URL="https://api.iapi.si"
-$env:NEWAPI_API_KEY="YOUR_API_KEY"
-```
-
-不要把真实 API Key 写入仓库、Skill 文件或聊天回复。配置后让 Agent 执行任意 Skill 的 `models` 命令进行验证。
+请仅在服务端读取密钥。发现泄露时立即撤销并更换。

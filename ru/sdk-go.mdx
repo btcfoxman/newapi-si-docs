@@ -1,12 +1,37 @@
 ---
+title: "Go"
 ---
 
-﻿---
-title: "SDK Пример (Go)"
-description: "Вызов, совместимый с go-openai"
----
+Создайте ключ в [консоли](https://iapi.si/keys) и сохраните его в переменной `IAPI_API_KEY`.
 
 ```go
-cfg := openai.DefaultConfig("YOUR_API_KEY")
-cfg.BaseURL = "https://api.iapi.si"
+package main
+
+import (
+    "bytes"
+    "encoding/json"
+    "io"
+    "log"
+    "net/http"
+    "os"
+)
+
+func main() {
+    data, err := json.Marshal(map[string]any{
+        "model": "gpt-6-sol",
+        "messages": []map[string]string{{"role": "user", "content": "Объясни одним предложением, как возникает радуга."}},
+    })
+    if err != nil { log.Fatal(err) }
+    req, err := http.NewRequest("POST", "https://api.iapi.si/v1/chat/completions", bytes.NewReader(data))
+    if err != nil { log.Fatal(err) }
+    req.Header.Set("Authorization", "Bearer "+os.Getenv("IAPI_API_KEY"))
+    req.Header.Set("Content-Type", "application/json")
+    res, err := http.DefaultClient.Do(req)
+    if err != nil { log.Fatal(err) }
+    defer res.Body.Close()
+    if res.StatusCode != 200 { log.Fatal(res.Status) }
+    if _, err = io.Copy(os.Stdout, res.Body); err != nil { log.Fatal(err) }
+}
 ```
+
+[Доступные модели](/ru/models)

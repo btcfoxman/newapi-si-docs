@@ -1,85 +1,29 @@
 ---
-title: "Calling Conventions"
-description: "Instructions for authentication, error structures, common enums, and asynchronous task queries."
+title: "IAPI API"
 ---
 
-## Authentication
-
-All public APIs use Bearer Token by default:
+Create a key in the [console](https://iapi.si/keys) and store it in `IAPI_API_KEY`.
 
 ```http
-Authorization: Bearer YOUR_API_KEY
+Authorization: Bearer $IAPI_API_KEY
 ```
 
-Base URL:
+Use `GET /v1/models` to check access for your key. Copy the full model ID, including its capitalization.
 
-```text
-https://api.iapi.si
+```bash
+curl "https://api.iapi.si/v1/models" \
+  -H "Authorization: Bearer $IAPI_API_KEY"
 ```
 
-Although some native-format or model-specific APIs have different paths, they still use the same API Key authentication method.
+[Available models](/en/models)
 
-## Error Structure
+## Example request
 
-When troubleshooting failed requests, prioritize:
-
-- HTTP status codes
-- `error.code`
-- `error.message`
-
-Typical structure:
-
-```json
-{
-  "error": {
-    "code": "invalid_request_error",
-    "message": "the reason why error occurred"
-  }
-}
+```bash
+curl "https://api.iapi.si/v1/chat/completions" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-6-sol", "messages": [{"role": "user", "content": "Explain how a rainbow forms in one sentence."}]}'
 ```
 
-## Common Status Codes
-
-| HTTP | Meaning | Recommendation |
-|---|---|---|
-| 400 | Bad Request | Check required fields, model name, and path parameters |
-| 401 | Authentication failed | Check whether the API Key is valid |
-| 404 | Not Found | Check the query path and Task ID |
-| 429 | Rate Limit Exceeded | Reduce request frequency or retry |
-| 500 | Internal Server Error | Record the request and retry, or contact support |
-
-## Common Status Enums
-
-Common role enums:
-
-- `system`
-- `user`
-- `assistant`
-
-Common long-running task statuses:
-
-- `queued`
-- `running`
-- `succeeded`
-- `failed`
-- `in_progress`
-- `completed`
-
-Status fields returned by different video APIs may vary slightly, but the semantics revolve around "Queuing / Running / Completed / Failed".
-
-## Asynchronous Task Query
-
-Current public documentation focuses on "Polling task results". Common methods include:
-
-- `GET /v1/videos/{task_id}`
-- `GET /v1/responses/{response_id}`
-- `GET /api/v3/contents/generations/tasks/{task_id}`
-- `GET /suno/fetch/{task_id}`
-- `GET /ent/v2/tasks/{task_id}/creations`
-- `GET /v1beta/{operation_name}`
-
-Integration suggestions:
-
-- Implement retries and backoff for task queries
-- Persist `task_id` or `operation_name`
-- Use result polling as a fallback mechanism for asynchronous task status checks.
+On HTTP 429, wait for the interval in `Retry-After` when present. If you already have a task ID, check its status before resubmitting.

@@ -1,6 +1,6 @@
 ---
 name: newapi-video
-description: Create and query Sora-compatible and Seedance-compatible video generation tasks with IAPI.
+description: Create and query IAPI video generation tasks with IAPI.
 license: Proprietary
 compatibility: Requires Node.js 18+ and a IAPI API key.
 metadata:
@@ -22,11 +22,9 @@ Use this skill when the user asks to create or inspect IAPI video tasks.
 ## Commands
 
 - `models`: List available models. Calls `GET /v1/models`.
-- `sora-create`: Create a Sora-compatible video task. Calls `POST /v1/videos`.
-- `sora-status`: Query a Sora-compatible video task. Calls `GET /v1/videos/{task_id}`.
+- `sora-create`: Create a video task. Calls `POST /v1/videos`.
+- `sora-status`: Query a video task. Calls `GET /v1/videos/{task_id}`.
 - `sora-content`: Download completed video content. Calls `GET /v1/videos/{task_id}/content`.
-- `seedance-create`: Create a Seedance-compatible video task. Calls `POST /api/v3/contents/generations/tasks`.
-- `seedance-status`: Query a Seedance-compatible video task. Calls `GET /api/v3/contents/generations/tasks/{task_id}`.
 
 ```bash
 node scripts/newapi-video.mjs <command> [options]

@@ -1,28 +1,17 @@
 ---
 title: "在线调试"
-description: "本页说明如何直接在文档页调试接口，而不是先写业务代码。"
 ---
 
-## 使用方式
+在接口页选择模型示例，填入密钥，确认参数后发送。生成请求会消耗余额。
 
-1. 打开目标接口页并点击 `试一试`
-2. 填写 `api_key`
-3. 按接口要求填写路径参数、查询参数或请求体
-4. 发送请求并查看返回结果
+[发送消息](/api-reference/cn/openai格式chat/创建聊天对话)
 
-## 调试重点
+[生成图片](/api-reference/cn/图片生成openai-dall-e格式/生成图像)
 
-- 先验证最小可用请求
-- 长任务接口优先确认创建返回中的 `task_id` 或 `operation_name`
-- 文件上传接口必须确认 `multipart/form-data` 和文件字段名正确
-- 如果失败，先看 HTTP 状态码、`error.code`、`error.message`
+[编辑图片](/api-reference/cn/图片生成openai-dall-e格式/编辑图像)
 
-## 与 AI 生成代码配合
+[用 Responses 生成图片](/api-reference/cn/openai格式responses/创建响应)
 
-建议先在当前接口页验证一次最小可用请求，再使用“复制页面”把整页内容发给 AI 生成代码。
+[生成视频](/api-reference/cn/视频生成sora兼容格式/创建视频)
 
-这样能先确认：
-
-- 路径和鉴权方式正确
-- 当前参数模式可执行
-- 异步任务接口需要保存什么查询标识
+遇到 429 时按 `Retry-After` 等待。已有任务 ID 时，先查进度，避免重复提交。

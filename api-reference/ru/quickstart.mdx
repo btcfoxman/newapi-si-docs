@@ -1,26 +1,58 @@
 ---
 title: "Быстрый старт"
-description: "Эта страница предназначена для пользователей раздела справки API и нацелена на то, чтобы как можно быстрее отправить первый проверяемый запрос."
 ---
 
-## Необходимая информация
+Создайте ключ в [консоли](https://iapi.si/keys) и сохраните его в переменной `IAPI_API_KEY`.
 
-- Base URL：`https://api.iapi.si`
-- Заголовок авторизации: `Authorization: Bearer YOUR_API_KEY`
-- Рекомендуемая отправная точка: `POST /v1/chat/completions`
-
-## Пример минимального запроса
+Проверьте доступ по ключу через `GET /v1/models`. Скопируйте полный ID модели с учётом регистра.
 
 ```bash
-curl https://api.iapi.si/v1/chat/completions   -H "Content-Type: application/json"   -H "Authorization: Bearer YOUR_API_KEY"   -d '{
-    "model": "gpt-4o",
-    "messages": [{"role": "user", "content": "hello"}]
-  }'
+curl "https://api.iapi.si/v1/models" \
+  -H "Authorization: Bearer $IAPI_API_KEY"
 ```
 
-## Контрольный список перед обращением к другим интерфейсам
+## Чат
 
-- Заменён ли правильный Base URL
-- Указан ли Bearer Token
-- Используется ли формат запроса, требуемый страницей интерфейса
-- Сохранены ли `task_id` или `operation_name`, необходимые для запроса статуса видеозадачи
+```bash
+curl "https://api.iapi.si/v1/chat/completions" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-6-sol", "messages": [{"role": "user", "content": "Объясни одним предложением, как возникает радуга."}]}'
+```
+
+## Изображения
+
+```bash
+curl "https://api.iapi.si/v1/images/generations" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-image-2", "prompt": "На рассвете красная лодка скользит по озеру в тумане."}'
+```
+
+## Видео
+
+```bash
+curl "https://api.iapi.si/v1/videos" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "sd-2-5", "prompt": "На рассвете красная лодка скользит по озеру в тумане.", "duration": 5}'
+```
+
+Сохраните `id` для проверки статуса. При `completed` скачайте видео. При `failed` проверьте сообщение об ошибке.
+
+```bash
+TASK_ID='your_task_id'
+```
+
+```bash
+curl "https://api.iapi.si/v1/videos/$TASK_ID" \
+  -H "Authorization: Bearer $IAPI_API_KEY"
+```
+
+```bash
+curl "https://api.iapi.si/v1/videos/$TASK_ID/content" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -L -o video.mp4
+```
+
+[Доступные модели](/ru/models)

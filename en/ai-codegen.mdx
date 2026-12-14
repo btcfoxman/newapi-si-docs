@@ -1,29 +1,68 @@
 ---
-title: "AI-Generated Integration Code"
-description: "No need to manually parse endpoint URLs, request bodies, or response structures. Simply use \"Copy Page\" on the documentation page and send the entire content to the AI."
+title: "Example request"
 ---
 
-## Recommended Workflow
+[Available models](/en/models)
 
-1. Open the target API page and click "Copy Page" in the top right corner or the context menu.
-2. Send the copied page content directly to GPT, Claude, or other code generation models.
-3. Simply specify your target language, business parameters, and required response handling; there is no need to manually organize API paths, request bodies, or response structures.
-4. After copying the generated code back into your local project, return to the documentation page to verify Base URL, the authentication method, and required fields.
+## OpenAI
 
-## Prompt Suggestions
+```bash
+curl "https://api.iapi.si/v1/chat/completions" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-6-sol", "messages": [{"role": "user", "content": "Explain how a rainbow forms in one sentence."}]}'
+```
 
-> The following is the full page content I copied directly from the API documentation page.
-> Please generate Python/Node.js/Go sample code based on this content.
-> Requirements:
-> 1. Use Bearer Token for authentication
-> 2. Base URL uses https://api.iapi.si
-> 3. Keep the complete request body and error handling
-> 4. Use comments to indicate the model, API Key, and business parameters that need to be replaced
-> 5. If this API is an asynchronous task API, also include an example for querying the task result
+## Anthropic Messages
 
-## Pre-delivery Checklist
+```bash
+curl "https://api.iapi.si/v1/messages" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'anthropic-version: 2023-06-01' \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "claude-sonnet-4-6", "messages": [{"role": "user", "content": "Explain how a rainbow forms in one sentence."}], "max_tokens": 128}'
+```
 
-- Whether you entered the correct Base URL
-- Check if the correct API path is used
-- Check if `Authorization: Bearer YOUR_API_KEY` is included
-- Check if all required fields are passed according to the documentation
+## Edit an image
+
+```bash
+curl "https://api.iapi.si/v1/images/edits" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-image-2", "prompt": "Give the sky the warm colors of sunset.", "image": "https://docs.iapi.si/public/assets/logo.webp"}'
+```
+
+## Responses
+
+```bash
+curl "https://api.iapi.si/v1/responses" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-image-2", "input": "A red boat glides across a misty lake at sunrise.", "tools": [{"type": "image_generation"}], "stream": false}'
+```
+
+## Video
+
+```bash
+curl "https://api.iapi.si/v1/videos" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "sd-2-5", "prompt": "A red boat glides across a misty lake at sunrise.", "duration": 5}'
+```
+
+Save the returned `id` and use it to check progress. Download the video when the status is `completed`. If it is `failed`, check the error message.
+
+```bash
+TASK_ID='your_task_id'
+```
+
+```bash
+curl "https://api.iapi.si/v1/videos/$TASK_ID" \
+  -H "Authorization: Bearer $IAPI_API_KEY"
+```
+
+```bash
+curl "https://api.iapi.si/v1/videos/$TASK_ID/content" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -L -o video.mp4
+```

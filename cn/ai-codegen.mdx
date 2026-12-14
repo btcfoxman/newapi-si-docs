@@ -1,29 +1,68 @@
 ---
-title: "AI 生成调用代码"
-description: "你无需手工拆接口链接、请求体和响应结构。直接在文档页使用“复制页面”，把整页内容发给 AI 即可。"
+title: "请求示例"
 ---
 
-## 推荐流程
+[可用模型](/cn/models)
 
-1. 打开目标接口页，点击页面右上角或上下文操作中的“复制页面”。
-2. 将复制得到的整页内容直接发给 GPT、Claude 或其他代码生成模型。
-3. 只补充你的目标语言、业务参数和需要的返回处理方式，无需手工再整理接口路径、请求体和响应结构。
-4. 将生成代码放回本地项目后，再回到文档页核对 Base URL、鉴权方式和必填字段。
+## OpenAI
 
-## 提示词建议
+```bash
+curl "https://api.iapi.si/v1/chat/completions" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-6-sol", "messages": [{"role": "user", "content": "用一句话解释彩虹的成因。"}]}'
+```
 
-> 以下内容是我从 API 文档页直接复制的完整页面内容。
-> 请基于这些内容生成 Python/Node.js/Go 调用代码。
-> 要求：
-> 1. 使用 Bearer Token 鉴权
-> 2. Base URL 使用 https://api.iapi.si
-> 3. 保留完整请求体和错误处理
-> 4. 用注释标明需要替换的 model、API Key 和业务参数
-> 5. 若该接口是异步任务接口，补上查询任务结果的示例
+## Anthropic Messages
 
-## 交付前检查
+```bash
+curl "https://api.iapi.si/v1/messages" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'anthropic-version: 2023-06-01' \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "claude-sonnet-4-6", "messages": [{"role": "user", "content": "用一句话解释彩虹的成因。"}], "max_tokens": 128}'
+```
 
-- 是否填写了正确的 Base URL
-- 是否使用了正确的接口路径
-- 是否带上了 `Authorization: Bearer YOUR_API_KEY`
-- 是否按文档要求传了必填字段
+## 编辑图片
+
+```bash
+curl "https://api.iapi.si/v1/images/edits" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-image-2", "prompt": "将天空改成日落时的暖色调。", "image": "https://docs.iapi.si/public/assets/logo.webp"}'
+```
+
+## Responses
+
+```bash
+curl "https://api.iapi.si/v1/responses" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-image-2", "input": "晨雾中的湖面，一艘红色小船缓缓驶过。", "tools": [{"type": "image_generation"}], "stream": false}'
+```
+
+## 视频
+
+```bash
+curl "https://api.iapi.si/v1/videos" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "sd-2-5", "prompt": "晨雾中的湖面，一艘红色小船缓缓驶过。", "duration": 5}'
+```
+
+保存返回的 `id`，用它查询进度。状态为 `completed` 时下载视频。`failed` 时检查错误信息。
+
+```bash
+TASK_ID='your_task_id'
+```
+
+```bash
+curl "https://api.iapi.si/v1/videos/$TASK_ID" \
+  -H "Authorization: Bearer $IAPI_API_KEY"
+```
+
+```bash
+curl "https://api.iapi.si/v1/videos/$TASK_ID/content" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -L -o video.mp4
+```

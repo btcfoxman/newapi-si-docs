@@ -1,26 +1,58 @@
 ---
 title: "Bắt đầu nhanh"
-description: "Trang này dành cho người dùng khu vực tham chiếu API, với mục tiêu giúp bạn nhanh chóng gửi yêu cầu đầu tiên có thể xác minh."
 ---
 
-## Thông tin bắt buộc
+Tạo khóa trong [bảng điều khiển](https://iapi.si/keys) và lưu vào biến `IAPI_API_KEY`.
 
-- Base URL：`https://api.iapi.si`
-- Header xác thực: `Authorization: Bearer YOUR_API_KEY`
-- Điểm bắt đầu khuyến nghị: `POST /v1/chat/completions`
-
-## Ví dụ request tối thiểu
+Dùng `GET /v1/models` để kiểm tra quyền truy cập. Sao chép đầy đủ ID mô hình, giữ nguyên chữ hoa và chữ thường.
 
 ```bash
-curl https://api.iapi.si/v1/chat/completions   -H "Content-Type: application/json"   -H "Authorization: Bearer YOUR_API_KEY"   -d '{
-    "model": "gpt-4o",
-    "messages": [{"role": "user", "content": "hello"}]
-  }'
+curl "https://api.iapi.si/v1/models" \
+  -H "Authorization: Bearer $IAPI_API_KEY"
 ```
 
-## Các hạng mục cần kiểm tra trước khi gọi API khác
+## Trò chuyện
 
-- Đã thay thế đúng Base URL chưa
-- Đã kèm theo Bearer Token chưa
-- Đã sử dụng đúng định dạng request mà trang API yêu cầu chưa
-- Đã lưu `task_id` hoặc `operation_name` cần thiết để truy vấn task video chưa
+```bash
+curl "https://api.iapi.si/v1/chat/completions" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-6-sol", "messages": [{"role": "user", "content": "Giải thích trong một câu cách cầu vồng hình thành."}]}'
+```
+
+## Hình ảnh
+
+```bash
+curl "https://api.iapi.si/v1/images/generations" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-image-2", "prompt": "Một chiếc thuyền đỏ lướt trên mặt hồ mờ sương lúc bình minh."}'
+```
+
+## Video
+
+```bash
+curl "https://api.iapi.si/v1/videos" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "sd-2-5", "prompt": "Một chiếc thuyền đỏ lướt trên mặt hồ mờ sương lúc bình minh.", "duration": 5}'
+```
+
+Lưu `id` để kiểm tra tiến độ. Tải video khi trạng thái là `completed`. Nếu là `failed`, hãy xem thông báo lỗi.
+
+```bash
+TASK_ID='your_task_id'
+```
+
+```bash
+curl "https://api.iapi.si/v1/videos/$TASK_ID" \
+  -H "Authorization: Bearer $IAPI_API_KEY"
+```
+
+```bash
+curl "https://api.iapi.si/v1/videos/$TASK_ID/content" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -L -o video.mp4
+```
+
+[Mô hình khả dụng](/vi/models)

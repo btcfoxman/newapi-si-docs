@@ -1,12 +1,21 @@
 ---
+title: "Node.js"
 ---
 
-﻿---
-title: "Exemple de SDK (Node.js)"
-description: "OpenAI Node SDK"
----
+Créez une clé dans la [console](https://iapi.si/keys) et enregistrez-la dans `IAPI_API_KEY`.
 
 ```javascript
-import OpenAI from "openai";
-const client = new OpenAI({ apiKey: process.env.API_KEY, baseURL: "https://api.iapi.si" });
+import OpenAI from "openai"
+
+const client = new OpenAI({
+  apiKey: process.env.IAPI_API_KEY,
+  baseURL: "https://api.iapi.si/v1",
+})
+const result = await client.chat.completions.create({
+  model: "gpt-6-sol",
+  messages: [{role: "user", content: "Explique en une phrase comment se forme un arc-en-ciel."}],
+})
+console.log(result.choices[0].message.content)
 ```
+
+[Modèles disponibles](/fr/models)

@@ -9,3 +9,5 @@ description: "Các lỗi thường gặp và gợi ý xử lý"
 | 401 | Xác thực thất bại |
 | 429 | Kích hoạt giới hạn lưu lượng |
 | 500 | Lỗi phía máy chủ |
+
+Khi gặp 429, đợi theo `Retry-After` nếu có. Nếu đã có ID tác vụ, hãy kiểm tra trạng thái trước khi gửi lại.

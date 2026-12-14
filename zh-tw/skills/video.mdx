@@ -1,29 +1,21 @@
 ---
-title: "IAPI Video"
-description: "Create and query Sora-compatible and Seedance-compatible video generation tasks with IAPI."
+title: "影片"
 ---
 
-`newapi-video` 預設呼叫 `https://api.iapi.si`，並從 `NEWAPI_API_KEY` 讀取驗證資訊。
+在端點頁選擇模型範例並輸入金鑰。送出前請確認參數，生成請求會扣款。
 
-## 支援的命令
+`request.json`
 
-| 命令 | API | 用途 |
-| --- | --- | --- |
-| `models` | `GET /v1/models` | 查詢可用模型 |
-| `sora-create` | `POST /v1/videos` | 建立 Sora 相容影片任務 |
-| `sora-status` | `GET /v1/videos/{task_id}` | 查詢 Sora 相容影片任務 |
-| `sora-content` | `GET /v1/videos/{task_id}/content` | 下載影片結果 |
-| `seedance-create` | `POST /api/v3/contents/generations/tasks` | 建立 Seedance 影片任務 |
-| `seedance-status` | `GET /api/v3/contents/generations/tasks/{task_id}` | 查詢 Seedance 影片任務 |
-
-## 呼叫範例
-
-```bash
-node scripts/newapi-video.mjs models
-node scripts/newapi-video.mjs sora-create --json video-request.json
-node scripts/newapi-video.mjs sora-status --id video_xxx
-node scripts/newapi-video.mjs seedance-create --json seedance-request.json
-node scripts/newapi-video.mjs seedance-status --id task_xxx
+```json
+{
+  "model": "sd-2-5",
+  "prompt": "晨霧中的湖面，一艘紅色小船緩緩駛過。",
+  "duration": 5
+}
 ```
 
-建立任務後，保存回傳的任務 ID，再使用對應的查詢命令取得狀態。長任務不要維持單次 HTTP 請求等待。
+```bash
+node scripts/newapi-video.mjs sora-create --json request.json
+```
+
+保留回傳的 `id` 以查詢進度。狀態為 `completed` 時下載影片，`failed` 時查看錯誤訊息。

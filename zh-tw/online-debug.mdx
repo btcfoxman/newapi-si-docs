@@ -1,22 +1,17 @@
 ---
-title: "線上偵錯"
-description: "你可以直接在文件頁的 API Playground 中發起請求，無需先寫程式碼。"
+title: "線上測試"
 ---
 
-## 使用步驟
+在端點頁選擇模型範例並輸入金鑰。送出前請確認參數，生成請求會扣款。
 
-1. 打開目標介面頁，點擊 `试一试`。
-2. 在頁面內填寫 `api_key`。該值僅儲存在目前瀏覽器本地，不會同步到伺服器，也不會在團隊成員之間共享。
-3. 根據介面要求填寫路徑參數、查詢參數或請求本文。
-4. 點擊 `发送`，查看回傳結果與錯誤訊息。
+[傳送訊息](/api-reference/zh-tw/openai格式（chat）/建立聊天對話)
 
-## 偵錯建議
+[生成圖片](/api-reference/zh-tw/圖片生成openai-dall-e-格式/生成圖像（openai-與-dall-e-相容）)
 
-- 先確認 Base URL、介面路徑和模型名稱是否正確。
-- 針對長任務介面，優先記錄回傳的 `task_id` 或 `operation_name`，再呼叫查詢介面。
-- 若介面支援多個參數模式，優先使用文件範例請求本文驗證最小可用參數。
+[編輯圖片](/api-reference/zh-tw/圖片生成openai-dall-e-格式/編輯圖像（openai-dall-e-相容）)
 
-## 與 AI 生成程式碼配合使用
+[透過 Responses 生成圖片](/api-reference/zh-tw/openai格式（responses）/建立回應-openai-responses-api)
 
-建議先在文件頁完成一次最小可用請求驗證，再點擊「複製頁面」，將整頁內容傳送給 AI 以生成正式呼叫程式碼。
-這樣 AI 拿到的是已經過人工確認的介面頁面內容，路徑、鑑權方式和參數模式更不容易出錯。
+[生成影片](/api-reference/zh-tw/影片生成sora相容格式/建立影片)
+
+收到 429 時依 `Retry-After` 等待。已有任務 ID 時，請先查詢進度以免重複送出。

@@ -1,9 +1,21 @@
 ---
+title: "Claude Code"
 ---
 
-﻿---
-title: "Claude Code 整合"
-description: "在 Claude Code 中使用IAPI API"
----
+在[控制台](https://iapi.si/keys)建立金鑰並存入環境變數 `IAPI_API_KEY`。
 
-端點範例：`https://api.iapi.si/messages`。
+```bash
+export ANTHROPIC_BASE_URL=https://api.iapi.si
+export ANTHROPIC_AUTH_TOKEN="$IAPI_API_KEY"
+claude --model claude-sonnet-4-6
+```
+
+## POST /v1/messages
+
+```bash
+curl "https://api.iapi.si/v1/messages" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'anthropic-version: 2023-06-01' \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "claude-sonnet-4-6", "messages": [{"role": "user", "content": "用一句話解釋彩虹的成因。"}], "max_tokens": 128}'
+```

@@ -1,68 +1,58 @@
 ---
 title: "Bắt đầu nhanh"
-description: "Lấy API Key, thay thế Base URL và gửi yêu cầu đầu tiên."
 ---
 
-## Bước đầu tiên: Lấy API Key
+Tạo khóa trong [bảng điều khiển](https://iapi.si/keys) và lưu vào biến `IAPI_API_KEY`.
 
-1. Đăng nhập vào [bảng điều khiển API của IAPI](https://iapi.si/dashboard/overview)
-2. Vào trang mã token để tạo API Key
-3. Sau đó sử dụng thông qua `Authorization: Bearer YOUR_API_KEY`
-
-## Bước thứ hai: Cấu hình Base URL
+Dùng `GET /v1/models` để kiểm tra quyền truy cập. Sao chép đầy đủ ID mô hình, giữ nguyên chữ hoa và chữ thường.
 
 ```bash
-API_BASE_URL="https://api.iapi.si"
+curl "https://api.iapi.si/v1/models" \
+  -H "Authorization: Bearer $IAPI_API_KEY"
 ```
 
-Nếu client hiện tại mặc định là:
-
-- `https://api.openai.com`
-- `https://api.openai.com/v1`
-
-Thì hãy thay thế tương ứng bằng:
-
-- `https://api.iapi.si`
-- `https://api.iapi.si`
-
-## Bước 3: Gửi yêu cầu đầu tiên
-
-### Python
-
-```python
-from openai import OpenAI
-
-client = OpenAI(
-    api_key="YOUR_API_KEY",
-    base_url="https://api.iapi.si",
-)
-
-response = client.chat.completions.create(
-    model="gpt-4o",
-    messages=[{"role": "user", "content": "Hello, what can you do?"}],
-)
-
-print(response.choices[0].message.content)
-```
-
-### cURL
+## Trò chuyện
 
 ```bash
-curl https://api.iapi.si/v1/chat/completions   -H "Content-Type: application/json"   -H "Authorization: Bearer YOUR_API_KEY"   -d '{
-    "model": "gpt-4o",
-    "messages": [{"role": "user", "content": "Hello world!"}]
-  }'
+curl "https://api.iapi.si/v1/chat/completions" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-6-sol", "messages": [{"role": "user", "content": "Giải thích trong một câu cách cầu vồng hình thành."}]}'
 ```
 
-## Kiến nghị tích hợp
+## Hình ảnh
 
-- Dự án mới nên ưu tiên bắt đầu từ giao diện tương thích OpenAI
-- Khi chỉnh sửa ảnh, cần đặc biệt lưu ý `multipart/form-data` và yêu cầu đối với trường tệp
-- Với API tác vụ video, cần lưu trước `task_id` hoặc `operation_name` rồi mới truy vấn
-- Khi gỡ lỗi thất bại, ưu tiên xem mã trạng thái HTTP, `error.code` và `error.message`
+```bash
+curl "https://api.iapi.si/v1/images/generations" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-image-2", "prompt": "Một chiếc thuyền đỏ lướt trên mặt hồ mờ sương lúc bình minh."}'
+```
 
-## Bước tiếp theo
+## Video
 
-- Gỡ lỗi trực tuyến: Xem  `vi/online-debug%60
-- AI tạo mã gọi lệnh: Xem  `vi/ai-codegen%60
-- Nhóm mô hình và năng lực: Xem  `vi/models%60
+```bash
+curl "https://api.iapi.si/v1/videos" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "sd-2-5", "prompt": "Một chiếc thuyền đỏ lướt trên mặt hồ mờ sương lúc bình minh.", "duration": 5}'
+```
+
+Lưu `id` để kiểm tra tiến độ. Tải video khi trạng thái là `completed`. Nếu là `failed`, hãy xem thông báo lỗi.
+
+```bash
+TASK_ID='your_task_id'
+```
+
+```bash
+curl "https://api.iapi.si/v1/videos/$TASK_ID" \
+  -H "Authorization: Bearer $IAPI_API_KEY"
+```
+
+```bash
+curl "https://api.iapi.si/v1/videos/$TASK_ID/content" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -L -o video.mp4
+```
+
+[Mô hình khả dụng](/vi/models)

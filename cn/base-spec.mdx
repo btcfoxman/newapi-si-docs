@@ -1,9 +1,13 @@
-﻿---
-title: "基础规范"
-description: "Base URL、超时与重试建议"
+---
+title: "IAPI API"
 ---
 
-- Base URL：`https://api.iapi.si`
-- 建议超时：30 秒
-- `429/503` 使用指数退避重试
+`https://api.iapi.si`
 
+```http
+Authorization: Bearer $IAPI_API_KEY
+```
+
+先用 `GET /v1/models` 查看当前密钥可用的模型。复制完整的模型 ID，保留大小写。
+
+遇到 429 时按 `Retry-After` 等待。已有任务 ID 时，先查进度，避免重复提交。

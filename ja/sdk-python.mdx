@@ -1,12 +1,19 @@
 ---
+title: "Python"
 ---
 
-﻿---
-title: "SDK の例（Python）"
-description: "OpenAI Python SDK"
----
+[コンソール](https://iapi.si/keys)でキーを作成し、環境変数 `IAPI_API_KEY` に保存します。
 
 ```python
+import os
 from openai import OpenAI
-client = OpenAI(api_key="YOUR_API_KEY", base_url="https://api.iapi.si")
+
+client = OpenAI(api_key=os.environ["IAPI_API_KEY"], base_url="https://api.iapi.si/v1")
+result = client.chat.completions.create(
+    model="gpt-6-sol",
+    messages=[{"role": "user", "content": "虹ができる仕組みを一文で説明してください。"}],
+)
+print(result.choices[0].message.content)
 ```
+
+[利用可能なモデル](/ja/models)

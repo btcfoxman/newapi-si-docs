@@ -1,28 +1,20 @@
 ---
-title: "IAPI Image"
-description: "Generate and edit images with IAPI, including asynchronous Responses API image tasks."
+title: "Hình ảnh"
 ---
 
-`newapi-image` mặc định gọi `https://api.iapi.si` và đọc thông tin xác thực từ `NEWAPI_API_KEY`.
+Chọn ví dụ trên trang API và nhập khóa. Kiểm tra tham số trước khi gửi. Yêu cầu tạo nội dung sẽ trừ vào số dư.
 
-## Các lệnh được hỗ trợ
+`request.json`
 
-| Lệnh | API | Mục đích |
-| --- | --- | --- |
-| `models` | `GET /v1/models` | Truy vấn các model khả dụng |
-| `generate` | `POST /v1/images/generations` | Tạo ảnh |
-| `edit` | `POST /v1/images/edits` | Chỉnh sửa ảnh |
-| `responses-create` | `POST /v1/responses` | Tạo tác vụ ảnh bất đồng bộ |
-| `responses-get` | `GET /v1/responses/{response_id}` | Truy vấn tác vụ ảnh bất đồng bộ |
-
-## Ví dụ gọi
-
-```bash
-node scripts/newapi-image.mjs models
-node scripts/newapi-image.mjs generate --json image-request.json
-node scripts/newapi-image.mjs edit --json edit-request.json
-node scripts/newapi-image.mjs responses-create --json responses-request.json
-node scripts/newapi-image.mjs responses-get --id resp_xxx
+```json
+{
+  "model": "gpt-image-2",
+  "prompt": "Một chiếc thuyền đỏ lướt trên mặt hồ mờ sương lúc bình minh."
+}
 ```
 
-Sau khi tạo tác vụ, hãy lưu ID tác vụ được trả về, rồi dùng lệnh truy vấn tương ứng để lấy trạng thái. Với tác vụ dài, đừng giữ một yêu cầu HTTP duy nhất để chờ.
+```bash
+node scripts/newapi-image.mjs generate --json request.json
+```
+
+[Mô hình khả dụng](/vi/models)

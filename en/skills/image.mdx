@@ -1,28 +1,20 @@
 ---
-title: "IAPI Image"
-description: "Generate and edit images with IAPI, including asynchronous Responses API image tasks."
+title: "Images"
 ---
 
-`newapi-image` uses `https://api.iapi.si` by default and reads authentication information from `NEWAPI_API_KEY`.
+Choose a model example on the endpoint page, enter your key and review the request before sending. Generation uses account credit.
 
-## Supported Commands
+`request.json`
 
-| Command | API | Purpose |
-| --- | --- | --- |
-| `models` | `GET /v1/models` | List available models |
-| `generate` | `POST /v1/images/generations` | Generate images |
-| `edit` | `POST /v1/images/edits` | Edit images |
-| `responses-create` | `POST /v1/responses` | Create asynchronous image tasks |
-| `responses-get` | `GET /v1/responses/{response_id}` | Query asynchronous image tasks |
-
-## Usage Examples
-
-```bash
-node scripts/newapi-image.mjs models
-node scripts/newapi-image.mjs generate --json image-request.json
-node scripts/newapi-image.mjs edit --json edit-request.json
-node scripts/newapi-image.mjs responses-create --json responses-request.json
-node scripts/newapi-image.mjs responses-get --id resp_xxx
+```json
+{
+  "model": "gpt-image-2",
+  "prompt": "A red boat glides across a misty lake at sunrise."
+}
 ```
 
-After creating a task, save the returned task ID, then use the corresponding query command to get its status. For long-running tasks, do not keep a single HTTP request waiting.
+```bash
+node scripts/newapi-image.mjs generate --json request.json
+```
+
+[Available models](/en/models)

@@ -1,12 +1,21 @@
 ---
+title: "Node.js"
 ---
 
-﻿---
-title: "SDK Пример (Node.js)"
-description: "OpenAI Node SDK"
----
+Создайте ключ в [консоли](https://iapi.si/keys) и сохраните его в переменной `IAPI_API_KEY`.
 
 ```javascript
-import OpenAI from "openai";
-const client = new OpenAI({ apiKey: process.env.API_KEY, baseURL: "https://api.iapi.si" });
+import OpenAI from "openai"
+
+const client = new OpenAI({
+  apiKey: process.env.IAPI_API_KEY,
+  baseURL: "https://api.iapi.si/v1",
+})
+const result = await client.chat.completions.create({
+  model: "gpt-6-sol",
+  messages: [{role: "user", content: "Объясни одним предложением, как возникает радуга."}],
+})
+console.log(result.choices[0].message.content)
 ```
+
+[Доступные модели](/ru/models)

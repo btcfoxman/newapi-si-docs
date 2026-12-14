@@ -1,10 +1,21 @@
-﻿---
-title: "SDK 示例（Node.js）"
-description: "OpenAI Node SDK"
+---
+title: "Node.js"
 ---
 
+在[控制台](https://iapi.si/keys)创建密钥，保存到环境变量 `IAPI_API_KEY`。
+
 ```javascript
-import OpenAI from "openai";
-const client = new OpenAI({ apiKey: process.env.API_KEY, baseURL: "https://api.iapi.si" });
+import OpenAI from "openai"
+
+const client = new OpenAI({
+  apiKey: process.env.IAPI_API_KEY,
+  baseURL: "https://api.iapi.si/v1",
+})
+const result = await client.chat.completions.create({
+  model: "gpt-6-sol",
+  messages: [{role: "user", content: "用一句话解释彩虹的成因。"}],
+})
+console.log(result.choices[0].message.content)
 ```
 
+[可用模型](/cn/models)

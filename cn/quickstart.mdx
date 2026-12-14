@@ -1,68 +1,58 @@
 ---
 title: "快速开始"
-description: "获取 API Key、替换 Base URL 并发起首个请求。"
 ---
 
-## 第一步：获取 API Key
+在[控制台](https://iapi.si/keys)创建密钥，保存到环境变量 `IAPI_API_KEY`。
 
-1. 登录 [IAPI API 控制台](https://iapi.si/dashboard/overview)
-2. 进入令牌页面创建 API Key
-3. 后续通过 `Authorization: Bearer YOUR_API_KEY` 使用
-
-## 第二步：配置 Base URL
+先用 `GET /v1/models` 查看当前密钥可用的模型。复制完整的模型 ID，保留大小写。
 
 ```bash
-API_BASE_URL="https://api.iapi.si"
+curl "https://api.iapi.si/v1/models" \
+  -H "Authorization: Bearer $IAPI_API_KEY"
 ```
 
-如果现有客户端默认写的是：
-
-- `https://api.openai.com`
-- `https://api.openai.com/v1`
-
-则分别替换为：
-
-- `https://api.iapi.si`
-- `https://api.iapi.si`
-
-## 第三步：发起第一个请求
-
-### Python
-
-```python
-from openai import OpenAI
-
-client = OpenAI(
-    api_key="YOUR_API_KEY",
-    base_url="https://api.iapi.si",
-)
-
-response = client.chat.completions.create(
-    model="gpt-4o",
-    messages=[{"role": "user", "content": "Hello, what can you do?"}],
-)
-
-print(response.choices[0].message.content)
-```
-
-### cURL
+## 对话
 
 ```bash
-curl https://api.iapi.si/v1/chat/completions   -H "Content-Type: application/json"   -H "Authorization: Bearer YOUR_API_KEY"   -d '{
-    "model": "gpt-4o",
-    "messages": [{"role": "user", "content": "Hello world!"}]
-  }'
+curl "https://api.iapi.si/v1/chat/completions" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-6-sol", "messages": [{"role": "user", "content": "用一句话解释彩虹的成因。"}]}'
 ```
 
-## 接入建议
+## 图片
 
-- 新项目优先从 OpenAI 兼容接口开始
-- 图片编辑必须注意 `multipart/form-data` 与文件字段要求
-- 视频任务接口应先保存 `task_id` 或 `operation_name` 再查询
-- 调试失败时优先看 HTTP 状态码、`error.code` 和 `error.message`
+```bash
+curl "https://api.iapi.si/v1/images/generations" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-image-2", "prompt": "晨雾中的湖面，一艘红色小船缓缓驶过。"}'
+```
 
-## 下一步
+## 视频
 
-- 在线调试：见 `cn/online-debug`
-- AI 生成调用代码：见 `cn/ai-codegen`
-- 模型分组与能力：见 `cn/models`
+```bash
+curl "https://api.iapi.si/v1/videos" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "sd-2-5", "prompt": "晨雾中的湖面，一艘红色小船缓缓驶过。", "duration": 5}'
+```
+
+保存返回的 `id`，用它查询进度。状态为 `completed` 时下载视频。`failed` 时检查错误信息。
+
+```bash
+TASK_ID='your_task_id'
+```
+
+```bash
+curl "https://api.iapi.si/v1/videos/$TASK_ID" \
+  -H "Authorization: Bearer $IAPI_API_KEY"
+```
+
+```bash
+curl "https://api.iapi.si/v1/videos/$TASK_ID/content" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -L -o video.mp4
+```
+
+[可用模型](/cn/models)

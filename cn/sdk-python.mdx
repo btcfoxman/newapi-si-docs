@@ -1,10 +1,19 @@
-﻿---
-title: "SDK 示例（Python）"
-description: "OpenAI Python SDK"
+---
+title: "Python"
 ---
 
+在[控制台](https://iapi.si/keys)创建密钥，保存到环境变量 `IAPI_API_KEY`。
+
 ```python
+import os
 from openai import OpenAI
-client = OpenAI(api_key="YOUR_API_KEY", base_url="https://api.iapi.si")
+
+client = OpenAI(api_key=os.environ["IAPI_API_KEY"], base_url="https://api.iapi.si/v1")
+result = client.chat.completions.create(
+    model="gpt-6-sol",
+    messages=[{"role": "user", "content": "用一句话解释彩虹的成因。"}],
+)
+print(result.choices[0].message.content)
 ```
 
+[可用模型](/cn/models)

@@ -1,68 +1,58 @@
 ---
 title: "Démarrage rapide"
-description: "Obtenez la clé API, remplacez Base URL et envoyez la première requête."
 ---
 
-## Étape 1 : obtenir la clé API
+Créez une clé dans la [console](https://iapi.si/keys) et enregistrez-la dans `IAPI_API_KEY`.
 
-1. Connectez-vous à [la console API de Chuhaiying](https://iapi.si/dashboard/overview)
-2. Accédez à la page des jetons pour créer une clé API
-3. Utilisez-la ensuite via `Authorization: Bearer YOUR_API_KEY`
-
-## Étape 2 : configurer Base URL
+Vérifiez vos accès avec `GET /v1/models`. Copiez l’identifiant complet en respectant la casse.
 
 ```bash
-API_BASE_URL="https://api.iapi.si"
+curl "https://api.iapi.si/v1/models" \
+  -H "Authorization: Bearer $IAPI_API_KEY"
 ```
 
-Si la configuration par défaut de votre client actuel est :
-
-- `https://api.openai.com`
-- `https://api.openai.com/v1`
-
-Remplacez-les respectivement par :
-
-- `https://api.iapi.si`
-- `https://api.iapi.si`
-
-## Étape 3 : Lancer la première requête
-
-### Python
-
-```python
-from openai import OpenAI
-
-client = OpenAI(
-    api_key="YOUR_API_KEY",
-    base_url="https://api.iapi.si",
-)
-
-response = client.chat.completions.create(
-    model="gpt-4o",
-    messages=[{"role": "user", "content": "Hello, what can you do?"}],
-)
-
-print(response.choices[0].message.content)
-```
-
-### cURL
+## Conversation
 
 ```bash
-curl https://api.iapi.si/v1/chat/completions   -H "Content-Type: application/json"   -H "Authorization: Bearer YOUR_API_KEY"   -d '{
-    "model": "gpt-4o",
-    "messages": [{"role": "user", "content": "Hello world!"}]
-  }'
+curl "https://api.iapi.si/v1/chat/completions" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-6-sol", "messages": [{"role": "user", "content": "Explique en une phrase comment se forme un arc-en-ciel."}]}'
 ```
 
-## Conseils d'intégration
+## Images
 
-- Pour les nouveaux projets, commencez de préférence par l’interface compatible OpenAI
-- Pour l'édition d'images, veillez à respecter les exigences relatives à `multipart/form-data` et aux champs de fichiers
-- Pour l'interface des tâches vidéo, enregistrez d'abord le `task_id` ou le `operation_name` avant d'effectuer une requête
-- En cas d’échec du débogage, vérifiez d’abord le code de statut HTTP, `error.code` et `error.message`
+```bash
+curl "https://api.iapi.si/v1/images/generations" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-image-2", "prompt": "Une barque rouge glisse sur un lac brumeux à l’aube."}'
+```
 
-## Étapes suivantes
+## Vidéo
 
-- Débogage en ligne : voir `fr/online-debug%60
-- Génération de code par IA : voir `fr/ai-codegen%60
-- Groupes de modèles et capacités : voir `fr/models%60
+```bash
+curl "https://api.iapi.si/v1/videos" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "sd-2-5", "prompt": "Une barque rouge glisse sur un lac brumeux à l’aube.", "duration": 5}'
+```
+
+Conservez l’`id` pour suivre la tâche. Téléchargez la vidéo au statut `completed`. Si le statut est `failed`, consultez le message d’erreur.
+
+```bash
+TASK_ID='your_task_id'
+```
+
+```bash
+curl "https://api.iapi.si/v1/videos/$TASK_ID" \
+  -H "Authorization: Bearer $IAPI_API_KEY"
+```
+
+```bash
+curl "https://api.iapi.si/v1/videos/$TASK_ID/content" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -L -o video.mp4
+```
+
+[Modèles disponibles](/fr/models)

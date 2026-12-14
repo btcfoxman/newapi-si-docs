@@ -1,23 +1,68 @@
 ---
-title: "Генерация кода вызова с помощью ИИ"
-description: "На этой странице описывается, как использовать функцию «Копировать страницу» непосредственно из документации, чтобы ИИ сгенерировал готовый к работе код вызова."
+title: "Пример запроса"
 ---
 
-## Рекомендуемый подход
+[Доступные модели](/ru/models)
 
-1. Откройте страницу нужного API и нажмите «Копировать страницу».
-2. Отправьте скопированное содержимое страницы целиком в AI.
-3. Укажите AI используемый язык программирования, бизнес-параметры и способ обработки ответа.
-4. Попросите AI сгенерировать полный код запроса, обработку ошибок и логику опроса асинхронных задач (если API предполагает работу с задачами).
-5. Вернитесь к документации или странице тестирования, чтобы проверить соответствие имен полей, путей и методов аутентификации.
+## OpenAI
 
-## Рекомендации по промптам
+```bash
+curl "https://api.iapi.si/v1/chat/completions" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-6-sol", "messages": [{"role": "user", "content": "Объясни одним предложением, как возникает радуга."}]}'
+```
 
-> Ниже приведено полное содержимое страницы, которое я напрямую скопировал со страницы документации API.
-> Пожалуйста, сгенерируйте исполняемый код вызова на основе этих материалов.
-> Требования:
-> 1. Использовать аутентификацию Bearer Token
-> 2. Base URL использует https://api.iapi.si
-> 3. Сохранить полное тело запроса и обработку ошибок
-> 4. В комментариях отметьте model, API Key и бизнес-параметры, которые нужно заменить
-> 5. Если это интерфейс длительной задачи, также сгенерируйте пример запроса статуса задачи
+## Anthropic Messages
+
+```bash
+curl "https://api.iapi.si/v1/messages" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'anthropic-version: 2023-06-01' \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "claude-sonnet-4-6", "messages": [{"role": "user", "content": "Объясни одним предложением, как возникает радуга."}], "max_tokens": 128}'
+```
+
+## Изменить изображение
+
+```bash
+curl "https://api.iapi.si/v1/images/edits" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-image-2", "prompt": "Окрась небо в тёплые цвета заката.", "image": "https://docs.iapi.si/public/assets/logo.webp"}'
+```
+
+## Responses
+
+```bash
+curl "https://api.iapi.si/v1/responses" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-image-2", "input": "На рассвете красная лодка скользит по озеру в тумане.", "tools": [{"type": "image_generation"}], "stream": false}'
+```
+
+## Видео
+
+```bash
+curl "https://api.iapi.si/v1/videos" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "sd-2-5", "prompt": "На рассвете красная лодка скользит по озеру в тумане.", "duration": 5}'
+```
+
+Сохраните `id` для проверки статуса. При `completed` скачайте видео. При `failed` проверьте сообщение об ошибке.
+
+```bash
+TASK_ID='your_task_id'
+```
+
+```bash
+curl "https://api.iapi.si/v1/videos/$TASK_ID" \
+  -H "Authorization: Bearer $IAPI_API_KEY"
+```
+
+```bash
+curl "https://api.iapi.si/v1/videos/$TASK_ID/content" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -L -o video.mp4
+```

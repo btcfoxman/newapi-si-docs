@@ -1,258 +1,100 @@
 ---
-title: "模型與能力矩陣"
-description: "當前頁面展示的是 `new-api` 當前公開介面中已出現的模型，而不是靜態範例清單。"
+title: "可用模型"
 ---
 
-## 模型分組
+先用 `GET /v1/models` 查詢金鑰可用的模型。請保留模型 ID 的大小寫。
 
-### SeedMusic
+## 對話 (25)
 
-使用 Suno 用戶端格式。提交時傳入 `model=suno_music` 和 `upstream_model=sd-music-1.0-preview`，透過任務 ID 查詢單首音訊。時長為 30～360 秒，按首計價。
+[傳送訊息](/api-reference/zh-tw/openai格式（chat）/建立聊天對話) · `POST /v1/chat/completions`
 
-| 模型 | 主要接入方式 |
+| ID | 端點 |
+| --- | --- |
+| `claude-fable-5` | `/v1/chat/completions` · `/v1/messages` |
+| `claude-fable-5-1` | `/v1/chat/completions` · `/v1/messages` |
+| `claude-fable-5-2` | `/v1/chat/completions` · `/v1/messages` |
+| `claude-haiku-4-5` | `/v1/chat/completions` · `/v1/messages` |
+| `claude-haiku-4-5-20251001` | `/v1/chat/completions` · `/v1/messages` |
+| `claude-haiku-5-5` | `/v1/chat/completions` · `/v1/messages` |
+| `claude-opus-4-5-20251101` | `/v1/chat/completions` · `/v1/messages` |
+| `claude-opus-4-6` | `/v1/chat/completions` · `/v1/messages` |
+| `claude-opus-4-7` | `/v1/chat/completions` · `/v1/messages` |
+| `claude-opus-4-8` | `/v1/chat/completions` · `/v1/messages` |
+| `claude-opus-5` | `/v1/chat/completions` · `/v1/messages` |
+| `claude-opus-5-5` | `/v1/chat/completions` · `/v1/messages` |
+| `claude-sonnet-4-5` | `/v1/chat/completions` · `/v1/messages` |
+| `claude-sonnet-4-5-20250929` | `/v1/chat/completions` · `/v1/messages` |
+| `claude-sonnet-4-6` | `/v1/chat/completions` · `/v1/messages` |
+| `claude-sonnet-5` | `/v1/chat/completions` · `/v1/messages` |
+| `claude-sonnet-5-5` | `/v1/chat/completions` · `/v1/messages` |
+| `gpt-5.6-sol` | `/v1/chat/completions` |
+| `gpt-5.6-terra` | `/v1/chat/completions` |
+| `gpt-6-astra` | `/v1/chat/completions` |
+| `gpt-6-sol` | `/v1/chat/completions` |
+| `gpt-6.1-sol` | `/v1/chat/completions` |
+| `gpt-6.2-astra` | `/v1/chat/completions` |
+| `gpt-6.2-sol` | `/v1/chat/completions` |
+| `gpt-6.3-astra` | `/v1/chat/completions` |
 
-|---|---|
+## 圖片 (12)
 
-| `sd-music-1.0-preview` | `POST /suno/submit/music` / `GET /suno/fetch/{task_id}` |
+[生成圖片](/api-reference/zh-tw/圖片生成openai-dall-e-格式/生成圖像（openai-與-dall-e-相容）) · `POST /v1/images/generations`
 
-### Seedream
-
-5.0 Flash 和 Pro 支援 1.5K、2K。5.5 支援 1.5K、2K。
-
-| 模型 | 主要接入方式 |
-
-|---|---|
-
-| `seedream-5.0-flash` | `/v1/images/generations` |
-
+| ID | 端點 |
+| --- | --- |
+| `gpt-image-2` | `/v1/images/generations` · `/v1/images/edits` · `/v1/responses` |
+| `gpt-image-2-2k` | `/v1/images/generations` · `/v1/images/edits` · `/v1/responses` |
+| `gpt-image-2-4k` | `/v1/images/generations` · `/v1/images/edits` · `/v1/responses` |
+| `gpt-image-2.5-flare` | `/v1/images/generations` · `/v1/images/edits` · `/v1/responses` |
+| `gpt-image-2.5-flare-2k` | `/v1/images/generations` · `/v1/images/edits` · `/v1/responses` |
+| `gpt-image-2.5-sunburst` | `/v1/images/generations` · `/v1/images/edits` · `/v1/responses` |
+| `gpt-image-2.5-sunburst-2k` | `/v1/images/generations` · `/v1/images/edits` · `/v1/responses` |
+| `muse-image` | `/v1/images/generations` · `/v1/images/edits` · `/v1/responses` |
+| `nano-banana-2-lite` | `/v1/images/generations` · `/v1/images/edits` · `/v1/responses` |
+| `nano-banana-2.1` | `/v1/images/generations` · `/v1/images/edits` · `/v1/responses` |
+| `nano-banana-3` | `/v1/images/generations` · `/v1/images/edits` · `/v1/responses` |
 | `seedream-5.0-pro` | `/v1/images/generations` |
 
-| `seedream-5.5` | `/v1/images/generations` |
-
-### Magi
-
-`magi-2-1080p` 支援 OpenAI `/v1/videos` 和 Ark `/api/v3/contents/generations/tasks` 兩種格式，分別透過對應路徑的 `GET /{task_id}` 查詢。固定為 1080p，生成時間為 4～30 秒。支援 16:9、9:16、1:1、4:3、3:4、21:9；1:1 輸出為 1440×1440。參考模式最多可使用 10 張圖片、5 段影片、5 段音訊，共 20 份素材。每段影片和音訊的長度為 2～30 秒，所有影片的總長度不得超過 30 秒，所有音訊的總長度不得超過 30 秒。圖片大小上限為 30 MB，影片為 200 MB，音訊為 15 MB。首尾影格模式不能混入其他圖片、影片或音訊參考。提示詞可使用 `<<<image_1>>>`、`<<<video_1>>>`、`<<<audio_1>>>`，依各類素材的輸入順序進行引用。目前不提供獨立的 sand.ai 官方格式入口。
-
-| 模型 | 主要接入方式 |
-
-|---|---|
-
-| `magi-2-1080p` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
-
-### Nano Banana
-
-主要用於圖像生成與編輯，也支援 Gemini 原生格式接入。
-
-| 模型 | 主要接入方式 |
-
-|---|---|
-
-| `nano-banana` | `/v1/images/generations` / `/v1/images/edits` / `/v1beta/...` |
-
-| `nano-banana-2` | `/v1/images/generations` / `/v1/images/edits` / `/v1beta/...` |
-
-| `nano-banana-2-2k` | `/v1/images/generations` / `/v1/images/edits` / `/v1beta/...` |
-
-| `nano-banana-2-4k` | `/v1/images/generations` / `/v1/images/edits` / `/v1beta/...` |
-
-| `nano-banana-pro` | `/v1/images/generations` / `/v1/images/edits` / `/v1beta/...` |
-
-| `nano-banana-pro-2k` | `/v1/images/generations` / `/v1/images/edits` / `/v1beta/...` |
-
-| `nano-banana-pro-4k` | `/v1/images/generations` / `/v1/images/edits` / `/v1beta/...` |
-
-### Sora
-
-優先走 `/v1/videos` OpenAI 影片相容格式，適合統一影片接入。
-
-| 模型 | 主要接入方式 |
-
-|---|---|
-
-| `sora-2` | `/v1/videos` |
-
-| `sora-2-pro` | `/v1/videos` |
-
-### Gemini Omni
-
-`gemini-omni` 使用 new-api 對外公開模型名，可透過 `/v1/videos` 或 `/api/v3/contents/generations/tasks` 呼叫；使用 `mode=t2v/r2v/edit` 區分文生、參考生成和影片編輯，時長會自動匹配到 4 / 6 / 8 / 10 秒檔。
-
-| 模型 | 主要接入方式 |
-
-|---|---|
-
-| `gemini-omni` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
-
-### HappyHorse
-
-支援阿里 DashScope 官方影片生成格式，也支援透過 `/v1/videos` 相容接入。
-
-| 模型 | 主要接入方式 |
-
-|---|---|
-
-| `happyhorse-1.0` | `/api/v1/services/aigc/video-generation/video-synthesis` / `/v1/videos` |
-
-| `happyhorse-1.0-i2v` | `/api/v1/services/aigc/video-generation/video-synthesis` / `/v1/videos` |
-
-| `happyhorse-1.0-t2v` | `/api/v1/services/aigc/video-generation/video-synthesis` / `/v1/videos` |
-
-| `happyhorse-1.0-r2v` | `/api/v1/services/aigc/video-generation/video-synthesis` / `/v1/videos` |
-
-| `happyhorse-1.0-video-edit` | `/api/v1/services/aigc/video-generation/video-synthesis` / `/v1/videos` |
-
-| `happyhorse-1.1` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
-
-| `happyhorse-1.1-1080p` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
-
-### Wan
-
-請以具體的 API 文件為準。
-
-| 模型 | 主要接入方式 |
-
-|---|---|
-
-| `wan-3.0` | `/v1/videos` |
-
-| `wan-3.0-480p` | `/v1/videos` |
-
-| `wan-3.0-1080p` | `/v1/videos` |
-
-| `wan-3.0-prime` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
-
-| `wan-3.0-prime-1080p` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
-
-### Veo
-
-Veo 主模型優先走 `/v1/videos` 相容格式；`/v1beta/...` 為 Veo 原生協議預留說明。`gemini-omni` 不走 Google 原生路徑，請使用 `/v1/videos` 或 Seedance 任務格式。
-
-| 模型 | 主要接入方式 |
-
-|---|---|
-
-| `veo3` | `/v1/videos` / `/v1beta/...` |
-
-| `veo3-fast` | `/v1/videos` / `/v1beta/...` |
-
-| `veo3-fast-frames` | `/v1/videos` / `/v1beta/...` |
-
-| `veo3-frames` | `/v1/videos` / `/v1beta/...` |
-
-| `veo3-pro` | `/v1/videos` / `/v1beta/...` |
-
-| `veo3-pro-frames` | `/v1/videos` / `/v1beta/...` |
-
-| `veo3.1` | `/v1/videos` / `/v1beta/...` |
-
-| `veo3.1-4k` | `/v1/videos` / `/v1beta/...` |
-
-| `veo3.1-components` | `/v1/videos` / `/v1beta/...` |
-
-| `veo3.1-fast` | `/v1/videos` / `/v1beta/...` |
-
-| `veo3.1-pro` | `/v1/videos` / `/v1beta/...` |
-
-| `veo3.1-pro-4k` | `/v1/videos` / `/v1beta/...` |
-
-### Grok
-
-目前公開的是影片生成模型，建議優先按統一影片介面接入。
-
-| 模型 | 主要接入方式 |
-
-|---|---|
-
-| `grok-imagine-1.0-video` | `/v1/videos` |
-
-| `grok-imagine-video-1.5-preview` | `/v1/videos` |
-
-| `grok-video-3` | `/v1/videos` |
-
-### Seedance
-
-支援 `/api/v3/contents/generations/tasks` 原生格式，也支援透過 `/v1/videos` 相容接入；`gemini-omni` 可重用該任務格式並用 `mode=t2v/r2v/edit` 區分能力。
-
-| 模型 | 主要接入方式 |
-
-|---|---|
-
-| `sd-2-5-4k` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
-
-| `sd-2-5-flash` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
-
-| `sd-2-5-flash-480p` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
-
-| `doubao-seedance-1-0-lite-i2v-250428` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
-
-| `doubao-seedance-1-0-lite-t2v-250428` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
-
-| `doubao-seedance-1-0-pro-250528` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
-
-| `doubao-seedance-1-0-pro-fast-251015` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
-
-| `doubao-seedance-1-5-pro-251215` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
-
-| `doubao-seedance-2-0-260128` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
-
-| `doubao-seedance-2-0-fast-260128` | `/api/v3/contents/generations/tasks` / `/v1/videos` |
-
-### Kolors Virtual Try-On
-
-獨立虛擬試衣服務，透過 `/v1/images/generations` 傳送人物圖與服裝圖；不屬於 Kling 4.0 影片模型。
-
-| 模型 | 主要接入方式 |
-
-|---|---|
-
-| `kolors-virtual-try-on-v1` | `/v1/images/generations` |
-
-| `kolors-virtual-try-on-v1-5` | `/v1/images/generations` |
-
-### Kling Videos
-
-Kling 4.0 直接支援標準 OpenAI/Sora prompt/seconds/size/input_reference，以及 Seedance content/duration/resolution/ratio/mode，無需額外的 contents/settings/options。舊信封仍持續相容。mode=t2v/i2v/i2v_first_last/reference_images/reference_material 用於區分情境；有參考素材時預設為 reference_material，無素材時預設為 t2v。
-
-| 模型 | 主要接入方式 |
-
-|---|---|
-
-| `kling-4.0` | `/api/v3/contents/generations/tasks` / `/v1/videos` / `/text-to-video/kling-4.0` / `/image-to-video/kling-4.0` / `/omni-video/kling-4.0` |
-
-| `kling-4.0-1080p` | `/api/v3/contents/generations/tasks` / `/v1/videos` / `/text-to-video/kling-4.0` / `/image-to-video/kling-4.0` / `/omni-video/kling-4.0` |
-
-### MiniMax / Hailuo
-
-使用統一影片能力接入。`minimax-h3` 支援文生影片、圖片參考和音訊參考；`hailuo-2.3` 需要首幀圖片，適合首幀圖生影片。
-
-| 模型 | 主要接入方式 |
-
-|---|---|
-
-| `minimax-h3` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
-
-| `hailuo-2.3` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
-
-| `hailuo*` | `/v1/videos` / `/api/v3/contents/generations/tasks` |
-
-### Vidu
-
-Vidu Q4：`vidu-q4` 固定為 720p，`vidu-q4-540p` 固定為 540p，支援生成 3～16 秒影片。至少需要 1 張圖片，最多支援 15 張參考圖；參考生成可附帶最多 3 段 MP3 音訊，每段 3～12 秒、最大 50MB。不支援純文字生成、指定首尾幀或參考影片。多張圖片用於共同參考，不代表首尾位置。可透過 `POST /v1/videos`、`POST /api/v3/contents/generations/tasks`，或 Vidu 格式 `POST /ent/v2/img2video`、`POST /ent/v2/reference2video` 建立任務。統一入口建議使用 `mode=reference_images`；附帶音訊時使用 `mode=reference_material`。參考音訊可使用 `audio_urls`，Seedance 格式也可使用標準 `content` 的 `audio_url` 項；`audio` 布林欄位表示生成音訊開關，與參考音訊 URL 清單分別使用。解析度須與模型名稱一致。舊版 Q3/Q2/V2 模型請繼續依各自能力使用原有介面。
-
-| 模型 | 主要接入方式 |
-
-|---|---|
-
-| `vidu-q4` | `/ent/v2/...` / `/v1/videos` |
-
-| `vidu-q4-540p` | `/ent/v2/...` / `/v1/videos` |
-
-| `viduq3-turbo` | `/ent/v2/...` / `/v1/videos` |
-
-| `viduq2` | `/ent/v2/...` / `/v1/videos` |
-
-| `vidu2.0` | `/ent/v2/...` / `/v1/videos` |
-
-| `vidu*` | `/ent/v2/...` / `/v1/videos` |
-
-如需計費資訊，請造訪：[計費頁面](https://iapi.si/pricing)。
+## 影片 (35)
+
+[生成影片](/api-reference/zh-tw/影片生成sora相容格式/建立影片) · `POST /v1/videos`
+
+| ID | 解析度 | 長度（秒） |
+| --- | --- | --- |
+| `hailuo-2.3` * | 720p | 6 / 10 |
+| `happyhorse-1.0` | 720p | 5–15 |
+| `happyhorse-1.1` | 720p | 4–15 |
+| `happyhorse-1.1-1080p` | 1080p | 4–15 |
+| `happywan` | 720p | 4–45 |
+| `happywan-1080p` | 1080p | 4–45 |
+| `happywan-480p` | 480p | 4–45 |
+| `kling-4.0` | 720p | 4–30 |
+| `kling-4.0-1080p` | 1080p | 4–30 |
+| `magi-2-1080p` | 1080p | 4–30 |
+| `minimax-h3` | 1440p | 5–15 |
+| `minimax-h3-768p` | 768p | 5–15 |
+| `muse-video` | 720p | 5 / 8 / 10 |
+| `omni-flash-1.2` | 720p | 4–15 |
+| `sd-2-0` | 720p | 4–15 |
+| `sd-2-0-1080p` | 1080p | 4–15 |
+| `sd-2-0-480p` | 480p | 4–15 |
+| `sd-2-0-4k` | 4k | 4–15 |
+| `sd-2-0-fast` | 720p | 4–15 |
+| `sd-2-0-fast-480p` | 480p | 4–15 |
+| `sd-2-0-mini` | 720p | 4–15 |
+| `sd-2-0-mini-480p` | 480p | 4–15 |
+| `sd-2-5` | 720p | 4–30 |
+| `sd-2-5-1080p` | 1080p | 4–30 |
+| `sd-2-5-480p` | 480p | 4–30 |
+| `sd-2-5-4k` | 4k | 4–30 |
+| `sd-2-5-flash` | 720p | 4–30 |
+| `sd-2-5-flash-480p` | 480p | 4–30 |
+| `vidu-q4` * | 720p | 3–16 |
+| `vidu-q4-540p` * | 540p | 3–16 |
+| `wan-3.0` | 720p | 2–30 |
+| `wan-3.0-1080p` | 1080p | 2–30 |
+| `wan-3.0-480p` | 480p | 2–30 |
+| `wan-3.0-prime` | 720p | 4–15 |
+| `wan-3.0-prime-1080p` | 1080p | 4–15 |
+
+\* 需要參考圖。請替換範例中的圖片網址。

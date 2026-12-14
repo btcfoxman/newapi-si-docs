@@ -1,10 +1,37 @@
-﻿---
-title: "SDK 示例（Go）"
-description: "go-openai 兼容调用"
+---
+title: "Go"
 ---
 
+在[控制台](https://iapi.si/keys)创建密钥，保存到环境变量 `IAPI_API_KEY`。
+
 ```go
-cfg := openai.DefaultConfig("YOUR_API_KEY")
-cfg.BaseURL = "https://api.iapi.si"
+package main
+
+import (
+    "bytes"
+    "encoding/json"
+    "io"
+    "log"
+    "net/http"
+    "os"
+)
+
+func main() {
+    data, err := json.Marshal(map[string]any{
+        "model": "gpt-6-sol",
+        "messages": []map[string]string{{"role": "user", "content": "用一句话解释彩虹的成因。"}},
+    })
+    if err != nil { log.Fatal(err) }
+    req, err := http.NewRequest("POST", "https://api.iapi.si/v1/chat/completions", bytes.NewReader(data))
+    if err != nil { log.Fatal(err) }
+    req.Header.Set("Authorization", "Bearer "+os.Getenv("IAPI_API_KEY"))
+    req.Header.Set("Content-Type", "application/json")
+    res, err := http.DefaultClient.Do(req)
+    if err != nil { log.Fatal(err) }
+    defer res.Body.Close()
+    if res.StatusCode != 200 { log.Fatal(res.Status) }
+    if _, err = io.Copy(os.Stdout, res.Body); err != nil { log.Fatal(err) }
+}
 ```
 
+[可用模型](/cn/models)

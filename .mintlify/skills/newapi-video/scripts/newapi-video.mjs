@@ -22,16 +22,6 @@ const COMMANDS = {
     "path": "/v1/videos/{task_id}/content",
     "id": "task_id",
     "binary": true
-  },
-  "seedance-create": {
-    "method": "POST",
-    "path": "/api/v3/contents/generations/tasks",
-    "body": true
-  },
-  "seedance-status": {
-    "method": "GET",
-    "path": "/api/v3/contents/generations/tasks/{task_id}",
-    "id": "task_id"
   }
 };
 const SLUG = "newapi-video";

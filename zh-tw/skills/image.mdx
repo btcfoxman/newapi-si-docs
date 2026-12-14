@@ -1,28 +1,20 @@
 ---
-title: "IAPI Image"
-description: "Generate and edit images with IAPI, including asynchronous Responses API image tasks."
+title: "圖片"
 ---
 
-`newapi-image` 預設呼叫 `https://api.iapi.si`，並從 `NEWAPI_API_KEY` 讀取驗證資訊。
+在端點頁選擇模型範例並輸入金鑰。送出前請確認參數，生成請求會扣款。
 
-## 支援的命令
+`request.json`
 
-| 命令 | API | 用途 |
-| --- | --- | --- |
-| `models` | `GET /v1/models` | 查詢可用模型 |
-| `generate` | `POST /v1/images/generations` | 生成圖片 |
-| `edit` | `POST /v1/images/edits` | 編輯圖片 |
-| `responses-create` | `POST /v1/responses` | 建立非同步圖片任務 |
-| `responses-get` | `GET /v1/responses/{response_id}` | 查詢非同步圖片任務 |
-
-## 呼叫範例
-
-```bash
-node scripts/newapi-image.mjs models
-node scripts/newapi-image.mjs generate --json image-request.json
-node scripts/newapi-image.mjs edit --json edit-request.json
-node scripts/newapi-image.mjs responses-create --json responses-request.json
-node scripts/newapi-image.mjs responses-get --id resp_xxx
+```json
+{
+  "model": "gpt-image-2",
+  "prompt": "晨霧中的湖面，一艘紅色小船緩緩駛過。"
+}
 ```
 
-建立任務後，保存回傳的任務 ID，再使用對應的查詢命令取得狀態。長任務不要維持單次 HTTP 請求等待。
+```bash
+node scripts/newapi-image.mjs generate --json request.json
+```
+
+[可用模型](/zh-tw/models)

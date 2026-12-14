@@ -1,22 +1,17 @@
 ---
-title: "Online Debugging"
-description: "You can send requests directly in the API Playground on the documentation page, without writing any code first."
+title: "API playground"
 ---
 
-## Usage Steps
+Choose a model example on the endpoint page, enter your key and review the request before sending. Generation uses account credit.
 
-1. Open the target API page and click `试一试`.
-2. Fill in `api_key` on the page. This value is only saved locally in the current browser; it will not be synced to the server or shared among team members.
-3. Fill in path parameters, query parameters, or the request body as required by the API.
-4. Click `发送` to view the response results and error messages.
+[Send a message](/api-reference/en/openai-format-chat/create-chat-session)
 
-## Debugging Suggestions
+[Generate an image](/api-reference/en/image-generation-openai-dall-e-format/generate-images-compatible-with-openai-dall-e)
 
-- First, confirm that Base URL, the API path, and the model name are correct.
-- For long-running task APIs, prioritize recording the returned `task_id` or `operation_name` before calling the query API.
-- If the API supports multiple parameter patterns, prioritize using the documentation's example request body to verify the minimum viable parameters.
+[Edit an image](/api-reference/en/image-generation-openai-dall-e-format/edit-images-openai-dall-e-compatible)
 
-## Using with AI-Generated Code
+[Generate images with Responses](/api-reference/en/openai-format-responses/create-response)
 
-It is recommended to first complete a minimum viable request verification on the documentation page, then click "Copy Page" and send the entire page content to the AI to generate the formal invocation code.
-This way, the AI receives API page content that has already been manually verified, making the path, authentication method, and parameter patterns less likely to be wrong.
+[Generate a video](/api-reference/en/video-generation-sora-compatible-formats/create-video)
+
+On HTTP 429, wait for the interval in `Retry-After` when present. If you already have a task ID, check its status before resubmitting.

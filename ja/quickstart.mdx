@@ -1,68 +1,58 @@
 ---
 title: "クイックスタート"
-description: "API Key を取得し、Base URL を置き換えて最初のリクエストを送信します。"
 ---
 
-## ステップ1：API Key を取得する
+[コンソール](https://iapi.si/keys)でキーを作成し、環境変数 `IAPI_API_KEY` に保存します。
 
-1. [IAPI API コンソール](https://iapi.si/dashboard/overview) にログインする
-2. トークンページに移動し、API Key を作成する
-3. 以降は `Authorization: Bearer YOUR_API_KEY` から利用します
-
-## ステップ2：Base URL を設定する
+`GET /v1/models` で利用できるモデルを確認し、大文字と小文字を区別して ID をコピーします。
 
 ```bash
-API_BASE_URL="https://api.iapi.si"
+curl "https://api.iapi.si/v1/models" \
+  -H "Authorization: Bearer $IAPI_API_KEY"
 ```
 
-既存のクライアントでデフォルトが以下のように記述されている場合：
-
-- `https://api.openai.com`
-- `https://api.openai.com/v1`
-
-それぞれ次のように置き換えます：
-
-- `https://api.iapi.si`
-- `https://api.iapi.si`
-
-## ステップ 3: 最初のリクエストの送信
-
-### Python
-
-```python
-from openai import OpenAI
-
-client = OpenAI(
-    api_key="YOUR_API_KEY",
-    base_url="https://api.iapi.si",
-)
-
-response = client.chat.completions.create(
-    model="gpt-4o",
-    messages=[{"role": "user", "content": "Hello, what can you do?"}],
-)
-
-print(response.choices[0].message.content)
-```
-
-### cURL
+## チャット
 
 ```bash
-curl https://api.iapi.si/v1/chat/completions   -H "Content-Type: application/json"   -H "Authorization: Bearer YOUR_API_KEY"   -d '{
-    "model": "gpt-4o",
-    "messages": [{"role": "user", "content": "Hello world!"}]
-  }'
+curl "https://api.iapi.si/v1/chat/completions" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-6-sol", "messages": [{"role": "user", "content": "虹ができる仕組みを一文で説明してください。"}]}'
 ```
 
-## 導入のアドバイス
+## 画像
 
-- 新規プロジェクトは、まず OpenAI 互換 API から始める
-- 画像編集では、`multipart/form-data` とファイルフィールドの要件に必ず注意してください
-- 動画タスク API では、先に `task_id` または `operation_name` を保存してから照会してください
-- デバッグに失敗した場合は、まず HTTP のステータスコード、`error.code`、および `error.message` を確認する
+```bash
+curl "https://api.iapi.si/v1/images/generations" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-image-2", "prompt": "朝もやの湖を赤い小舟が静かに進む。"}'
+```
 
-## 次のステップ
+## 動画
 
-- オンラインデバッグ：`ja/online-debug`を参照
-- AI コード生成：`ja/ai-codegen` を参照
-- モデルのグループ化と機能：`ja/models` を参照
+```bash
+curl "https://api.iapi.si/v1/videos" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "sd-2-5", "prompt": "朝もやの湖を赤い小舟が静かに進む。", "duration": 5}'
+```
+
+返された `id` で進捗を確認します。`completed` なら動画をダウンロードし、`failed` ならエラーを確認します。
+
+```bash
+TASK_ID='your_task_id'
+```
+
+```bash
+curl "https://api.iapi.si/v1/videos/$TASK_ID" \
+  -H "Authorization: Bearer $IAPI_API_KEY"
+```
+
+```bash
+curl "https://api.iapi.si/v1/videos/$TASK_ID/content" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -L -o video.mp4
+```
+
+[利用可能なモデル](/ja/models)

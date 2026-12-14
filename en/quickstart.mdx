@@ -1,68 +1,58 @@
 ---
 title: "Quickstart"
-description: "Get your API Key, replace Base URL, and make your first request."
 ---
 
-## Step 1: Obtain the API Key
+Create a key in the [console](https://iapi.si/keys) and store it in `IAPI_API_KEY`.
 
-1. Log in to the [API Console for Overseas Operations](https://iapi.si/dashboard/overview)
-2. Go to the token page and create a API Key
-3. Then use it via `Authorization: Bearer YOUR_API_KEY`
-
-## Step 2: Configure Base URL
+Use `GET /v1/models` to check access for your key. Copy the full model ID, including its capitalization.
 
 ```bash
-API_BASE_URL="https://api.iapi.si"
+curl "https://api.iapi.si/v1/models" \
+  -H "Authorization: Bearer $IAPI_API_KEY"
 ```
 
-If the existing client default is set to:
-
-- `https://api.openai.com`
-- `https://api.openai.com/v1`
-
-Then replace them with:
-
-- `https://api.iapi.si`
-- `https://api.iapi.si`
-
-## Step 3: Send your first request
-
-### Python
-
-```python
-from openai import OpenAI
-
-client = OpenAI(
-    api_key="YOUR_API_KEY",
-    base_url="https://api.iapi.si",
-)
-
-response = client.chat.completions.create(
-    model="gpt-4o",
-    messages=[{"role": "user", "content": "Hello, what can you do?"}],
-)
-
-print(response.choices[0].message.content)
-```
-
-### cURL
+## Chat
 
 ```bash
-curl https://api.iapi.si/v1/chat/completions   -H "Content-Type: application/json"   -H "Authorization: Bearer YOUR_API_KEY"   -d '{
-    "model": "gpt-4o",
-    "messages": [{"role": "user", "content": "Hello world!"}]
-  }'
+curl "https://api.iapi.si/v1/chat/completions" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-6-sol", "messages": [{"role": "user", "content": "Explain how a rainbow forms in one sentence."}]}'
 ```
 
-## Integration Recommendations
+## Images
 
-- For new projects, start with the OpenAI compatible API first
-- For image editing, be sure to pay attention to `multipart/form-data` and the file field requirements
-- For the video task API, save `task_id` or `operation_name` first before querying
-- If debugging fails, first check the HTTP status code, `error.code`, and `error.message`
+```bash
+curl "https://api.iapi.si/v1/images/generations" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-image-2", "prompt": "A red boat glides across a misty lake at sunrise."}'
+```
 
-## Next Steps
+## Video
 
-- Online debugging: see `en/online-debug`
-- AI-generated calling code: see `en/ai-codegen`
-- Model groups and capabilities: see `en/models`
+```bash
+curl "https://api.iapi.si/v1/videos" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "sd-2-5", "prompt": "A red boat glides across a misty lake at sunrise.", "duration": 5}'
+```
+
+Save the returned `id` and use it to check progress. Download the video when the status is `completed`. If it is `failed`, check the error message.
+
+```bash
+TASK_ID='your_task_id'
+```
+
+```bash
+curl "https://api.iapi.si/v1/videos/$TASK_ID" \
+  -H "Authorization: Bearer $IAPI_API_KEY"
+```
+
+```bash
+curl "https://api.iapi.si/v1/videos/$TASK_ID/content" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -L -o video.mp4
+```
+
+[Available models](/en/models)

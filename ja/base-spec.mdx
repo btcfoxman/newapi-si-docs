@@ -1,11 +1,13 @@
 ---
+title: "IAPI API"
 ---
 
-﻿---
-title: "基本規範"
-description: "Base URL、タイムアウトと再試行の推奨事項"
----
+`https://api.iapi.si`
 
-- Base URL：`https://api.iapi.si`
-- 推奨タイムアウト：30 秒
-- `429/503` 指数バックオフを使用してリトライする
+```http
+Authorization: Bearer $IAPI_API_KEY
+```
+
+`GET /v1/models` で利用できるモデルを確認し、大文字と小文字を区別して ID をコピーします。
+
+429 の場合は `Retry-After` があればその時間だけ待ちます。タスク ID がある場合は再送前に進捗を確認します。

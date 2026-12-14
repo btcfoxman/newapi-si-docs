@@ -1,9 +1,21 @@
 ---
+title: "Claude Code"
 ---
 
-﻿---
-title: "Claude Code Integration"
-description: "Use API in Claude Code"
----
+Create a key in the [console](https://iapi.si/keys) and store it in `IAPI_API_KEY`.
 
-Endpoint example: `https://api.iapi.si/messages`.
+```bash
+export ANTHROPIC_BASE_URL=https://api.iapi.si
+export ANTHROPIC_AUTH_TOKEN="$IAPI_API_KEY"
+claude --model claude-sonnet-4-6
+```
+
+## POST /v1/messages
+
+```bash
+curl "https://api.iapi.si/v1/messages" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'anthropic-version: 2023-06-01' \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "claude-sonnet-4-6", "messages": [{"role": "user", "content": "Explain how a rainbow forms in one sentence."}], "max_tokens": 128}'
+```

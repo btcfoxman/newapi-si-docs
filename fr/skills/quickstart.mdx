@@ -1,32 +1,14 @@
 ---
-title: "Installation rapide"
-description: "Installez les skills IAPI, configurez la clé API et vérifiez que l’Agent peut accéder à IAPI."
+title: "Démarrage rapide"
 ---
 
-## Prérequis système
+Node.js 18+ · `newapi-image` · `newapi-video`
 
-- Node.js 18 ou version ultérieure
-- Clé IAPI API valide
-- Un outil prenant en charge Agent Skills
-
-## Installer les Skills
+Créez une clé dans la [console](https://iapi.si/keys) et enregistrez-la dans `IAPI_API_KEY`.
 
 ```bash
 npx skills add https://docs.iapi.si
+export NEWAPI_API_KEY="$IAPI_API_KEY"
 ```
 
-## Configurer les variables d’environnement
-
-```bash
-export NEWAPI_BASE_URL="https://api.iapi.si"
-export NEWAPI_API_KEY="YOUR_API_KEY"
-```
-
-PowerShell：
-
-```powershell
-$env:NEWAPI_BASE_URL="https://api.iapi.si"
-$env:NEWAPI_API_KEY="YOUR_API_KEY"
-```
-
-N’inscrivez pas la vraie clé API dans le dépôt, les fichiers Skill ou les réponses de chat. Une fois la configuration terminée, demandez à l’Agent d’exécuter la commande `models` de n’importe quel Skill pour vérifier.
+Lisez la clé côté serveur. En cas de fuite, révoquez-la et remplacez-la immédiatement.

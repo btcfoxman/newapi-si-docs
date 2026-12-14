@@ -1,29 +1,21 @@
 ---
-title: "IAPI Video"
-description: "Create and query Sora-compatible and Seedance-compatible video generation tasks with IAPI."
+title: "Видео"
 ---
 
-`newapi-video` по умолчанию вызывает `https://api.iapi.si` и читает данные аутентификации из `NEWAPI_API_KEY`.
+Выберите пример модели на странице метода и укажите ключ. Проверьте параметры перед отправкой. Генерация расходует баланс.
 
-## Поддерживаемые команды
+`request.json`
 
-| Команда | API | Назначение |
-| --- | --- | --- |
-| `models` | `GET /v1/models` | Запрос доступных моделей |
-| `sora-create` | `POST /v1/videos` | Создать совместимую с Sora видеозадачу |
-| `sora-status` | `GET /v1/videos/{task_id}` | Запросить совместимую с Sora видеозадачу |
-| `sora-content` | `GET /v1/videos/{task_id}/content` | Скачать результат видео |
-| `seedance-create` | `POST /api/v3/contents/generations/tasks` | Создать видеозадачу Seedance |
-| `seedance-status` | `GET /api/v3/contents/generations/tasks/{task_id}` | Запросить видеозадачу Seedance |
-
-## Пример вызова
-
-```bash
-node scripts/newapi-video.mjs models
-node scripts/newapi-video.mjs sora-create --json video-request.json
-node scripts/newapi-video.mjs sora-status --id video_xxx
-node scripts/newapi-video.mjs seedance-create --json seedance-request.json
-node scripts/newapi-video.mjs seedance-status --id task_xxx
+```json
+{
+  "model": "sd-2-5",
+  "prompt": "На рассвете красная лодка скользит по озеру в тумане.",
+  "duration": 5
+}
 ```
 
-После создания задачи сохраните возвращённый ID задачи, затем используйте соответствующую команду запроса, чтобы получить статус. Для длительных задач не оставляйте один запрос HTTP в ожидании.
+```bash
+node scripts/newapi-video.mjs sora-create --json request.json
+```
+
+Сохраните `id` для проверки статуса. При `completed` скачайте видео. При `failed` проверьте сообщение об ошибке.

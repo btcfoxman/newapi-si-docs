@@ -1,28 +1,20 @@
 ---
-title: "IAPI Image"
-description: "Generate and edit images with IAPI, including asynchronous Responses API image tasks."
+title: "Изображения"
 ---
 
-`newapi-image` по умолчанию вызывает `https://api.iapi.si` и читает данные аутентификации из `NEWAPI_API_KEY`.
+Выберите пример модели на странице метода и укажите ключ. Проверьте параметры перед отправкой. Генерация расходует баланс.
 
-## Поддерживаемые команды
+`request.json`
 
-| Команда | API | Назначение |
-| --- | --- | --- |
-| `models` | `GET /v1/models` | Запрос доступных моделей |
-| `generate` | `POST /v1/images/generations` | Генерация изображений |
-| `edit` | `POST /v1/images/edits` | Редактирование изображений |
-| `responses-create` | `POST /v1/responses` | Создание асинхронной задачи на изображение |
-| `responses-get` | `GET /v1/responses/{response_id}` | Запрос асинхронной задачи на изображение |
-
-## Пример вызова
-
-```bash
-node scripts/newapi-image.mjs models
-node scripts/newapi-image.mjs generate --json image-request.json
-node scripts/newapi-image.mjs edit --json edit-request.json
-node scripts/newapi-image.mjs responses-create --json responses-request.json
-node scripts/newapi-image.mjs responses-get --id resp_xxx
+```json
+{
+  "model": "gpt-image-2",
+  "prompt": "На рассвете красная лодка скользит по озеру в тумане."
+}
 ```
 
-После создания задачи сохраните возвращённый ID задачи, затем используйте соответствующую команду запроса, чтобы получить статус. Для длительных задач не оставляйте один запрос HTTP в ожидании.
+```bash
+node scripts/newapi-image.mjs generate --json request.json
+```
+
+[Доступные модели](/ru/models)

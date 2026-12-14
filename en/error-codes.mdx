@@ -9,3 +9,5 @@ description: "Common Errors and Troubleshooting"
 | 401 | Authentication failed |
 | 429 | Rate limit exceeded |
 | 500 | Internal server error |
+
+On HTTP 429, wait for the interval in `Retry-After` when present. If you already have a task ID, check its status before resubmitting.

@@ -1,28 +1,20 @@
 ---
-title: "IAPI Image"
-description: "Generate and edit images with IAPI, including asynchronous Responses API image tasks."
+title: "画像"
 ---
 
-`newapi-image` は既定で `https://api.iapi.si` を呼び出し、`NEWAPI_API_KEY` から認証情報を読み取ります。
+API ページでモデルの例を選び、キーを入力します。生成は有料なので送信前に設定を確認してください。
 
-## サポートされているコマンド
+`request.json`
 
-| コマンド | API | 用途 |
-| --- | --- | --- |
-| `models` | `GET /v1/models` | 利用可能なモデルを照会 |
-| `generate` | `POST /v1/images/generations` | 画像を生成 |
-| `edit` | `POST /v1/images/edits` | 画像を編集 |
-| `responses-create` | `POST /v1/responses` | 非同期画像タスクを作成 |
-| `responses-get` | `GET /v1/responses/{response_id}` | 非同期画像タスクを照会 |
-
-## 呼び出し例
-
-```bash
-node scripts/newapi-image.mjs models
-node scripts/newapi-image.mjs generate --json image-request.json
-node scripts/newapi-image.mjs edit --json edit-request.json
-node scripts/newapi-image.mjs responses-create --json responses-request.json
-node scripts/newapi-image.mjs responses-get --id resp_xxx
+```json
+{
+  "model": "gpt-image-2",
+  "prompt": "朝もやの湖を赤い小舟が静かに進む。"
+}
 ```
 
-タスクを作成したら、返されたタスク ID を保存し、対応する照会コマンドで状態を取得します。長時間かかるタスクでは、単一の HTTP リクエストを待ち続けないでください。
+```bash
+node scripts/newapi-image.mjs generate --json request.json
+```
+
+[利用可能なモデル](/ja/models)

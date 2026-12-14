@@ -1,23 +1,68 @@
 ---
-title: "AIによる呼び出しコードの生成"
-description: "このページでは、ドキュメントページの「ページをコピー」を直接使用して、AIに実行可能な呼び出しコードを生成させる方法について説明します。"
+title: "リクエスト例"
 ---
 
-## 推奨される方法
+[利用可能なモデル](/ja/models)
 
-1. 対象のエンドポイントページを開き、「ページをコピー」を直接クリックします。
-2. コピーしたページ内容をすべてAIに送信します。
-3. 使用する言語、ビジネスパラメータ、およびレスポンスの処理方法をAIに伝えます。
-4. 完全なリクエストコード、エラーハンドリング、および（エンドポイントにタスク照会が含まれる場合は）非同期タスク照会ロジックを出力するようAIに依頼します。
-5. ドキュメントページまたはテストページに戻り、フィールド名、パス、認証方式が一致しているかを確認します。
+## OpenAI
 
-## プロンプトのヒント
+```bash
+curl "https://api.iapi.si/v1/chat/completions" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-6-sol", "messages": [{"role": "user", "content": "虹ができる仕組みを一文で説明してください。"}]}'
+```
 
-> 以下の内容は、API のドキュメントページから直接コピーしたページ全体の内容です。
-> これらの内容に基づいて、実行可能な呼び出しコードを生成してください。
-> 要件:
-> 1. Bearer Token 認証を使用する
-> 2. Base URL の使用 https://api.iapi.si
-> 3. 完全なリクエストボディとエラーハンドリングを保持する
-> 4. 置き換える必要がある model、API Key、業務パラメータをコメントで明示します
-> 5. これが長時間実行タスクのインターフェースである場合は、あわせてタスク照会の例も生成してください
+## Anthropic Messages
+
+```bash
+curl "https://api.iapi.si/v1/messages" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'anthropic-version: 2023-06-01' \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "claude-sonnet-4-6", "messages": [{"role": "user", "content": "虹ができる仕組みを一文で説明してください。"}], "max_tokens": 128}'
+```
+
+## 画像を編集
+
+```bash
+curl "https://api.iapi.si/v1/images/edits" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-image-2", "prompt": "空を夕焼けの暖かい色に変えてください。", "image": "https://docs.iapi.si/public/assets/logo.webp"}'
+```
+
+## Responses
+
+```bash
+curl "https://api.iapi.si/v1/responses" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-image-2", "input": "朝もやの湖を赤い小舟が静かに進む。", "tools": [{"type": "image_generation"}], "stream": false}'
+```
+
+## 動画
+
+```bash
+curl "https://api.iapi.si/v1/videos" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "sd-2-5", "prompt": "朝もやの湖を赤い小舟が静かに進む。", "duration": 5}'
+```
+
+返された `id` で進捗を確認します。`completed` なら動画をダウンロードし、`failed` ならエラーを確認します。
+
+```bash
+TASK_ID='your_task_id'
+```
+
+```bash
+curl "https://api.iapi.si/v1/videos/$TASK_ID" \
+  -H "Authorization: Bearer $IAPI_API_KEY"
+```
+
+```bash
+curl "https://api.iapi.si/v1/videos/$TASK_ID/content" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -L -o video.mp4
+```

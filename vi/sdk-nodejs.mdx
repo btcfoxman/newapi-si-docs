@@ -1,12 +1,21 @@
 ---
+title: "Node.js"
 ---
 
-﻿---
-title: "Ví dụ SDK (Node.js)"
-description: "OpenAI Node SDK"
----
+Tạo khóa trong [bảng điều khiển](https://iapi.si/keys) và lưu vào biến `IAPI_API_KEY`.
 
 ```javascript
-import OpenAI from "openai";
-const client = new OpenAI({ apiKey: process.env.API_KEY, baseURL: "https://api.iapi.si" });
+import OpenAI from "openai"
+
+const client = new OpenAI({
+  apiKey: process.env.IAPI_API_KEY,
+  baseURL: "https://api.iapi.si/v1",
+})
+const result = await client.chat.completions.create({
+  model: "gpt-6-sol",
+  messages: [{role: "user", content: "Giải thích trong một câu cách cầu vồng hình thành."}],
+})
+console.log(result.choices[0].message.content)
 ```
+
+[Mô hình khả dụng](/vi/models)

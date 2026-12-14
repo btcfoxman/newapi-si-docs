@@ -1,29 +1,14 @@
 ---
-title: "Skills"
-description: "Cài đặt khả năng tạo hình ảnh, video và âm nhạc của IAPI vào công cụ Agent."
+title: "IAPI Skills"
 ---
 
-IAPI Skills cung cấp quy trình làm việc tạo phương tiện ổn định cho các Agent như Codex, Claude Code.
+Node.js 18+ · `newapi-image` · `newapi-video`
 
-## Skills khả dụng
-
-| Skill | Năng lực |
-| --- | --- |
-| `newapi-image` | Tạo ảnh, chỉnh sửa ảnh, truy vấn tác vụ ảnh bất đồng bộ |
-| `newapi-video` | Tạo, truy vấn và lấy kết quả tác vụ video Sora và Seedance |
-| `newapi-music` | Tạo tác vụ âm nhạc và truy vấn theo ID |
-
-## Cài đặt
+Tạo khóa trong [bảng điều khiển](https://iapi.si/keys) và lưu vào biến `IAPI_API_KEY`.
 
 ```bash
 npx skills add https://docs.iapi.si
+export NEWAPI_API_KEY="$IAPI_API_KEY"
 ```
 
-Sau khi cài đặt xong, cấu hình `NEWAPI_API_KEY`, rồi thực hiện tác vụ theo hướng dẫn của Skill tương ứng.
-
-## Cách hoạt động
-
-- Mô hình truy vấn thông qua `/v1/models` trong thời gian chạy.
-- Tác vụ video, âm nhạc và ảnh bất đồng bộ áp dụng cách tách riêng giữa tạo và truy vấn.
-- Yêu cầu phức tạp được truyền vào qua tệp JSON.
-- Skills sẽ không xuất API Key, base64 đầy đủ hoặc nội dung nhị phân của media.
+Đọc khóa trên máy chủ. Nếu khóa bị lộ, hãy thu hồi và thay ngay.

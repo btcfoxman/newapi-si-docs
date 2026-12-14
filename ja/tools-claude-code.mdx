@@ -1,9 +1,21 @@
 ---
+title: "Claude Code"
 ---
 
-﻿---
-title: "Claude Code 連携"
-description: "Claude Code で出海営 API を使用する"
----
+[コンソール](https://iapi.si/keys)でキーを作成し、環境変数 `IAPI_API_KEY` に保存します。
 
-エンドポイントの例：`https://api.iapi.si/messages`。
+```bash
+export ANTHROPIC_BASE_URL=https://api.iapi.si
+export ANTHROPIC_AUTH_TOKEN="$IAPI_API_KEY"
+claude --model claude-sonnet-4-6
+```
+
+## POST /v1/messages
+
+```bash
+curl "https://api.iapi.si/v1/messages" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'anthropic-version: 2023-06-01' \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "claude-sonnet-4-6", "messages": [{"role": "user", "content": "虹ができる仕組みを一文で説明してください。"}], "max_tokens": 128}'
+```

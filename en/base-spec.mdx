@@ -1,11 +1,13 @@
 ---
+title: "IAPI API"
 ---
 
-﻿---
-title: "Basic Guidelines"
-description: "Base URL, timeout, and retry recommendations"
----
+`https://api.iapi.si`
 
-- Base URL：`https://api.iapi.si`
-- Recommended timeout: 30 seconds
-- `429/503` retry with exponential backoff
+```http
+Authorization: Bearer $IAPI_API_KEY
+```
+
+Use `GET /v1/models` to check access for your key. Copy the full model ID, including its capitalization.
+
+On HTTP 429, wait for the interval in `Retry-After` when present. If you already have a task ID, check its status before resubmitting.

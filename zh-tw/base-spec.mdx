@@ -1,11 +1,13 @@
 ---
+title: "IAPI API"
 ---
 
-﻿---
-title: "基礎規範"
-description: "Base URL、逾時與重試建議"
----
+`https://api.iapi.si`
 
-- Base URL：`https://api.iapi.si`
-- 建議逾時：30 秒
-- `429/503` 使用指數型退避重試
+```http
+Authorization: Bearer $IAPI_API_KEY
+```
+
+先用 `GET /v1/models` 查詢金鑰可用的模型。請保留模型 ID 的大小寫。
+
+收到 429 時依 `Retry-After` 等待。已有任務 ID 時，請先查詢進度以免重複送出。

@@ -1,12 +1,19 @@
 ---
+title: "Python"
 ---
 
-﻿---
-title: "Ví dụ SDK (Python)"
-description: "OpenAI Python SDK"
----
+Tạo khóa trong [bảng điều khiển](https://iapi.si/keys) và lưu vào biến `IAPI_API_KEY`.
 
 ```python
+import os
 from openai import OpenAI
-client = OpenAI(api_key="YOUR_API_KEY", base_url="https://api.iapi.si")
+
+client = OpenAI(api_key=os.environ["IAPI_API_KEY"], base_url="https://api.iapi.si/v1")
+result = client.chat.completions.create(
+    model="gpt-6-sol",
+    messages=[{"role": "user", "content": "Giải thích trong một câu cách cầu vồng hình thành."}],
+)
+print(result.choices[0].message.content)
 ```
+
+[Mô hình khả dụng](/vi/models)

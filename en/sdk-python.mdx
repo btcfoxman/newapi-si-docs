@@ -1,12 +1,19 @@
 ---
+title: "Python"
 ---
 
-﻿---
-title: "SDK Example (Python)"
-description: "OpenAI Python SDK"
----
+Create a key in the [console](https://iapi.si/keys) and store it in `IAPI_API_KEY`.
 
 ```python
+import os
 from openai import OpenAI
-client = OpenAI(api_key="YOUR_API_KEY", base_url="https://api.iapi.si")
+
+client = OpenAI(api_key=os.environ["IAPI_API_KEY"], base_url="https://api.iapi.si/v1")
+result = client.chat.completions.create(
+    model="gpt-6-sol",
+    messages=[{"role": "user", "content": "Explain how a rainbow forms in one sentence."}],
+)
+print(result.choices[0].message.content)
 ```
+
+[Available models](/en/models)

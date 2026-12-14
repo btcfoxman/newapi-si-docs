@@ -1,26 +1,58 @@
 ---
-title: "快速上手"
-description: "本頁面面向 API 參考區使用者，目標是盡快發出第一條可驗證請求。"
+title: "快速開始"
 ---
 
-## 必備資訊
+在[控制台](https://iapi.si/keys)建立金鑰並存入環境變數 `IAPI_API_KEY`。
 
-- Base URL：`https://api.iapi.si`
-- 鑑權標頭：`Authorization: Bearer YOUR_API_KEY`
-- 推薦起點：`POST /v1/chat/completions`
-
-## 最小請求範例
+先用 `GET /v1/models` 查詢金鑰可用的模型。請保留模型 ID 的大小寫。
 
 ```bash
-curl https://api.iapi.si/v1/chat/completions   -H "Content-Type: application/json"   -H "Authorization: Bearer YOUR_API_KEY"   -d '{
-    "model": "gpt-4o",
-    "messages": [{"role": "user", "content": "hello"}]
-  }'
+curl "https://api.iapi.si/v1/models" \
+  -H "Authorization: Bearer $IAPI_API_KEY"
 ```
 
-## 進入其他介面前的檢查項
+## 對話
 
-- 是否替換了正確的 Base URL
-- 是否帶上了 Bearer Token
-- 是否使用了介面頁面要求的請求格式
-- 是否儲存了影片任務查詢所需的 `task_id` 或 `operation_name`
+```bash
+curl "https://api.iapi.si/v1/chat/completions" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-6-sol", "messages": [{"role": "user", "content": "用一句話解釋彩虹的成因。"}]}'
+```
+
+## 圖片
+
+```bash
+curl "https://api.iapi.si/v1/images/generations" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-image-2", "prompt": "晨霧中的湖面，一艘紅色小船緩緩駛過。"}'
+```
+
+## 影片
+
+```bash
+curl "https://api.iapi.si/v1/videos" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "sd-2-5", "prompt": "晨霧中的湖面，一艘紅色小船緩緩駛過。", "duration": 5}'
+```
+
+保留回傳的 `id` 以查詢進度。狀態為 `completed` 時下載影片，`failed` 時查看錯誤訊息。
+
+```bash
+TASK_ID='your_task_id'
+```
+
+```bash
+curl "https://api.iapi.si/v1/videos/$TASK_ID" \
+  -H "Authorization: Bearer $IAPI_API_KEY"
+```
+
+```bash
+curl "https://api.iapi.si/v1/videos/$TASK_ID/content" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -L -o video.mp4
+```
+
+[可用模型](/zh-tw/models)

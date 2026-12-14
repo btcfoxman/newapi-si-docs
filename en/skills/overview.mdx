@@ -1,29 +1,14 @@
 ---
-title: "Skills"
-description: "Install IAPI's image, video, and music generation capabilities into Agent tools."
+title: "IAPI Skills"
 ---
 
-IAPI Skills provides stable media generation workflows for agents such as Codex and Claude Code.
+Node.js 18+ · `newapi-image` · `newapi-video`
 
-## Available Skills
-
-| Skill | Capabilities |
-| --- | --- |
-| `newapi-image` | Image generation, image editing, asynchronous image task queries |
-| `newapi-video` | Sora and Seedance video task creation, querying, and result retrieval |
-| `newapi-music` | Music task creation and query by ID |
-
-## Installation
+Create a key in the [console](https://iapi.si/keys) and store it in `IAPI_API_KEY`.
 
 ```bash
 npx skills add https://docs.iapi.si
+export NEWAPI_API_KEY="$IAPI_API_KEY"
 ```
 
-After installation, configure `NEWAPI_API_KEY`, then follow the instructions for the corresponding Skill to run tasks.
-
-## How It Works
-
-- The model performs queries through `/v1/models` at runtime.
-- Video, music, and asynchronous image tasks use separate creation and query steps.
-- Complex requests are passed in via JSON files.
-- Skills do not output API keys, full base64, or media binary content.
+Read the key on the server. Revoke and replace it immediately if exposed.

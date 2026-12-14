@@ -1,32 +1,14 @@
 ---
-title: "Cài đặt nhanh"
-description: "Cài đặt IAPI Skills, cấu hình API Key và xác minh Agent có thể truy cập IAPI."
+title: "Bắt đầu nhanh"
 ---
 
-## Yêu cầu môi trường
+Node.js 18+ · `newapi-image` · `newapi-video`
 
-- Node.js 18 hoặc phiên bản cao hơn
-- IAPI API Key hợp lệ
-- Công cụ hỗ trợ Agent Skills
-
-## Cài đặt Skills
+Tạo khóa trong [bảng điều khiển](https://iapi.si/keys) và lưu vào biến `IAPI_API_KEY`.
 
 ```bash
 npx skills add https://docs.iapi.si
+export NEWAPI_API_KEY="$IAPI_API_KEY"
 ```
 
-## Cấu hình biến môi trường
-
-```bash
-export NEWAPI_BASE_URL="https://api.iapi.si"
-export NEWAPI_API_KEY="YOUR_API_KEY"
-```
-
-PowerShell：
-
-```powershell
-$env:NEWAPI_BASE_URL="https://api.iapi.si"
-$env:NEWAPI_API_KEY="YOUR_API_KEY"
-```
-
-Không đưa API Key thật vào kho lưu trữ, tệp Skill hoặc phản hồi chat. Sau khi cấu hình, hãy để Agent chạy lệnh `models` của bất kỳ Skill nào để xác minh.
+Đọc khóa trên máy chủ. Nếu khóa bị lộ, hãy thu hồi và thay ngay.

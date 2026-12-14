@@ -1,23 +1,68 @@
 ---
-title: "Mã gọi API do AI tạo"
-description: "Trang này hướng dẫn cách sử dụng trực tiếp tính năng \"Sao chép trang\" trên trang tài liệu để AI tạo mã gọi (calling code) có thể chạy được."
+title: "Yêu cầu mẫu"
 ---
 
-## Cách làm khuyến nghị
+[Mô hình khả dụng](/vi/models)
 
-1. Mở trang API mục tiêu, nhấn trực tiếp vào "Sao chép trang"
-2. Gửi toàn bộ nội dung trang đã sao chép cho AI
-3. Cho AI biết ngôn ngữ bạn muốn sử dụng, các tham số nghiệp vụ và cách xử lý kết quả trả về
-4. Yêu cầu AI xuất mã yêu cầu hoàn chỉnh, xử lý lỗi và logic truy vấn tác vụ bất đồng bộ (nếu API có liên quan đến truy vấn tác vụ)
-5. Quay lại trang tài liệu hoặc trang kiểm thử để đối chiếu xem tên trường, đường dẫn và phương thức xác thực có khớp hay không
+## OpenAI
 
-## Gợi ý Prompt
+```bash
+curl "https://api.iapi.si/v1/chat/completions" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-6-sol", "messages": [{"role": "user", "content": "Giải thích trong một câu cách cầu vồng hình thành."}]}'
+```
 
-> Nội dung sau đây là toàn bộ nội dung trang mà tôi đã sao chép trực tiếp từ trang tài liệu API.
-> Vui lòng tạo mã gọi có thể chạy được dựa trên những nội dung này.
-> Yêu cầu:
-> 1. Sử dụng Bearer Token để xác thực
-> 2. Base URL sử dụng https://api.iapi.si
-> 3. Giữ nguyên đầy đủ phần thân yêu cầu và xử lý lỗi
-> 4. Dùng chú thích để đánh dấu model, API Key và các tham số nghiệp vụ cần thay thế
-> 5. Nếu đây là API tác vụ dài, vui lòng đồng thời tạo ví dụ truy vấn tác vụ
+## Anthropic Messages
+
+```bash
+curl "https://api.iapi.si/v1/messages" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'anthropic-version: 2023-06-01' \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "claude-sonnet-4-6", "messages": [{"role": "user", "content": "Giải thích trong một câu cách cầu vồng hình thành."}], "max_tokens": 128}'
+```
+
+## Chỉnh sửa ảnh
+
+```bash
+curl "https://api.iapi.si/v1/images/edits" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-image-2", "prompt": "Đổi màu bầu trời sang tông ấm của hoàng hôn.", "image": "https://docs.iapi.si/public/assets/logo.webp"}'
+```
+
+## Responses
+
+```bash
+curl "https://api.iapi.si/v1/responses" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-image-2", "input": "Một chiếc thuyền đỏ lướt trên mặt hồ mờ sương lúc bình minh.", "tools": [{"type": "image_generation"}], "stream": false}'
+```
+
+## Video
+
+```bash
+curl "https://api.iapi.si/v1/videos" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "sd-2-5", "prompt": "Một chiếc thuyền đỏ lướt trên mặt hồ mờ sương lúc bình minh.", "duration": 5}'
+```
+
+Lưu `id` để kiểm tra tiến độ. Tải video khi trạng thái là `completed`. Nếu là `failed`, hãy xem thông báo lỗi.
+
+```bash
+TASK_ID='your_task_id'
+```
+
+```bash
+curl "https://api.iapi.si/v1/videos/$TASK_ID" \
+  -H "Authorization: Bearer $IAPI_API_KEY"
+```
+
+```bash
+curl "https://api.iapi.si/v1/videos/$TASK_ID/content" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -L -o video.mp4
+```

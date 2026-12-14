@@ -1,11 +1,13 @@
 ---
+title: "IAPI API"
 ---
 
-﻿---
-title: "Normes de base"
-description: "Base URL, conseils sur les délais d'attente et les tentatives"
----
+`https://api.iapi.si`
 
-- Base URL：`https://api.iapi.si`
-- Délai d'expiration suggéré : 30 secondes
-- `429/503` utilise un mécanisme de nouvelle tentative avec recul exponentiel
+```http
+Authorization: Bearer $IAPI_API_KEY
+```
+
+Vérifiez vos accès avec `GET /v1/models`. Copiez l’identifiant complet en respectant la casse.
+
+En cas de 429, respectez `Retry-After` si présent. Si vous avez un ID de tâche, vérifiez son état avant de réessayer.

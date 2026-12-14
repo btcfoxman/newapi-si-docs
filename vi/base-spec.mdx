@@ -1,11 +1,13 @@
 ---
+title: "IAPI API"
 ---
 
-﻿---
-title: "Quy chuẩn cơ bản"
-description: "Base URL、Khuyến nghị về timeout và retry"
----
+`https://api.iapi.si`
 
-- Base URL：`https://api.iapi.si`
-- Thời gian chờ (timeout) khuyến nghị: 30 giây
-- `429/503` Sử dụng thử lại với cơ chế lũy thừa (exponential backoff)
+```http
+Authorization: Bearer $IAPI_API_KEY
+```
+
+Dùng `GET /v1/models` để kiểm tra quyền truy cập. Sao chép đầy đủ ID mô hình, giữ nguyên chữ hoa và chữ thường.
+
+Khi gặp 429, đợi theo `Retry-After` nếu có. Nếu đã có ID tác vụ, hãy kiểm tra trạng thái trước khi gửi lại.

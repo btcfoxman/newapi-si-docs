@@ -1,26 +1,58 @@
 ---
 title: "クイックスタート"
-description: "このページは API リファレンスセクションの利用者向けで、最初の検証可能なリクエストをできるだけ早く送信することを目的としています。"
 ---
 
-## 必須情報
+[コンソール](https://iapi.si/keys)でキーを作成し、環境変数 `IAPI_API_KEY` に保存します。
 
-- Base URL：`https://api.iapi.si`
-- 認証ヘッダー：`Authorization: Bearer YOUR_API_KEY`
-- 推奨される開始点：`POST /v1/chat/completions`
-
-## 最小リクエスト例
+`GET /v1/models` で利用できるモデルを確認し、大文字と小文字を区別して ID をコピーします。
 
 ```bash
-curl https://api.iapi.si/v1/chat/completions   -H "Content-Type: application/json"   -H "Authorization: Bearer YOUR_API_KEY"   -d '{
-    "model": "gpt-4o",
-    "messages": [{"role": "user", "content": "hello"}]
-  }'
+curl "https://api.iapi.si/v1/models" \
+  -H "Authorization: Bearer $IAPI_API_KEY"
 ```
 
-## 他のAPIを呼び出す前のチェック項目
+## チャット
 
-- 正しい Base URL に置き換えられていますか
-- Bearer Token が含まれているか
-- APIページで要求されているリクエスト形式を使用しているか
-- 動画タスクのクエリに必要な `task_id` または `operation_name` を保存しているか
+```bash
+curl "https://api.iapi.si/v1/chat/completions" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-6-sol", "messages": [{"role": "user", "content": "虹ができる仕組みを一文で説明してください。"}]}'
+```
+
+## 画像
+
+```bash
+curl "https://api.iapi.si/v1/images/generations" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-image-2", "prompt": "朝もやの湖を赤い小舟が静かに進む。"}'
+```
+
+## 動画
+
+```bash
+curl "https://api.iapi.si/v1/videos" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "sd-2-5", "prompt": "朝もやの湖を赤い小舟が静かに進む。", "duration": 5}'
+```
+
+返された `id` で進捗を確認します。`completed` なら動画をダウンロードし、`failed` ならエラーを確認します。
+
+```bash
+TASK_ID='your_task_id'
+```
+
+```bash
+curl "https://api.iapi.si/v1/videos/$TASK_ID" \
+  -H "Authorization: Bearer $IAPI_API_KEY"
+```
+
+```bash
+curl "https://api.iapi.si/v1/videos/$TASK_ID/content" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -L -o video.mp4
+```
+
+[利用可能なモデル](/ja/models)

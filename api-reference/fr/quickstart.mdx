@@ -1,26 +1,58 @@
 ---
 title: "Démarrage rapide"
-description: "Cette page s’adresse aux utilisateurs de la section de référence API, avec pour objectif d’émettre le plus rapidement possible la première requête vérifiable."
 ---
 
-## Informations essentielles
+Créez une clé dans la [console](https://iapi.si/keys) et enregistrez-la dans `IAPI_API_KEY`.
 
-- Base URL：`https://api.iapi.si`
-- En-tête d'authentification : `Authorization: Bearer YOUR_API_KEY`
-- Point de départ recommandé : `POST /v1/chat/completions`
-
-## Exemple de requête minimale
+Vérifiez vos accès avec `GET /v1/models`. Copiez l’identifiant complet en respectant la casse.
 
 ```bash
-curl https://api.iapi.si/v1/chat/completions   -H "Content-Type: application/json"   -H "Authorization: Bearer YOUR_API_KEY"   -d '{
-    "model": "gpt-4o",
-    "messages": [{"role": "user", "content": "hello"}]
-  }'
+curl "https://api.iapi.si/v1/models" \
+  -H "Authorization: Bearer $IAPI_API_KEY"
 ```
 
-## Éléments à vérifier avant d'accéder à d'autres interfaces
+## Conversation
 
-- A-t-on remplacé correctement le Base URL
-- Avez-vous inclus le Bearer Token ?
-- Utilisez-vous le format de requête requis par la page de l'interface ?
-- Avez-vous enregistré le `task_id` ou le `operation_name` nécessaire à la requête de tâche vidéo ?
+```bash
+curl "https://api.iapi.si/v1/chat/completions" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-6-sol", "messages": [{"role": "user", "content": "Explique en une phrase comment se forme un arc-en-ciel."}]}'
+```
+
+## Images
+
+```bash
+curl "https://api.iapi.si/v1/images/generations" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-image-2", "prompt": "Une barque rouge glisse sur un lac brumeux à l’aube."}'
+```
+
+## Vidéo
+
+```bash
+curl "https://api.iapi.si/v1/videos" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "sd-2-5", "prompt": "Une barque rouge glisse sur un lac brumeux à l’aube.", "duration": 5}'
+```
+
+Conservez l’`id` pour suivre la tâche. Téléchargez la vidéo au statut `completed`. Si le statut est `failed`, consultez le message d’erreur.
+
+```bash
+TASK_ID='your_task_id'
+```
+
+```bash
+curl "https://api.iapi.si/v1/videos/$TASK_ID" \
+  -H "Authorization: Bearer $IAPI_API_KEY"
+```
+
+```bash
+curl "https://api.iapi.si/v1/videos/$TASK_ID/content" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -L -o video.mp4
+```
+
+[Modèles disponibles](/fr/models)

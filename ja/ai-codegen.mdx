@@ -1,29 +1,68 @@
 ---
-title: "AIによる呼び出しコードの生成"
-description: "APIエンドポイント、リクエストボディ、レスポンス構造を手作業で解析する必要はありません。ドキュメントページで「ページをコピー」を使用し、ページ全体の内容をAIに送信するだけで完了します。"
+title: "リクエスト例"
 ---
 
-## 推奨フロー
+[利用可能なモデル](/ja/models)
 
-1. 対象の API ページを開き、ページ右上またはコンテキスト操作内の「ページをコピー」をクリックします。
-2. コピーしたページ内容をそのまま GPT、Claude、またはその他のコード生成モデルに送信します。
-3. ターゲット言語、ビジネスパラメータ、および必要なレスポンス処理方法を追記するだけで済みます。API パス、リクエストボディ、レスポンス構造を手動で整理する必要はありません。
-4. 生成したコードをローカルプロジェクトに戻したら、再度ドキュメントページに戻って Base URL、認証方式、必須フィールドを確認します。
+## OpenAI
 
-## プロンプトのヒント
+```bash
+curl "https://api.iapi.si/v1/chat/completions" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-6-sol", "messages": [{"role": "user", "content": "虹ができる仕組みを一文で説明してください。"}]}'
+```
 
-> 以下の内容は、API のドキュメントページから直接コピーしたページ全体の内容です。
-> これらの内容に基づいて、Python/Node.js/Go の呼び出しコードを生成してください。
-> 要件:
-> 1. Bearer Token 認証を使用する
-> 2. Base URL の使用 https://api.iapi.si
-> 3. 完全なリクエストボディとエラーハンドリングを保持する
-> 4. 置き換える必要がある model、API Key、業務パラメータをコメントで明示します
-> 5. このインターフェースが非同期タスク用のインターフェースである場合は、タスク結果を照会するサンプルを追加する
+## Anthropic Messages
 
-## デプロイ前のチェック
+```bash
+curl "https://api.iapi.si/v1/messages" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'anthropic-version: 2023-06-01' \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "claude-sonnet-4-6", "messages": [{"role": "user", "content": "虹ができる仕組みを一文で説明してください。"}], "max_tokens": 128}'
+```
 
-- 正しい Base URL を入力したか
-- 正しい API パスが使用されているか
-- `Authorization: Bearer YOUR_API_KEY` が含まれているか
-- ドキュメントの要件に従って必須フィールドが渡されているか
+## 画像を編集
+
+```bash
+curl "https://api.iapi.si/v1/images/edits" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-image-2", "prompt": "空を夕焼けの暖かい色に変えてください。", "image": "https://docs.iapi.si/public/assets/logo.webp"}'
+```
+
+## Responses
+
+```bash
+curl "https://api.iapi.si/v1/responses" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-image-2", "input": "朝もやの湖を赤い小舟が静かに進む。", "tools": [{"type": "image_generation"}], "stream": false}'
+```
+
+## 動画
+
+```bash
+curl "https://api.iapi.si/v1/videos" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "sd-2-5", "prompt": "朝もやの湖を赤い小舟が静かに進む。", "duration": 5}'
+```
+
+返された `id` で進捗を確認します。`completed` なら動画をダウンロードし、`failed` ならエラーを確認します。
+
+```bash
+TASK_ID='your_task_id'
+```
+
+```bash
+curl "https://api.iapi.si/v1/videos/$TASK_ID" \
+  -H "Authorization: Bearer $IAPI_API_KEY"
+```
+
+```bash
+curl "https://api.iapi.si/v1/videos/$TASK_ID/content" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -L -o video.mp4
+```

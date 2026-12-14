@@ -1,29 +1,68 @@
 ---
-title: "Générer le code d'appel par IA"
-description: "Plus besoin d'extraire manuellement les URL d'interface, les corps de requête ou les structures de réponse. Utilisez simplement « Copier la page » sur la documentation et envoyez l'intégralité du contenu à l'IA."
+title: "Exemple de requête"
 ---
 
-## Flux de travail recommandé
+[Modèles disponibles](/fr/models)
 
-1. Ouvrez la page de l'API cible et cliquez sur « Copier la page » en haut à droite ou dans les actions contextuelles.
-2. Envoyez le contenu complet de la page copiée directement à GPT, Claude ou tout autre modèle de génération de code.
-3. Précisez simplement votre langage cible, les paramètres métier et le traitement des réponses souhaité ; il n'est pas nécessaire de restructurer manuellement les chemins d'accès, le corps de la requête ou la structure de la réponse.
-4. Une fois le code généré remis dans le projet local, revenez sur la page de documentation pour vérifier Base URL, la méthode d’authentification et les champs obligatoires.
+## OpenAI
 
-## Conseils de prompt
+```bash
+curl "https://api.iapi.si/v1/chat/completions" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-6-sol", "messages": [{"role": "user", "content": "Explique en une phrase comment se forme un arc-en-ciel."}]}'
+```
 
-> Le contenu suivant est la page complète que j’ai copiée directement depuis la page de documentation de API.
-> Veuillez générer du code d’appel en Python/Node.js/Go à partir de ce contenu.
-> Exigences :
-> 1. Utiliser l’authentification Bearer Token
-> 2. Base URL utilise https://api.iapi.si
-> 3. Conserver le corps de requête complet et la gestion des erreurs
-> 4. Utilisez des commentaires pour indiquer le model à remplacer, la clé API et les paramètres métier
-> 5. Si cette interface est une interface de tâche asynchrone, ajouter un exemple de requête pour consulter le résultat de la tâche
+## Anthropic Messages
 
-## Vérification avant livraison
+```bash
+curl "https://api.iapi.si/v1/messages" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'anthropic-version: 2023-06-01' \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "claude-sonnet-4-6", "messages": [{"role": "user", "content": "Explique en une phrase comment se forme un arc-en-ciel."}], "max_tokens": 128}'
+```
 
-- Le bon Base URL a-t-il été renseigné ?
-- Le chemin de l'interface utilisé est-il correct ?
-- Le `Authorization: Bearer YOUR_API_KEY` est-il inclus ?
-- Les champs obligatoires ont-ils été transmis conformément à la documentation ?
+## Modifier une image
+
+```bash
+curl "https://api.iapi.si/v1/images/edits" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-image-2", "prompt": "Donne au ciel les tons chauds du coucher de soleil.", "image": "https://docs.iapi.si/public/assets/logo.webp"}'
+```
+
+## Responses
+
+```bash
+curl "https://api.iapi.si/v1/responses" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-image-2", "input": "Une barque rouge glisse sur un lac brumeux à l’aube.", "tools": [{"type": "image_generation"}], "stream": false}'
+```
+
+## Vidéo
+
+```bash
+curl "https://api.iapi.si/v1/videos" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "sd-2-5", "prompt": "Une barque rouge glisse sur un lac brumeux à l’aube.", "duration": 5}'
+```
+
+Conservez l’`id` pour suivre la tâche. Téléchargez la vidéo au statut `completed`. Si le statut est `failed`, consultez le message d’erreur.
+
+```bash
+TASK_ID='your_task_id'
+```
+
+```bash
+curl "https://api.iapi.si/v1/videos/$TASK_ID" \
+  -H "Authorization: Bearer $IAPI_API_KEY"
+```
+
+```bash
+curl "https://api.iapi.si/v1/videos/$TASK_ID/content" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -L -o video.mp4
+```
