@@ -19,195 +19,6 @@
   "navigation": {
     "languages": [
       {
-        "language": "cn",
-        "tabs": [
-          {
-            "tab": "API 参考",
-            "groups": [
-              {
-                "group": "概览",
-                "pages": [
-                  "api-reference/cn/conventions",
-                  "api-reference/cn/quickstart",
-                  "api-reference/cn/online-debug",
-                  "api-reference/cn/ai-codegen"
-                ]
-              },
-              {
-                "group": "OpenAI格式(Chat)",
-                "pages": [
-                  "api-reference/cn/openai格式chat/创建聊天对话"
-                ]
-              },
-              {
-                "group": "OpenAI格式(Responses)",
-                "pages": [
-                  "api-reference/cn/openai格式responses/创建响应",
-                  "api-reference/cn/openai格式responses/查询响应-openai-responses-api"
-                ]
-              },
-              {
-                "group": "图片生成Gemini格式",
-                "pages": [
-                  "api-reference/cn/图片生成gemini格式/gemini图片nano-banana"
-                ]
-              },
-              {
-                "group": "图片生成OpenAI DALL-E格式",
-                "pages": [
-                  "api-reference/cn/图片生成openai-dall-e格式/编辑图像",
-                  "api-reference/cn/图片生成openai-dall-e格式/生成图像"
-                ]
-              },
-              {
-                "group": "获取模型列表",
-                "pages": [
-                  "api-reference/cn/获取模型列表/获取模型列表",
-                  "api-reference/cn/获取模型列表/gemini格式获取"
-                ]
-              },
-              {
-                "group": "视频生成HappyHorse与Wan",
-                "pages": [
-                  "api-reference/cn/视频生成happyhorse与wan/创建视频happyhorse与wan",
-                  "api-reference/cn/视频生成happyhorse与wan/查询任务happyhorse与wan"
-                ]
-              },
-              {
-                "group": "视频生成Kling格式",
-                "pages": [
-                  "api-reference/cn/视频生成kling格式/kling图生视频",
-                  "api-reference/cn/视频生成kling格式/kling-全能参考",
-                  "api-reference/cn/视频生成kling格式/批量查询-kling-任务",
-                  "api-reference/cn/视频生成kling格式/kling文生视频"
-                ]
-              },
-              {
-                "group": "视频生成Omni与Veo格式",
-                "pages": [
-                  "api-reference/cn/视频生成omni与veo格式/创建视频（omni与veo格式）",
-                  "api-reference/cn/视频生成omni与veo格式/查询任务（omni与veo格式）"
-                ]
-              },
-              {
-                "group": "视频生成Seedance格式",
-                "pages": [
-                  "api-reference/cn/视频生成seedance格式/创建视频（seedance）",
-                  "api-reference/cn/视频生成seedance格式/查询任务（seedance）"
-                ]
-              },
-              {
-                "group": "视频生成Sora兼容格式",
-                "pages": [
-                  "api-reference/cn/视频生成sora兼容格式/创建视频",
-                  "api-reference/cn/视频生成sora兼容格式/获取视频任务状态",
-                  "api-reference/cn/视频生成sora兼容格式/获取视频内容"
-                ]
-              },
-              {
-                "group": "视频生成Vidu格式",
-                "pages": [
-                  "api-reference/cn/视频生成vidu格式/创建图生视频vidu",
-                  "api-reference/cn/视频生成vidu格式/创建参考生视频vidu",
-                  "api-reference/cn/视频生成vidu格式/创建首尾帧视频vidu",
-                  "api-reference/cn/视频生成vidu格式/查询任务vidu",
-                  "api-reference/cn/视频生成vidu格式/创建文生视频vidu"
-                ]
-              },
-              {
-                "group": "音乐生成任务格式",
-                "pages": [
-                  "api-reference/cn/音乐生成任务格式/按-id-查询音乐任务",
-                  "api-reference/cn/音乐生成任务格式/创建音乐或声音生成任务"
-                ]
-              }
-            ]
-          },
-          {
-            "tab": "Skills",
-            "groups": [
-              {
-                "group": "开始使用",
-                "pages": [
-                  "cn/skills/overview",
-                  "cn/skills/quickstart",
-                  "cn/skills/agent-install",
-                  "cn/skills/security"
-                ]
-              },
-              {
-                "group": "媒体 Skills",
-                "pages": [
-                  "cn/skills/image",
-                  "cn/skills/video",
-                  "cn/skills/music"
-                ]
-              }
-            ]
-          },
-          {
-            "tab": "开发文档",
-            "groups": [
-              {
-                "group": "快速开始",
-                "pages": [
-                  "cn/overview",
-                  "cn/quickstart",
-                  "cn/security"
-                ]
-              },
-              {
-                "group": "开发指南",
-                "pages": [
-                  "cn/base-spec",
-                  "cn/error-codes",
-                  "cn/models",
-                  "cn/multi-format"
-                ]
-              },
-              {
-                "group": "使用帮助",
-                "pages": [
-                  "cn/online-debug",
-                  "cn/ai-codegen"
-                ]
-              },
-              {
-                "group": "集成与工具",
-                "pages": [
-                  "cn/tools-cursor",
-                  "cn/tools-claude-code",
-                  "cn/tools-windsurf",
-                  "cn/sdk-python",
-                  "cn/sdk-nodejs",
-                  "cn/sdk-go"
-                ]
-              }
-            ]
-          }
-        ],
-        "navbar": {
-          "links": [
-            {
-              "label": "支持",
-              "href": "https://iapi.si/about"
-            },
-            {
-              "label": "价格",
-              "href": "https://iapi.si/pricing"
-            }
-          ],
-          "primary": {
-            "type": "button",
-            "label": "控制台",
-            "href": "https://iapi.si/dashboard/overview"
-          }
-        },
-        "footer": {
-          "socials": {}
-        }
-      },
-      {
         "language": "en",
         "tabs": [
           {
@@ -389,6 +200,195 @@
           "primary": {
             "type": "button",
             "label": "Console",
+            "href": "https://iapi.si/dashboard/overview"
+          }
+        },
+        "footer": {
+          "socials": {}
+        }
+      },
+      {
+        "language": "cn",
+        "tabs": [
+          {
+            "tab": "API 参考",
+            "groups": [
+              {
+                "group": "概览",
+                "pages": [
+                  "api-reference/cn/conventions",
+                  "api-reference/cn/quickstart",
+                  "api-reference/cn/online-debug",
+                  "api-reference/cn/ai-codegen"
+                ]
+              },
+              {
+                "group": "OpenAI格式(Chat)",
+                "pages": [
+                  "api-reference/cn/openai格式chat/创建聊天对话"
+                ]
+              },
+              {
+                "group": "OpenAI格式(Responses)",
+                "pages": [
+                  "api-reference/cn/openai格式responses/创建响应",
+                  "api-reference/cn/openai格式responses/查询响应-openai-responses-api"
+                ]
+              },
+              {
+                "group": "图片生成Gemini格式",
+                "pages": [
+                  "api-reference/cn/图片生成gemini格式/gemini图片nano-banana"
+                ]
+              },
+              {
+                "group": "图片生成OpenAI DALL-E格式",
+                "pages": [
+                  "api-reference/cn/图片生成openai-dall-e格式/编辑图像",
+                  "api-reference/cn/图片生成openai-dall-e格式/生成图像"
+                ]
+              },
+              {
+                "group": "获取模型列表",
+                "pages": [
+                  "api-reference/cn/获取模型列表/获取模型列表",
+                  "api-reference/cn/获取模型列表/gemini格式获取"
+                ]
+              },
+              {
+                "group": "视频生成HappyHorse与Wan",
+                "pages": [
+                  "api-reference/cn/视频生成happyhorse与wan/创建视频happyhorse与wan",
+                  "api-reference/cn/视频生成happyhorse与wan/查询任务happyhorse与wan"
+                ]
+              },
+              {
+                "group": "视频生成Kling格式",
+                "pages": [
+                  "api-reference/cn/视频生成kling格式/kling图生视频",
+                  "api-reference/cn/视频生成kling格式/kling-全能参考",
+                  "api-reference/cn/视频生成kling格式/批量查询-kling-任务",
+                  "api-reference/cn/视频生成kling格式/kling文生视频"
+                ]
+              },
+              {
+                "group": "视频生成Omni与Veo格式",
+                "pages": [
+                  "api-reference/cn/视频生成omni与veo格式/创建视频（omni与veo格式）",
+                  "api-reference/cn/视频生成omni与veo格式/查询任务（omni与veo格式）"
+                ]
+              },
+              {
+                "group": "视频生成Seedance格式",
+                "pages": [
+                  "api-reference/cn/视频生成seedance格式/创建视频（seedance）",
+                  "api-reference/cn/视频生成seedance格式/查询任务（seedance）"
+                ]
+              },
+              {
+                "group": "视频生成Sora兼容格式",
+                "pages": [
+                  "api-reference/cn/视频生成sora兼容格式/创建视频",
+                  "api-reference/cn/视频生成sora兼容格式/获取视频任务状态",
+                  "api-reference/cn/视频生成sora兼容格式/获取视频内容"
+                ]
+              },
+              {
+                "group": "视频生成Vidu格式",
+                "pages": [
+                  "api-reference/cn/视频生成vidu格式/创建图生视频vidu",
+                  "api-reference/cn/视频生成vidu格式/创建参考生视频vidu",
+                  "api-reference/cn/视频生成vidu格式/创建首尾帧视频vidu",
+                  "api-reference/cn/视频生成vidu格式/查询任务vidu",
+                  "api-reference/cn/视频生成vidu格式/创建文生视频vidu"
+                ]
+              },
+              {
+                "group": "音乐生成任务格式",
+                "pages": [
+                  "api-reference/cn/音乐生成任务格式/按-id-查询音乐任务",
+                  "api-reference/cn/音乐生成任务格式/创建音乐或声音生成任务"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Skills",
+            "groups": [
+              {
+                "group": "开始使用",
+                "pages": [
+                  "cn/skills/overview",
+                  "cn/skills/quickstart",
+                  "cn/skills/agent-install",
+                  "cn/skills/security"
+                ]
+              },
+              {
+                "group": "媒体 Skills",
+                "pages": [
+                  "cn/skills/image",
+                  "cn/skills/video",
+                  "cn/skills/music"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "开发文档",
+            "groups": [
+              {
+                "group": "快速开始",
+                "pages": [
+                  "cn/overview",
+                  "cn/quickstart",
+                  "cn/security"
+                ]
+              },
+              {
+                "group": "开发指南",
+                "pages": [
+                  "cn/base-spec",
+                  "cn/error-codes",
+                  "cn/models",
+                  "cn/multi-format"
+                ]
+              },
+              {
+                "group": "使用帮助",
+                "pages": [
+                  "cn/online-debug",
+                  "cn/ai-codegen"
+                ]
+              },
+              {
+                "group": "集成与工具",
+                "pages": [
+                  "cn/tools-cursor",
+                  "cn/tools-claude-code",
+                  "cn/tools-windsurf",
+                  "cn/sdk-python",
+                  "cn/sdk-nodejs",
+                  "cn/sdk-go"
+                ]
+              }
+            ]
+          }
+        ],
+        "navbar": {
+          "links": [
+            {
+              "label": "支持",
+              "href": "https://iapi.si/about"
+            },
+            {
+              "label": "价格",
+              "href": "https://iapi.si/pricing"
+            }
+          ],
+          "primary": {
+            "type": "button",
+            "label": "控制台",
             "href": "https://iapi.si/dashboard/overview"
           }
         },
