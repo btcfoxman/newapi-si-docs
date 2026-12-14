@@ -1,40 +1,19 @@
 ---
-title: "エンドポイント"
+title: "リクエスト形式"
 ---
 
-### [モデル一覧](/api-reference/ja/モデル一覧の取得/モデル一覧の取得)
+[利用可能なモデル](/ja/models)
 
-`/v1/models`
+## Chat Completions
 
-### [メッセージを送信](/api-reference/ja/openai形式chat/チャットセッションの作成)
+```bash
+curl "https://api.iapi.si/v1/chat/completions" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-6-sol", "messages": [{"role": "user", "content": "虹ができる仕組みを一文で説明してください。"}]}'
+```
 
-`/v1/chat/completions`
-
-### [画像を生成](/api-reference/ja/画像生成openai-dall-e形式/画像を生成（openai-dall-e互換）)
-
-`/v1/images/generations`
-
-### [画像を編集](/api-reference/ja/画像生成openai-dall-e形式/画像を編集する（openai-dall-e互換）)
-
-`/v1/images/edits`
-
-### [Responses で画像を生成](/api-reference/ja/openai形式（responses）/レスポンスを作成-openai-responses-api)
-
-`/v1/responses`
-
-### [動画を生成](/api-reference/ja/動画生成sora対応形式/動画の生成)
-
-`/v1/videos`
-
-### [動画の進捗を確認](/api-reference/ja/動画生成sora対応形式/動画タスクステータスの取得)
-
-`/v1/videos/{task_id}`
-
-### [動画をダウンロード](/api-reference/ja/動画生成sora対応形式/動画コンテンツの取得)
-
-`/v1/videos/{task_id}/content`
-
-### Anthropic Messages
+## Anthropic Messages
 
 ```bash
 curl "https://api.iapi.si/v1/messages" \
@@ -43,3 +22,25 @@ curl "https://api.iapi.si/v1/messages" \
   -H 'Content-Type: application/json' \
   -d '{"model": "claude-sonnet-4-6", "messages": [{"role": "user", "content": "虹ができる仕組みを一文で説明してください。"}], "max_tokens": 128}'
 ```
+
+## 画像を編集
+
+```bash
+curl "https://api.iapi.si/v1/images/edits" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-image-2", "prompt": "空を夕焼けの暖かい色に変えてください。", "image": "https://docs.iapi.si/public/assets/logo.webp"}'
+```
+
+## 動画
+
+入力画像が必要です。サンプルの URL を画像の URL に置き換えてください。
+
+```bash
+curl "https://api.iapi.si/v1/videos" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "vidu-q4", "prompt": "朝もやの湖を赤い小舟が静かに進む。", "duration": 5, "image_urls": ["https://docs.iapi.si/public/assets/logo.webp"]}'
+```
+
+返された `id` で進捗を確認します。`completed` なら動画をダウンロードし、`failed` ならエラーを確認します。

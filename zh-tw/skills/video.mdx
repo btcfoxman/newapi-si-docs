@@ -2,9 +2,7 @@
 title: "影片"
 ---
 
-在端點頁選擇模型範例並輸入金鑰。送出前請確認參數，生成請求會扣款。
-
-`request.json`
+將下列內容存成 `request.json`，在工具目錄執行指令。
 
 ```json
 {
@@ -19,3 +17,8 @@ node scripts/newapi-video.mjs sora-create --json request.json
 ```
 
 保留回傳的 `id` 以查詢進度。狀態為 `completed` 時下載影片，`failed` 時查看錯誤訊息。
+
+```bash
+node scripts/newapi-video.mjs sora-status --id "$TASK_ID"
+node scripts/newapi-video.mjs sora-content --id "$TASK_ID" --out video.mp4
+```

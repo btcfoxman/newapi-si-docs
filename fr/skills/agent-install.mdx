@@ -1,14 +1,15 @@
 ---
-title: "Démarrage rapide"
+title: "Vérifier l’installation"
 ---
 
-Node.js 18+ · `newapi-image` · `newapi-video`
-
-Créez une clé dans la [console](https://iapi.si/keys) et enregistrez-la dans `IAPI_API_KEY`.
+Exécutez ces commandes dans le dossier de chaque extension. Une liste de modèles confirme que la clé et la connexion fonctionnent.
 
 ```bash
-npx skills add https://docs.iapi.si
-export NEWAPI_API_KEY="$IAPI_API_KEY"
+node scripts/newapi-image.mjs models
 ```
 
-Lisez la clé côté serveur. En cas de fuite, révoquez-la et remplacez-la immédiatement.
+```bash
+node scripts/newapi-video.mjs models
+```
+
+[Modèles disponibles](/fr/models)

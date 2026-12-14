@@ -2,7 +2,7 @@
 name: newapi-video
 description: Create and query IAPI video generation tasks with IAPI.
 license: Proprietary
-compatibility: Requires Node.js 18+ and a IAPI API key.
+compatibility: Requires Node.js 18+ and an IAPI key.
 metadata:
   author: IAPI
   version: "1.0.0"

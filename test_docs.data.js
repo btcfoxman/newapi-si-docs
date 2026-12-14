@@ -17,7 +17,6 @@ window.TEST_DOCS_DATA = {
           "name": "model",
           "required": true,
           "type": "string",
-          "description": "模型 ID",
           "enum": [
             "gpt-6-sol",
             "claude-fable-5",
@@ -49,116 +48,97 @@ window.TEST_DOCS_DATA = {
         {
           "name": "messages",
           "required": true,
-          "type": "array",
-          "description": "对话消息列表"
+          "type": "array"
         },
         {
           "name": "temperature",
           "required": false,
-          "type": "number",
-          "description": "采样温度"
+          "type": "number"
         },
         {
           "name": "top_p",
           "required": false,
-          "type": "number",
-          "description": "核采样参数"
+          "type": "number"
         },
         {
           "name": "n",
           "required": false,
-          "type": "integer",
-          "description": "生成数量"
+          "type": "integer"
         },
         {
           "name": "stream",
           "required": false,
-          "type": "boolean",
-          "description": "是否流式响应"
+          "type": "boolean"
         },
         {
           "name": "stream_options",
           "required": false,
-          "type": "object",
-          "description": ""
+          "type": "object"
         },
         {
           "name": "stop",
           "required": false,
-          "type": "",
-          "description": "停止序列"
+          "type": ""
         },
         {
           "name": "max_tokens",
           "required": false,
-          "type": "integer",
-          "description": "最大生成 Token 数"
+          "type": "integer"
         },
         {
           "name": "max_completion_tokens",
           "required": false,
-          "type": "integer",
-          "description": "最大补全 Token 数"
+          "type": "integer"
         },
         {
           "name": "presence_penalty",
           "required": false,
-          "type": "number",
-          "description": ""
+          "type": "number"
         },
         {
           "name": "frequency_penalty",
           "required": false,
-          "type": "number",
-          "description": ""
+          "type": "number"
         },
         {
           "name": "logit_bias",
           "required": false,
-          "type": "object",
-          "description": ""
+          "type": "object"
         },
         {
           "name": "user",
           "required": false,
-          "type": "string",
-          "description": ""
+          "type": "string"
         },
         {
           "name": "tools",
           "required": false,
-          "type": "array",
-          "description": ""
+          "type": "array"
         },
         {
           "name": "tool_choice",
           "required": false,
-          "type": "",
-          "description": ""
+          "type": ""
         },
         {
           "name": "response_format",
           "required": false,
-          "type": "",
-          "description": ""
+          "type": ""
         },
         {
           "name": "seed",
           "required": false,
-          "type": "integer",
-          "description": ""
+          "type": "integer"
         },
         {
           "name": "modalities",
           "required": false,
-          "type": "array",
-          "description": ""
+          "type": "array"
         },
         {
           "name": "audio",
           "required": false,
-          "type": "object",
-          "description": ""
+          "type": "object"
         }
       ],
       "supported_models": [
@@ -493,7 +473,6 @@ window.TEST_DOCS_DATA = {
           "name": "model",
           "required": true,
           "type": "string",
-          "description": "对外图片模型名称。",
           "enum": [
             "gpt-image-2",
             "gpt-image-2-2k",
@@ -511,56 +490,47 @@ window.TEST_DOCS_DATA = {
         {
           "name": "image",
           "required": false,
-          "type": "string|binary",
-          "description": "单图输入，常用于图生图与扩图。"
+          "type": "string|binary"
         },
         {
           "name": "mask",
           "required": false,
-          "type": "string",
-          "description": "可选遮罩图"
+          "type": "string"
         },
         {
           "name": "prompt",
           "required": false,
-          "type": "string",
-          "description": "图片生成描述。"
+          "type": "string"
         },
         {
           "name": "n",
           "required": false,
-          "type": "integer",
-          "description": "生成张数。"
+          "type": "integer"
         },
         {
           "name": "size",
           "required": false,
-          "type": "string",
-          "description": "尺寸或分辨率表达。"
+          "type": "string"
         },
         {
           "name": "response_format",
           "required": false,
-          "type": "string",
-          "description": "返回格式。"
+          "type": "string"
         },
         {
           "name": "user",
           "required": false,
-          "type": "string",
-          "description": ""
+          "type": "string"
         },
         {
           "name": "quality",
           "required": false,
-          "type": "string",
-          "description": "质量等级。"
+          "type": "string"
         },
         {
           "name": "image_urls",
           "required": false,
-          "type": "array[string]",
-          "description": "多图输入 URL 列表。"
+          "type": "array[string]"
         },
         {
           "name": "human_image",
@@ -694,7 +664,6 @@ window.TEST_DOCS_DATA = {
           "name": "model",
           "required": true,
           "type": "string",
-          "description": "对外图片模型名称。",
           "enum": [
             "gpt-image-2",
             "gpt-image-2-2k",
@@ -713,56 +682,47 @@ window.TEST_DOCS_DATA = {
         {
           "name": "prompt",
           "required": false,
-          "type": "string",
-          "description": "图片生成描述。"
+          "type": "string"
         },
         {
           "name": "n",
           "required": false,
-          "type": "integer",
-          "description": "生成张数。"
+          "type": "integer"
         },
         {
           "name": "size",
           "required": false,
-          "type": "string",
-          "description": "尺寸或分辨率表达。"
+          "type": "string"
         },
         {
           "name": "quality",
           "required": false,
-          "type": "string",
-          "description": "质量等级。"
+          "type": "string"
         },
         {
           "name": "style",
           "required": false,
-          "type": "string",
-          "description": "风格"
+          "type": "string"
         },
         {
           "name": "response_format",
           "required": false,
-          "type": "string",
-          "description": "返回格式。"
+          "type": "string"
         },
         {
           "name": "user",
           "required": false,
-          "type": "string",
-          "description": "用户标识"
+          "type": "string"
         },
         {
           "name": "image",
           "required": false,
-          "type": "string|binary",
-          "description": "单图输入，常用于图生图与扩图。"
+          "type": "string|binary"
         },
         {
           "name": "image_urls",
           "required": false,
-          "type": "array[string]",
-          "description": "多图输入 URL 列表。"
+          "type": "array[string]"
         },
         {
           "name": "human_image",
@@ -899,16 +859,14 @@ window.TEST_DOCS_DATA = {
           "required": false,
           "schema": {
             "type": "string"
-          },
-          "description": "Anthropic API Key (用于 Claude 格式)"
+          }
         },
         {
           "name": "anthropic-version",
           "required": false,
           "schema": {
             "type": "string"
-          },
-          "description": "Anthropic API 版本"
+          }
         },
         {
           "name": "x-goog-api-key",
@@ -966,74 +924,62 @@ window.TEST_DOCS_DATA = {
         {
           "name": "input",
           "required": true,
-          "type": "string|array",
-          "description": "输入内容。可传文本，也可传包含 `input_text` 与 `input_image` 的消息数组。"
+          "type": "string|array"
         },
         {
           "name": "instructions",
           "required": false,
-          "type": "string",
-          "description": ""
+          "type": "string"
         },
         {
           "name": "max_output_tokens",
           "required": false,
-          "type": "integer",
-          "description": ""
+          "type": "integer"
         },
         {
           "name": "temperature",
           "required": false,
-          "type": "number",
-          "description": ""
+          "type": "number"
         },
         {
           "name": "top_p",
           "required": false,
-          "type": "number",
-          "description": ""
+          "type": "number"
         },
         {
           "name": "stream",
           "required": false,
-          "type": "boolean",
-          "description": "是否流式。图片生成异步验证建议传 `false`。"
+          "type": "boolean"
         },
         {
           "name": "tools",
           "required": false,
-          "type": "array[object]",
-          "description": "图片生成传 `{ \"type\": \"image_generation\" }`；可在工具对象中加 `ratio`，例如 `16:9`。"
+          "type": "array[object]"
         },
         {
           "name": "tool_choice",
           "required": false,
-          "type": "",
-          "description": ""
+          "type": ""
         },
         {
           "name": "reasoning",
           "required": false,
-          "type": "object",
-          "description": ""
+          "type": "object"
         },
         {
           "name": "previous_response_id",
           "required": false,
-          "type": "string",
-          "description": ""
+          "type": "string"
         },
         {
           "name": "truncation",
           "required": false,
-          "type": "string",
-          "description": ""
+          "type": "string"
         },
         {
           "name": "background",
           "required": false,
-          "type": "boolean",
-          "description": "设为 `true` 时后台异步执行，创建接口立即返回 response id。"
+          "type": "boolean"
         }
       ],
       "supported_models": [
@@ -1211,7 +1157,6 @@ window.TEST_DOCS_DATA = {
           "name": "model",
           "required": true,
           "type": "string",
-          "description": "模型名。不同模型会触发不同上游适配逻辑。",
           "enum": [
             "sd-2-5",
             "hailuo-2.3",
@@ -1263,62 +1208,52 @@ window.TEST_DOCS_DATA = {
         {
           "name": "duration",
           "required": false,
-          "type": "integer",
-          "description": "统一时长入口，部分模型也接受 seconds。"
+          "type": "integer"
         },
         {
           "name": "width",
           "required": false,
-          "type": "integer",
-          "description": "Video width"
+          "type": "integer"
         },
         {
           "name": "height",
           "required": false,
-          "type": "integer",
-          "description": "Video height"
+          "type": "integer"
         },
         {
           "name": "fps",
           "required": false,
-          "type": "integer",
-          "description": "Video frame rate"
+          "type": "integer"
         },
         {
           "name": "seed",
           "required": false,
-          "type": "integer",
-          "description": "Random seed"
+          "type": "integer"
         },
         {
           "name": "n",
           "required": false,
-          "type": "integer",
-          "description": "Number of videos to generate"
+          "type": "integer"
         },
         {
           "name": "response_format",
           "required": false,
-          "type": "string",
-          "description": "Response format"
+          "type": "string"
         },
         {
           "name": "user",
           "required": false,
-          "type": "string",
-          "description": "User identifier"
+          "type": "string"
         },
         {
           "name": "metadata",
           "required": false,
-          "type": "object",
-          "description": "动态扩展字段容器。大量模型特有字段从这里反序列化。"
+          "type": "object"
         },
         {
           "name": "tool",
           "required": false,
-          "type": "string",
-          "description": ""
+          "type": "string"
         },
         {
           "name": "mode",
@@ -1353,8 +1288,7 @@ window.TEST_DOCS_DATA = {
         {
           "name": "size",
           "required": false,
-          "type": "string",
-          "description": "统一尺寸入口，会映射为 resolution/aspect_ratio 等。"
+          "type": "string"
         },
         {
           "name": "seconds",
@@ -1369,8 +1303,7 @@ window.TEST_DOCS_DATA = {
         {
           "name": "parameters",
           "required": false,
-          "type": "object",
-          "description": ""
+          "type": "object"
         },
         {
           "name": "audio_urls",
@@ -1380,8 +1313,7 @@ window.TEST_DOCS_DATA = {
         {
           "name": "resolution",
           "required": false,
-          "type": "string",
-          "description": "输出分辨率，常见值 `540p`、`720p`、`1080p`。"
+          "type": "string"
         }
       ],
       "supported_models": [
@@ -1703,8 +1635,7 @@ window.TEST_DOCS_DATA = {
           "required": true,
           "schema": {
             "type": "string"
-          },
-          "description": "视频任务 ID"
+          }
         }
       ],
       "query_params": [],
@@ -1739,8 +1670,7 @@ window.TEST_DOCS_DATA = {
           "required": true,
           "schema": {
             "type": "string"
-          },
-          "description": "视频任务 ID"
+          }
         }
       ],
       "query_params": [],

@@ -1,40 +1,19 @@
 ---
-title: "Endpoint"
+title: "Request formats"
 ---
 
-### [List models](/api-reference/en/list-models/list-models)
+[Available models](/en/models)
 
-`/v1/models`
+## Chat Completions
 
-### [Send a message](/api-reference/en/openai-format-chat/create-chat-session)
+```bash
+curl "https://api.iapi.si/v1/chat/completions" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-6-sol", "messages": [{"role": "user", "content": "Explain how a rainbow forms in one sentence."}]}'
+```
 
-`/v1/chat/completions`
-
-### [Generate an image](/api-reference/en/image-generation-openai-dall-e-format/generate-images-compatible-with-openai-dall-e)
-
-`/v1/images/generations`
-
-### [Edit an image](/api-reference/en/image-generation-openai-dall-e-format/edit-images-openai-dall-e-compatible)
-
-`/v1/images/edits`
-
-### [Generate images with Responses](/api-reference/en/openai-format-responses/create-response)
-
-`/v1/responses`
-
-### [Generate a video](/api-reference/en/video-generation-sora-compatible-formats/create-video)
-
-`/v1/videos`
-
-### [Check video status](/api-reference/en/video-generation-sora-compatible-formats/get-video-task-status)
-
-`/v1/videos/{task_id}`
-
-### [Download a video](/api-reference/en/video-generation-sora-compatible-formats/get-video-content)
-
-`/v1/videos/{task_id}/content`
-
-### Anthropic Messages
+## Anthropic Messages
 
 ```bash
 curl "https://api.iapi.si/v1/messages" \
@@ -43,3 +22,25 @@ curl "https://api.iapi.si/v1/messages" \
   -H 'Content-Type: application/json' \
   -d '{"model": "claude-sonnet-4-6", "messages": [{"role": "user", "content": "Explain how a rainbow forms in one sentence."}], "max_tokens": 128}'
 ```
+
+## Edit an image
+
+```bash
+curl "https://api.iapi.si/v1/images/edits" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-image-2", "prompt": "Give the sky the warm colors of sunset.", "image": "https://docs.iapi.si/public/assets/logo.webp"}'
+```
+
+## Video
+
+An input image is required. Replace the sample URL with your image URL.
+
+```bash
+curl "https://api.iapi.si/v1/videos" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "vidu-q4", "prompt": "A red boat glides across a misty lake at sunrise.", "duration": 5, "image_urls": ["https://docs.iapi.si/public/assets/logo.webp"]}'
+```
+
+Save the returned `id` and use it to check progress. Download the video when the status is `completed`. If it is `failed`, check the error message.

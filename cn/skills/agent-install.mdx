@@ -1,14 +1,15 @@
 ---
-title: "快速开始"
+title: "验证安装"
 ---
 
-Node.js 18+ · `newapi-image` · `newapi-video`
-
-在[控制台](https://iapi.si/keys)创建密钥，保存到环境变量 `IAPI_API_KEY`。
+在对应工具目录运行下列命令。若返回模型列表，说明密钥和连接可用。
 
 ```bash
-npx skills add https://docs.iapi.si
-export NEWAPI_API_KEY="$IAPI_API_KEY"
+node scripts/newapi-image.mjs models
 ```
 
-请仅在服务端读取密钥。发现泄露时立即撤销并更换。
+```bash
+node scripts/newapi-video.mjs models
+```
+
+[可用模型](/cn/models)

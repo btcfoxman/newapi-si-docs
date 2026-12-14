@@ -1,40 +1,19 @@
 ---
-title: "接口"
+title: "请求格式"
 ---
 
-### [列出模型](/api-reference/cn/获取模型列表/获取模型列表)
+[可用模型](/cn/models)
 
-`/v1/models`
+## Chat Completions
 
-### [发送消息](/api-reference/cn/openai格式chat/创建聊天对话)
+```bash
+curl "https://api.iapi.si/v1/chat/completions" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-6-sol", "messages": [{"role": "user", "content": "用一句话解释彩虹的成因。"}]}'
+```
 
-`/v1/chat/completions`
-
-### [生成图片](/api-reference/cn/图片生成openai-dall-e格式/生成图像)
-
-`/v1/images/generations`
-
-### [编辑图片](/api-reference/cn/图片生成openai-dall-e格式/编辑图像)
-
-`/v1/images/edits`
-
-### [用 Responses 生成图片](/api-reference/cn/openai格式responses/创建响应)
-
-`/v1/responses`
-
-### [生成视频](/api-reference/cn/视频生成sora兼容格式/创建视频)
-
-`/v1/videos`
-
-### [查询视频进度](/api-reference/cn/视频生成sora兼容格式/获取视频任务状态)
-
-`/v1/videos/{task_id}`
-
-### [下载视频](/api-reference/cn/视频生成sora兼容格式/获取视频内容)
-
-`/v1/videos/{task_id}/content`
-
-### Anthropic Messages
+## Anthropic Messages
 
 ```bash
 curl "https://api.iapi.si/v1/messages" \
@@ -43,3 +22,25 @@ curl "https://api.iapi.si/v1/messages" \
   -H 'Content-Type: application/json' \
   -d '{"model": "claude-sonnet-4-6", "messages": [{"role": "user", "content": "用一句话解释彩虹的成因。"}], "max_tokens": 128}'
 ```
+
+## 编辑图片
+
+```bash
+curl "https://api.iapi.si/v1/images/edits" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-image-2", "prompt": "将天空改成日落时的暖色调。", "image": "https://docs.iapi.si/public/assets/logo.webp"}'
+```
+
+## 视频
+
+需要参考图。请替换示例中的图片网址。
+
+```bash
+curl "https://api.iapi.si/v1/videos" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "vidu-q4", "prompt": "晨雾中的湖面，一艘红色小船缓缓驶过。", "duration": 5, "image_urls": ["https://docs.iapi.si/public/assets/logo.webp"]}'
+```
+
+保存返回的 `id`，用它查询进度。状态为 `completed` 时下载视频。`failed` 时检查错误信息。

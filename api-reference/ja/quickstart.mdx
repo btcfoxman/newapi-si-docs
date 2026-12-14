@@ -4,7 +4,7 @@ title: "クイックスタート"
 
 [コンソール](https://iapi.si/keys)でキーを作成し、環境変数 `IAPI_API_KEY` に保存します。
 
-`GET /v1/models` で利用できるモデルを確認し、大文字と小文字を区別して ID をコピーします。
+まず `GET /v1/models` でキーを確認してください。コンテンツの生成は有料です。
 
 ```bash
 curl "https://api.iapi.si/v1/models" \
@@ -36,6 +36,17 @@ curl "https://api.iapi.si/v1/videos" \
   -H "Authorization: Bearer $IAPI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{"model": "sd-2-5", "prompt": "朝もやの湖を赤い小舟が静かに進む。", "duration": 5}'
+```
+
+### レスポンス例
+
+```json
+{
+  "id": "task_example",
+  "object": "video",
+  "model": "sd-2-5",
+  "status": "queued"
+}
 ```
 
 返された `id` で進捗を確認します。`completed` なら動画をダウンロードし、`failed` ならエラーを確認します。

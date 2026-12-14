@@ -1,40 +1,19 @@
 ---
-title: "端點"
+title: "請求格式"
 ---
 
-### [列出模型](/api-reference/zh-tw/獲取模型列表/獲取模型列表)
+[可用模型](/zh-tw/models)
 
-`/v1/models`
+## Chat Completions
 
-### [傳送訊息](/api-reference/zh-tw/openai格式（chat）/建立聊天對話)
+```bash
+curl "https://api.iapi.si/v1/chat/completions" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-6-sol", "messages": [{"role": "user", "content": "用一句話解釋彩虹的成因。"}]}'
+```
 
-`/v1/chat/completions`
-
-### [生成圖片](/api-reference/zh-tw/圖片生成openai-dall-e-格式/生成圖像（openai-與-dall-e-相容）)
-
-`/v1/images/generations`
-
-### [編輯圖片](/api-reference/zh-tw/圖片生成openai-dall-e-格式/編輯圖像（openai-dall-e-相容）)
-
-`/v1/images/edits`
-
-### [透過 Responses 生成圖片](/api-reference/zh-tw/openai格式（responses）/建立回應-openai-responses-api)
-
-`/v1/responses`
-
-### [生成影片](/api-reference/zh-tw/影片生成sora相容格式/建立影片)
-
-`/v1/videos`
-
-### [查詢影片進度](/api-reference/zh-tw/影片生成sora相容格式/取得影片任務狀態)
-
-`/v1/videos/{task_id}`
-
-### [下載影片](/api-reference/zh-tw/影片生成sora相容格式/獲取影片內容)
-
-`/v1/videos/{task_id}/content`
-
-### Anthropic Messages
+## Anthropic Messages
 
 ```bash
 curl "https://api.iapi.si/v1/messages" \
@@ -43,3 +22,25 @@ curl "https://api.iapi.si/v1/messages" \
   -H 'Content-Type: application/json' \
   -d '{"model": "claude-sonnet-4-6", "messages": [{"role": "user", "content": "用一句話解釋彩虹的成因。"}], "max_tokens": 128}'
 ```
+
+## 編輯圖片
+
+```bash
+curl "https://api.iapi.si/v1/images/edits" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-image-2", "prompt": "將天空改為日落時的暖色調。", "image": "https://docs.iapi.si/public/assets/logo.webp"}'
+```
+
+## 影片
+
+需要參考圖。請替換範例中的圖片網址。
+
+```bash
+curl "https://api.iapi.si/v1/videos" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "vidu-q4", "prompt": "晨霧中的湖面，一艘紅色小船緩緩駛過。", "duration": 5, "image_urls": ["https://docs.iapi.si/public/assets/logo.webp"]}'
+```
+
+保留回傳的 `id` 以查詢進度。狀態為 `completed` 時下載影片，`failed` 時查看錯誤訊息。

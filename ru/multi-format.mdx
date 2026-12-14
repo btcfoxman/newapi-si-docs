@@ -1,40 +1,19 @@
 ---
-title: "Метод API"
+title: "Форматы запросов"
 ---
 
-### [Список моделей](/api-reference/ru/получить-список-моделей/получить-список-моделей)
+[Доступные модели](/ru/models)
 
-`/v1/models`
+## Chat Completions
 
-### [Отправить сообщение](/api-reference/ru/формат-openai-chat/создать-чат-диалог)
+```bash
+curl "https://api.iapi.si/v1/chat/completions" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-6-sol", "messages": [{"role": "user", "content": "Объясни одним предложением, как возникает радуга."}]}'
+```
 
-`/v1/chat/completions`
-
-### [Создать изображение](/api-reference/ru/генерация-изображенийopenai-в-формате-dall-e/генерация-изображений-openai-совместимо-с-dall-e)
-
-`/v1/images/generations`
-
-### [Изменить изображение](/api-reference/ru/генерация-изображенийopenai-в-формате-dall-e/редактировать-изображение（openai-совместимо-с-dall-e）)
-
-`/v1/images/edits`
-
-### [Создать изображение через Responses](/api-reference/ru/формат-openai-responses/создать-ответ-openai-responses-api)
-
-`/v1/responses`
-
-### [Создать видео](/api-reference/ru/совместимый-формат-для-sora-генерации-видео/создать-видео)
-
-`/v1/videos`
-
-### [Проверить статус видео](/api-reference/ru/совместимый-формат-для-sora-генерации-видео/получить-статус-задачи-видео)
-
-`/v1/videos/{task_id}`
-
-### [Скачать видео](/api-reference/ru/совместимый-формат-для-sora-генерации-видео/получение-видеоконтента)
-
-`/v1/videos/{task_id}/content`
-
-### Anthropic Messages
+## Anthropic Messages
 
 ```bash
 curl "https://api.iapi.si/v1/messages" \
@@ -43,3 +22,25 @@ curl "https://api.iapi.si/v1/messages" \
   -H 'Content-Type: application/json' \
   -d '{"model": "claude-sonnet-4-6", "messages": [{"role": "user", "content": "Объясни одним предложением, как возникает радуга."}], "max_tokens": 128}'
 ```
+
+## Изменить изображение
+
+```bash
+curl "https://api.iapi.si/v1/images/edits" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-image-2", "prompt": "Окрась небо в тёплые цвета заката.", "image": "https://docs.iapi.si/public/assets/logo.webp"}'
+```
+
+## Видео
+
+Требуется изображение. Замените адрес в примере ссылкой на своё изображение.
+
+```bash
+curl "https://api.iapi.si/v1/videos" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "vidu-q4", "prompt": "На рассвете красная лодка скользит по озеру в тумане.", "duration": 5, "image_urls": ["https://docs.iapi.si/public/assets/logo.webp"]}'
+```
+
+Сохраните `id` для проверки статуса. При `completed` скачайте видео. При `failed` проверьте сообщение об ошибке.

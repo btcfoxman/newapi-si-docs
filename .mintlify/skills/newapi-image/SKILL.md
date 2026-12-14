@@ -2,7 +2,7 @@
 name: newapi-image
 description: Generate and edit images with IAPI, including asynchronous Responses API image tasks.
 license: Proprietary
-compatibility: Requires Node.js 18+ and a IAPI API key.
+compatibility: Requires Node.js 18+ and an IAPI key.
 metadata:
   author: IAPI
   version: "1.0.0"
@@ -25,7 +25,6 @@ Use this skill when the user asks to create or inspect IAPI image tasks.
 - `generate`: Generate images. Calls `POST /v1/images/generations`.
 - `edit`: Edit images from references. Calls `POST /v1/images/edits`.
 - `responses-create`: Create an asynchronous image task. Calls `POST /v1/responses`.
-- `responses-get`: Query an asynchronous image task. Calls `GET /v1/responses/{response_id}`.
 
 ```bash
 node scripts/newapi-image.mjs <command> [options]

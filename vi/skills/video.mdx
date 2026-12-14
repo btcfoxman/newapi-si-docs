@@ -2,9 +2,7 @@
 title: "Video"
 ---
 
-Chọn ví dụ trên trang API và nhập khóa. Kiểm tra tham số trước khi gửi. Yêu cầu tạo nội dung sẽ trừ vào số dư.
-
-`request.json`
+Lưu nội dung vào `request.json` rồi chạy lệnh trong thư mục kỹ năng.
 
 ```json
 {
@@ -19,3 +17,8 @@ node scripts/newapi-video.mjs sora-create --json request.json
 ```
 
 Lưu `id` để kiểm tra tiến độ. Tải video khi trạng thái là `completed`. Nếu là `failed`, hãy xem thông báo lỗi.
+
+```bash
+node scripts/newapi-video.mjs sora-status --id "$TASK_ID"
+node scripts/newapi-video.mjs sora-content --id "$TASK_ID" --out video.mp4
+```

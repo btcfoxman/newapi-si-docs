@@ -2,9 +2,7 @@
 title: "動画"
 ---
 
-API ページでモデルの例を選び、キーを入力します。生成は有料なので送信前に設定を確認してください。
-
-`request.json`
+次の内容を `request.json` に保存し、スキルのディレクトリでコマンドを実行します。
 
 ```json
 {
@@ -19,3 +17,8 @@ node scripts/newapi-video.mjs sora-create --json request.json
 ```
 
 返された `id` で進捗を確認します。`completed` なら動画をダウンロードし、`failed` ならエラーを確認します。
+
+```bash
+node scripts/newapi-video.mjs sora-status --id "$TASK_ID"
+node scripts/newapi-video.mjs sora-content --id "$TASK_ID" --out video.mp4
+```

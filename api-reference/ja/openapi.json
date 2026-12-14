@@ -1872,6 +1872,12 @@
                     "progress",
                     "status"
                   ]
+                },
+                "example": {
+                  "id": "task_example",
+                  "model": "sd-2-5",
+                  "object": "video",
+                  "status": "queued"
                 }
               }
             },
@@ -1985,6 +1991,12 @@
                     "created_at",
                     "seconds"
                   ]
+                },
+                "example": {
+                  "id": "task_example",
+                  "model": "sd-2-5",
+                  "object": "video",
+                  "status": "in_progress"
                 }
               }
             },

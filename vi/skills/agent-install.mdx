@@ -1,14 +1,15 @@
 ---
-title: "Bắt đầu nhanh"
+title: "Kiểm tra cài đặt"
 ---
 
-Node.js 18+ · `newapi-image` · `newapi-video`
-
-Tạo khóa trong [bảng điều khiển](https://iapi.si/keys) và lưu vào biến `IAPI_API_KEY`.
+Chạy lệnh trong thư mục của từng kỹ năng. Danh sách mô hình cho biết khóa và kết nối hoạt động.
 
 ```bash
-npx skills add https://docs.iapi.si
-export NEWAPI_API_KEY="$IAPI_API_KEY"
+node scripts/newapi-image.mjs models
 ```
 
-Đọc khóa trên máy chủ. Nếu khóa bị lộ, hãy thu hồi và thay ngay.
+```bash
+node scripts/newapi-video.mjs models
+```
+
+[Mô hình khả dụng](/vi/models)

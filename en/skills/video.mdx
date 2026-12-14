@@ -2,9 +2,7 @@
 title: "Video"
 ---
 
-Choose a model example on the endpoint page, enter your key and review the request before sending. Generation uses account credit.
-
-`request.json`
+Save this as `request.json` and run the command in the skill directory.
 
 ```json
 {
@@ -19,3 +17,8 @@ node scripts/newapi-video.mjs sora-create --json request.json
 ```
 
 Save the returned `id` and use it to check progress. Download the video when the status is `completed`. If it is `failed`, check the error message.
+
+```bash
+node scripts/newapi-video.mjs sora-status --id "$TASK_ID"
+node scripts/newapi-video.mjs sora-content --id "$TASK_ID" --out video.mp4
+```

@@ -4,7 +4,7 @@ title: "Quickstart"
 
 Create a key in the [console](https://iapi.si/keys) and store it in `IAPI_API_KEY`.
 
-Use `GET /v1/models` to check access for your key. Copy the full model ID, including its capitalization.
+Check your key with `GET /v1/models` first. Generating content uses account credit.
 
 ```bash
 curl "https://api.iapi.si/v1/models" \
@@ -36,6 +36,17 @@ curl "https://api.iapi.si/v1/videos" \
   -H "Authorization: Bearer $IAPI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{"model": "sd-2-5", "prompt": "A red boat glides across a misty lake at sunrise.", "duration": 5}'
+```
+
+### Example response
+
+```json
+{
+  "id": "task_example",
+  "object": "video",
+  "model": "sd-2-5",
+  "status": "queued"
+}
 ```
 
 Save the returned `id` and use it to check progress. Download the video when the status is `completed`. If it is `failed`, check the error message.

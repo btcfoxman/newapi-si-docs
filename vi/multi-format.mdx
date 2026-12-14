@@ -1,40 +1,19 @@
 ---
-title: "Điểm cuối"
+title: "Định dạng yêu cầu"
 ---
 
-### [Liệt kê mô hình](/api-reference/vi/lấy-danh-sách-mô-hình/lấy-danh-sách-mô-hình)
+[Mô hình khả dụng](/vi/models)
 
-`/v1/models`
+## Chat Completions
 
-### [Gửi tin nhắn](/api-reference/vi/định-dạng-openai-chat/tạo-cuộc-hội-thoại-chat)
+```bash
+curl "https://api.iapi.si/v1/chat/completions" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-6-sol", "messages": [{"role": "user", "content": "Giải thích trong một câu cách cầu vồng hình thành."}]}'
+```
 
-`/v1/chat/completions`
-
-### [Tạo ảnh](/api-reference/vi/tạo-hình-ảnhopenai-định-dạng-dall-e/tạo-hình-ảnh-tương-thích-openai-dall-e)
-
-`/v1/images/generations`
-
-### [Chỉnh sửa ảnh](/api-reference/vi/tạo-hình-ảnhopenai-định-dạng-dall-e/chỉnh-sửa-hình-ảnh-tương-thích-với-openai-dall-e)
-
-`/v1/images/edits`
-
-### [Tạo ảnh với Responses](/api-reference/vi/định-dạng-openai-responses/tạo-phản-hồi-openai-phản-hồi-api)
-
-`/v1/responses`
-
-### [Tạo video](/api-reference/vi/định-dạng-tương-thích-sora-cho-tạo-video/tạo-video)
-
-`/v1/videos`
-
-### [Kiểm tra trạng thái video](/api-reference/vi/định-dạng-tương-thích-sora-cho-tạo-video/lấy-trạng-thái-tác-vụ-video)
-
-`/v1/videos/{task_id}`
-
-### [Tải video](/api-reference/vi/định-dạng-tương-thích-sora-cho-tạo-video/lấy-nội-dung-video)
-
-`/v1/videos/{task_id}/content`
-
-### Anthropic Messages
+## Anthropic Messages
 
 ```bash
 curl "https://api.iapi.si/v1/messages" \
@@ -43,3 +22,25 @@ curl "https://api.iapi.si/v1/messages" \
   -H 'Content-Type: application/json' \
   -d '{"model": "claude-sonnet-4-6", "messages": [{"role": "user", "content": "Giải thích trong một câu cách cầu vồng hình thành."}], "max_tokens": 128}'
 ```
+
+## Chỉnh sửa ảnh
+
+```bash
+curl "https://api.iapi.si/v1/images/edits" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-image-2", "prompt": "Đổi màu bầu trời sang tông ấm của hoàng hôn.", "image": "https://docs.iapi.si/public/assets/logo.webp"}'
+```
+
+## Video
+
+Cần ảnh đầu vào. Hãy thay URL mẫu bằng URL ảnh của bạn.
+
+```bash
+curl "https://api.iapi.si/v1/videos" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "vidu-q4", "prompt": "Một chiếc thuyền đỏ lướt trên mặt hồ mờ sương lúc bình minh.", "duration": 5, "image_urls": ["https://docs.iapi.si/public/assets/logo.webp"]}'
+```
+
+Lưu `id` để kiểm tra tiến độ. Tải video khi trạng thái là `completed`. Nếu là `failed`, hãy xem thông báo lỗi.

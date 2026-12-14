@@ -4,7 +4,7 @@ title: "快速開始"
 
 在[控制台](https://iapi.si/keys)建立金鑰並存入環境變數 `IAPI_API_KEY`。
 
-先用 `GET /v1/models` 查詢金鑰可用的模型。請保留模型 ID 的大小寫。
+請先用 `GET /v1/models` 確認金鑰權限。生成內容會扣款。
 
 ```bash
 curl "https://api.iapi.si/v1/models" \
@@ -36,6 +36,17 @@ curl "https://api.iapi.si/v1/videos" \
   -H "Authorization: Bearer $IAPI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{"model": "sd-2-5", "prompt": "晨霧中的湖面，一艘紅色小船緩緩駛過。", "duration": 5}'
+```
+
+### 回應範例
+
+```json
+{
+  "id": "task_example",
+  "object": "video",
+  "model": "sd-2-5",
+  "status": "queued"
+}
 ```
 
 保留回傳的 `id` 以查詢進度。狀態為 `completed` 時下載影片，`failed` 時查看錯誤訊息。

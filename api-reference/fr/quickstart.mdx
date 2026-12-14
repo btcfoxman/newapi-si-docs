@@ -4,7 +4,7 @@ title: "Démarrage rapide"
 
 Créez une clé dans la [console](https://iapi.si/keys) et enregistrez-la dans `IAPI_API_KEY`.
 
-Vérifiez vos accès avec `GET /v1/models`. Copiez l’identifiant complet en respectant la casse.
+Vérifiez votre clé avec `GET /v1/models`. La génération de contenu consomme des crédits.
 
 ```bash
 curl "https://api.iapi.si/v1/models" \
@@ -36,6 +36,17 @@ curl "https://api.iapi.si/v1/videos" \
   -H "Authorization: Bearer $IAPI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{"model": "sd-2-5", "prompt": "Une barque rouge glisse sur un lac brumeux à l’aube.", "duration": 5}'
+```
+
+### Exemple de réponse
+
+```json
+{
+  "id": "task_example",
+  "object": "video",
+  "model": "sd-2-5",
+  "status": "queued"
+}
 ```
 
 Conservez l’`id` pour suivre la tâche. Téléchargez la vidéo au statut `completed`. Si le statut est `failed`, consultez le message d’erreur.

@@ -4,7 +4,7 @@ title: "Bắt đầu nhanh"
 
 Tạo khóa trong [bảng điều khiển](https://iapi.si/keys) và lưu vào biến `IAPI_API_KEY`.
 
-Dùng `GET /v1/models` để kiểm tra quyền truy cập. Sao chép đầy đủ ID mô hình, giữ nguyên chữ hoa và chữ thường.
+Kiểm tra khóa bằng `GET /v1/models` trước. Tạo nội dung sẽ trừ vào số dư.
 
 ```bash
 curl "https://api.iapi.si/v1/models" \
@@ -36,6 +36,17 @@ curl "https://api.iapi.si/v1/videos" \
   -H "Authorization: Bearer $IAPI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{"model": "sd-2-5", "prompt": "Một chiếc thuyền đỏ lướt trên mặt hồ mờ sương lúc bình minh.", "duration": 5}'
+```
+
+### Phản hồi mẫu
+
+```json
+{
+  "id": "task_example",
+  "object": "video",
+  "model": "sd-2-5",
+  "status": "queued"
+}
 ```
 
 Lưu `id` để kiểm tra tiến độ. Tải video khi trạng thái là `completed`. Nếu là `failed`, hãy xem thông báo lỗi.

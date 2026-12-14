@@ -1,40 +1,19 @@
 ---
-title: "Point d’accès"
+title: "Formats de requête"
 ---
 
-### [Lister les modèles](/api-reference/fr/obtenir-la-liste-des-modèles/obtenir-la-liste-des-modèles)
+[Modèles disponibles](/fr/models)
 
-`/v1/models`
+## Chat Completions
 
-### [Envoyer un message](/api-reference/fr/openaiformat-chat/créer-une-conversation-de-chat)
+```bash
+curl "https://api.iapi.si/v1/chat/completions" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-6-sol", "messages": [{"role": "user", "content": "Explique en une phrase comment se forme un arc-en-ciel."}]}'
+```
 
-`/v1/chat/completions`
-
-### [Générer une image](/api-reference/fr/génération-d’imagesopenai-au-format-dall-e/générer-des-images（openai-compatible-avec-dall-e）)
-
-`/v1/images/generations`
-
-### [Modifier une image](/api-reference/fr/génération-d’imagesopenai-au-format-dall-e/modifier-l’image-compatible-avec-openai-dall-e)
-
-`/v1/images/edits`
-
-### [Générer avec Responses](/api-reference/fr/format-openairesponses/créer-une-réponse-openai-responses-api)
-
-`/v1/responses`
-
-### [Générer une vidéo](/api-reference/fr/formats-compatibles-avec-la-génération-de-vidéossora/créer-une-vidéo)
-
-`/v1/videos`
-
-### [Suivre la génération](/api-reference/fr/formats-compatibles-avec-la-génération-de-vidéossora/obtenir-le-statut-de-la-tâche-vidéo)
-
-`/v1/videos/{task_id}`
-
-### [Télécharger une vidéo](/api-reference/fr/formats-compatibles-avec-la-génération-de-vidéossora/obtenir-le-contenu-de-la-vidéo)
-
-`/v1/videos/{task_id}/content`
-
-### Anthropic Messages
+## Anthropic Messages
 
 ```bash
 curl "https://api.iapi.si/v1/messages" \
@@ -43,3 +22,25 @@ curl "https://api.iapi.si/v1/messages" \
   -H 'Content-Type: application/json' \
   -d '{"model": "claude-sonnet-4-6", "messages": [{"role": "user", "content": "Explique en une phrase comment se forme un arc-en-ciel."}], "max_tokens": 128}'
 ```
+
+## Modifier une image
+
+```bash
+curl "https://api.iapi.si/v1/images/edits" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "gpt-image-2", "prompt": "Donne au ciel les tons chauds du coucher de soleil.", "image": "https://docs.iapi.si/public/assets/logo.webp"}'
+```
+
+## Vidéo
+
+Une image est requise. Remplacez l’URL par celle de votre image.
+
+```bash
+curl "https://api.iapi.si/v1/videos" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "vidu-q4", "prompt": "Une barque rouge glisse sur un lac brumeux à l’aube.", "duration": 5, "image_urls": ["https://docs.iapi.si/public/assets/logo.webp"]}'
+```
+
+Conservez l’`id` pour suivre la tâche. Téléchargez la vidéo au statut `completed`. Si le statut est `failed`, consultez le message d’erreur.

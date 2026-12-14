@@ -2,9 +2,7 @@
 title: "视频"
 ---
 
-在接口页选择模型示例，填入密钥，确认参数后发送。生成请求会消耗余额。
-
-`request.json`
+把以下内容保存为 `request.json`，在工具目录执行命令。
 
 ```json
 {
@@ -19,3 +17,8 @@ node scripts/newapi-video.mjs sora-create --json request.json
 ```
 
 保存返回的 `id`，用它查询进度。状态为 `completed` 时下载视频。`failed` 时检查错误信息。
+
+```bash
+node scripts/newapi-video.mjs sora-status --id "$TASK_ID"
+node scripts/newapi-video.mjs sora-content --id "$TASK_ID" --out video.mp4
+```

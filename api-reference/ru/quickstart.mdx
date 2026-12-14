@@ -4,7 +4,7 @@ title: "Быстрый старт"
 
 Создайте ключ в [консоли](https://iapi.si/keys) и сохраните его в переменной `IAPI_API_KEY`.
 
-Проверьте доступ по ключу через `GET /v1/models`. Скопируйте полный ID модели с учётом регистра.
+Сначала проверьте ключ через `GET /v1/models`. Генерация контента расходует баланс.
 
 ```bash
 curl "https://api.iapi.si/v1/models" \
@@ -36,6 +36,17 @@ curl "https://api.iapi.si/v1/videos" \
   -H "Authorization: Bearer $IAPI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{"model": "sd-2-5", "prompt": "На рассвете красная лодка скользит по озеру в тумане.", "duration": 5}'
+```
+
+### Пример ответа
+
+```json
+{
+  "id": "task_example",
+  "object": "video",
+  "model": "sd-2-5",
+  "status": "queued"
+}
 ```
 
 Сохраните `id` для проверки статуса. При `completed` скачайте видео. При `failed` проверьте сообщение об ошибке.

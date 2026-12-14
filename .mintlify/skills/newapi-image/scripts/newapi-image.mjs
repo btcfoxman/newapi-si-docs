@@ -21,11 +21,6 @@ const COMMANDS = {
     "method": "POST",
     "path": "/v1/responses",
     "body": true
-  },
-  "responses-get": {
-    "method": "GET",
-    "path": "/v1/responses/{response_id}",
-    "id": "response_id"
   }
 };
 const SLUG = "newapi-image";
