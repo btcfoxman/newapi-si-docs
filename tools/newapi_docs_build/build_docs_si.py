@@ -97,8 +97,11 @@ def build(root: Path):
     config['favicon'] = {'light':'/public/assets/logo.webp', 'dark':'/public/assets/logo.webp'}
     config['logo'] = {'light':'/public/assets/logo.webp', 'dark':'/public/assets/logo.webp'}
     config['seo'] = {'metatags':{'canonical':'https://docs.iapi.si'}}
-    config['navigation']['languages'].sort(key=lambda item: item['language'] != 'cn')
-    for language in config['navigation']['languages']:
+    config['navigation']['languages'].sort(key=lambda item: item['language'] != 'en')
+    languages = config['navigation']['languages']
+    assert {item['language'] for item in languages} == {'en', 'cn', 'zh-Hant', 'fr', 'ja', 'ru', 'vi'}
+    assert languages[0]['tabs'][0]['groups'][0]['pages'][0] == 'api-reference/en/conventions'
+    for language in languages:
         language.get('footer',{}).get('socials',{}).pop('telegram',None)
     write_json(output/'docs.json',config)
     bundle = (generator/'test_docs.data.js').read_text(encoding='utf-8-sig')
