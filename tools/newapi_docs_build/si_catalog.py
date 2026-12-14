@@ -148,15 +148,16 @@ def guides(output, lang, active, cases, t, links):
     key = "```http\nAuthorization: Bearer $IAPI_API_KEY\n```"
     example = {path: curl(path, items[FIRST[path]]) for path, items in cases.items()}
     claude = curl(MESSAGES, sample(MESSAGES, FIRST[MESSAGES], t))
-    video = [example[VIDEO], t["poll"], "```bash\nTASK_ID='your_task_id'\n```", curl(STATUS), curl(DOWNLOAD)]
+    task = {"id": "task_example", "object": "video", "model": FIRST[VIDEO], "status": "queued"}
+    video = [example[VIDEO], "### " + t["result"], "```json\n" + json.dumps(task, indent=2) + "\n```", t["poll"], "```bash\nTASK_ID='your_task_id'\n```", curl(STATUS), curl(DOWNLOAD)]
     sections = [f'### [{t[label]}]({links[path]})\n\n`{path}`'
                 for path, (_, label, _) in ROUTES.items()]
     page(folder / "models.mdx", t["models"], *matrix(active, cases, t, links))
     page(folder / "overview.mdx", "IAPI", index, *sections)
-    page(api / "conventions.mdx", "IAPI API", t["access"], key, t["choose"], curl(MODELS), index,
+    page(api / "conventions.mdx", t["rules"], t["access"], key, t["choose"], curl(MODELS), index,
          f'## {t["example"]}', example[CHAT], t["retry"])
     for dest in (folder, api):
-        page(dest / "quickstart.mdx", t["start"], t["access"], t["choose"], curl(MODELS),
+        page(dest / "quickstart.mdx", t["start"], t["access"], t["first"], curl(MODELS),
              "## " + t["chat"], example[CHAT], "## " + t["image"], example[IMAGE],
              "## " + t["video"], *video, index)
         page(dest / "online-debug.mdx", t["debug"], t["try"],
@@ -164,8 +165,10 @@ def guides(output, lang, active, cases, t, links):
         page(dest / "ai-codegen.mdx", t["example"], index, "## OpenAI", example[CHAT],
              "## Anthropic Messages", claude, "## " + t["edit"], example[EDIT],
              "## Responses", example[RESPONSES], "## " + t["video"], *video)
-    page(folder / "multi-format.mdx", t["api"], *sections, "### Anthropic Messages", claude)
-    page(folder / "base-spec.mdx", "IAPI API", "`https://api.iapi.si`", key, t["choose"], t["retry"])
+    page(folder / "multi-format.mdx", t["format"], index, "## Chat Completions", example[CHAT],
+         "## Anthropic Messages", claude, "## " + t["edit"], example[EDIT],
+         "## " + t["video"], t["ref"], curl(VIDEO, cases[VIDEO]["vidu-q4"]), t["poll"])
+    page(folder / "base-spec.mdx", t["rules"], "`https://api.iapi.si`", key, t["choose"], t["retry"])
     page(folder / "security.mdx", "API Key", t["access"], key, t["secure"])
     errors = folder / "error-codes.mdx"
     errors.write_text(errors.read_text("utf8").rstrip() + "\n\n" + t["retry"] + "\n", encoding="utf8")
@@ -180,14 +183,23 @@ def guides(output, lang, active, cases, t, links):
              t["access"], code.replace("PROMPT", json.dumps(t["ask"], ensure_ascii=False)), index)
     skills = folder / "skills"
     install = "```bash\nnpx skills add https://docs.iapi.si\nexport NEWAPI_API_KEY=\"$IAPI_API_KEY\"\n```"
-    for name in ("overview", "quickstart", "agent-install"):
-        page(skills / (name + ".mdx"), "IAPI Skills" if name == "overview" else t["start"],
-             "Node.js 18+ · `newapi-image` · `newapi-video`", t["access"], install, t["secure"])
+    page(skills / "overview.mdx", "IAPI Skills",
+         f'[{t["start"]}](/{lang}/skills/quickstart) · [{t["verify"]}](/{lang}/skills/agent-install)',
+         f'[`newapi-image`](/{lang}/skills/image) · {t["create"]} · {t["edit"]}',
+         f'[`newapi-video`](/{lang}/skills/video) · {t["submit"]} · {t["query"]} · {t["download"]}')
+    page(skills / "quickstart.mdx", t["start"], "Node.js 18+", t["access"], install, t["secure"],
+         f'[{t["verify"]}](/{lang}/skills/agent-install)')
+    page(skills / "agent-install.mdx", t["verify"], t["check"],
+         "```bash\nnode scripts/newapi-image.mjs models\n```",
+         "```bash\nnode scripts/newapi-video.mjs models\n```", index)
     for kind, path, cmd in [("image", IMAGE, "generate"), ("video", VIDEO, "sora-create")]:
         data = json.dumps(cases[path][FIRST[path]], ensure_ascii=False, indent=2)
-        page(skills / (kind + ".mdx"), t[kind], t["try"], "`request.json`",
+        page(skills / (kind + ".mdx"), t[kind], t["files"],
              f"```json\n{data}\n```", f"```bash\nnode scripts/newapi-{kind}.mjs {cmd} --json request.json\n```",
-             t["poll"] if path == VIDEO else index)
+             t["poll"] if path == VIDEO else index,
+             "```bash\nnode scripts/newapi-video.mjs sora-status --id \"$TASK_ID\"\n"
+             "node scripts/newapi-video.mjs sora-content --id \"$TASK_ID\" --out video.mp4\n```"
+             if path == VIDEO else f'[{t["edit"]}]({links[EDIT]})')
     (skills / "music.mdx").unlink()
 
 SDK = {
@@ -297,6 +309,10 @@ def publish_reference(output, lang, spec, active, cases, t, navigation):
             groups.setdefault(category, []).append(route.lstrip("/"))
             op.update(summary=t[title], tags=[t[category]])
             op["description"] = t["poll"] if path in (VIDEO, STATUS, DOWNLOAD) else t["choose"]
+            if path in (VIDEO, STATUS):
+                example = {"id": "task_example", "model": FIRST[VIDEO], "object": "video",
+                           "status": "queued" if path == VIDEO else "in_progress"}
+                op["responses"]["200"]["content"]["application/json"]["example"] = example
             if path == VIDEO:
                 op["description"] += "\n\n" + ", ".join(sorted(REFERENCE)) + " — " + t["ref"]
             if path == EDIT:
@@ -342,6 +358,25 @@ def publish_catalog(root, output, config):
         for response in spec["components"]["responses"].values():
             response.setdefault("description", "HTTP")
         file.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
+        declared = set()
+        for path, (_, _, endpoint) in ROUTES.items():
+            if not endpoint:
+                continue
+            entry = spec["paths"][path]["post"]["requestBody"]["content"]["application/json"]
+            requests_by_model = entry["examples"]
+            allowed = {name for name, endpoints in active.items() if endpoint in endpoints}
+            assert requests_by_model.keys() == allowed, (lang, path)
+            for name, example in requests_by_model.items():
+                body = example["value"]
+                assert body["model"] == name
+                if name in REFERENCE:
+                    assert body["image_urls"]
+                if path == VIDEO:
+                    assert type(body["duration"]) is int and body["duration"] > 0
+            declared.update(allowed)
+        matrix_text = (output / lang / "models.mdx").read_text("utf8")
+        published = re.findall(r"^\| `([^`]+)`", matrix_text, re.M)
+        assert len(published) == len(active) and set(published) == declared == set(active)
         print(f"{lang} · {len(active)} models · {sum(map(len, cases.values()))} examples")
     # The debugging bundle uses the same cases. Drop legacy model selectors,
     # upstream metadata and inactive operations.
@@ -357,20 +392,31 @@ def publish_catalog(root, output, config):
         op.update(summary=t[title], tags=[t[category]], description=t["choose"],
                   supported_models=list(cases.get(path, {})), interface_extension={},
                   default_cases=[{"__body": v} for v in cases.get(path, {}).values()] or [{}])
-        for param in op["body_params"]:
-            if param["name"] == "model":
-                param["enum"] = op["supported_models"]
+        for key in ("header_params", "query_params", "path_params", "body_params"):
+            for param in op[key]:
+                param.pop("description", None)
+                if param["name"] == "model":
+                    param["enum"] = op["supported_models"]
     bundle.write_text("window.TEST_DOCS_DATA = " + json.dumps(data, ensure_ascii=False, indent=2) + ";\n", encoding="utf8")
     shutil.rmtree(output / ".mintlify/skills/newapi-music")
-    video = output / ".mintlify/skills/newapi-video"
-    script = video / "scripts/newapi-video.mjs"
+    for family in ("image", "video"):
+        prune_skill(output / f".mintlify/skills/newapi-{family}", family)
+    return list(active)
+
+
+def prune_skill(directory, family):
+    script = directory / f"scripts/newapi-{family}.mjs"
     text = script.read_text("utf8")
     prefix, table = text.split("const COMMANDS = ", 1)
     original, suffix = table.split(";\nconst SLUG", 1)
     commands = {key: value for key, value in json.loads(original).items() if value["path"] in ROUTES}
     script.write_text(prefix + "const COMMANDS = " + json.dumps(commands, indent=2) + ";\nconst SLUG" + suffix, encoding="utf8")
-    skill = video / "SKILL.md"
-    lines = [line.replace("Sora-compatible and Seedance-compatible", "IAPI").replace("Sora-compatible ", "")
-             for line in skill.read_text("utf8").splitlines() if not line.startswith("- `seedance-")]
+    skill = directory / "SKILL.md"
+    lines = []
+    for line in skill.read_text("utf8").splitlines():
+        match = re.match(r"- `([a-z-]+)`:", line)
+        if match and match[1] not in commands:
+            continue
+        lines.append(line.replace("Sora-compatible and Seedance-compatible", "IAPI")
+                     .replace("Sora-compatible ", "").replace("a IAPI API key", "an IAPI key"))
     skill.write_text("\n".join(lines) + "\n", encoding="utf8")
-    return list(active)
