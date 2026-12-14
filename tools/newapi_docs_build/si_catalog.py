@@ -179,7 +179,7 @@ def guides(output, lang, active, cases, t, links):
         page(folder / f"sdk-{language}.mdx", {"nodejs": "Node.js", "python": "Python", "go": "Go"}[language],
              t["access"], code.replace("PROMPT", json.dumps(t["ask"], ensure_ascii=False)), index)
     skills = folder / "skills"
-    install = "```bash\nnpx skills add https://docs.iapi.si\nexport NEWAPI_API_KEY=\\"$IAPI_API_KEY\\"\n```"
+    install = "```bash\nnpx skills add https://docs.iapi.si\nexport NEWAPI_API_KEY=\"$IAPI_API_KEY\"\n```"
     for name in ("overview", "quickstart", "agent-install"):
         page(skills / (name + ".mdx"), "IAPI Skills" if name == "overview" else t["start"],
              "Node.js 18+ · `newapi-image` · `newapi-video`", t["access"], install, t["secure"])
