@@ -5880,6 +5880,11 @@
               "4k"
             ]
           },
+          "background": {
+            "type": "boolean",
+            "default": false,
+            "description": "時間がかかる場合は `background: true` を設定します。返された `id` で進捗を確認し、`completed` になったら `output[].url` から画像のリンクを取得します。"
+          },
           "n": {
             "type": "integer",
             "enum": [

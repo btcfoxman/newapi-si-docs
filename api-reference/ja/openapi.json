@@ -5881,6 +5881,11 @@
               "4k"
             ]
           },
+          "background": {
+            "type": "boolean",
+            "default": false,
+            "description": "Для долгих задач задайте `background: true`. Проверяйте статус по полученному `id`. При статусе `completed` ссылки на изображения доступны в `output[].url`."
+          },
           "n": {
             "type": "integer",
             "enum": [

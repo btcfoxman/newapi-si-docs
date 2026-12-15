@@ -5882,6 +5882,11 @@
               "4k"
             ]
           },
+          "background": {
+            "type": "boolean",
+            "default": false,
+            "description": "生成時間較長時，設定 `background: true`。以回傳的 `id` 查詢進度。狀態為 `completed` 時，從 `output[].url` 讀取圖片連結。"
+          },
           "n": {
             "type": "integer",
             "enum": [

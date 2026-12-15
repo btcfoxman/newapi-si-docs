@@ -5882,6 +5882,11 @@
               "4k"
             ]
           },
+          "background": {
+            "type": "boolean",
+            "default": false,
+            "description": "生成时间较长时，设置 `background: true`。用返回的 `id` 查询进度。状态为 `completed` 时，从 `output[].url` 读取图片链接。"
+          },
           "n": {
             "type": "integer",
             "enum": [

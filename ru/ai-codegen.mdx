@@ -34,11 +34,22 @@ curl "https://api.iapi.si/v1/images/edits" \
 
 ## Responses
 
+時間がかかる場合は `background: true` を設定します。返された `id` で進捗を確認し、`completed` になったら `output[].url` から画像のリンクを取得します。
+
 ```bash
 curl "https://api.iapi.si/v1/responses" \
   -H "Authorization: Bearer $IAPI_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"model": "gpt-image-2", "input": "На рассвете красная лодка скользит по озеру в тумане.", "tools": [{"type": "image_generation"}], "stream": false, "resolution": "1k"}'
+  -d '{"model": "gpt-image-2", "input": "На рассвете красная лодка скользит по озеру в тумане.", "tools": [{"type": "image_generation"}], "stream": false, "resolution": "1k", "background": true}'
+```
+
+```bash
+RESPONSE_ID='resp_...'
+```
+
+```bash
+curl "https://api.iapi.si/v1/responses/$RESPONSE_ID" \
+  -H "Authorization: Bearer $IAPI_API_KEY"
 ```
 
 ## Видео

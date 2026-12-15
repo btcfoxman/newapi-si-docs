@@ -34,11 +34,22 @@ curl "https://api.iapi.si/v1/images/edits" \
 
 ## Responses
 
+Для долгих задач задайте `background: true`. Проверяйте статус по полученному `id`. При статусе `completed` ссылки на изображения доступны в `output[].url`.
+
 ```bash
 curl "https://api.iapi.si/v1/responses" \
   -H "Authorization: Bearer $IAPI_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"model": "gpt-image-2", "input": "朝もやの湖を赤い小舟が静かに進む。", "tools": [{"type": "image_generation"}], "stream": false, "resolution": "1k"}'
+  -d '{"model": "gpt-image-2", "input": "朝もやの湖を赤い小舟が静かに進む。", "tools": [{"type": "image_generation"}], "stream": false, "resolution": "1k", "background": true}'
+```
+
+```bash
+RESPONSE_ID='resp_...'
+```
+
+```bash
+curl "https://api.iapi.si/v1/responses/$RESPONSE_ID" \
+  -H "Authorization: Bearer $IAPI_API_KEY"
 ```
 
 ## 動画

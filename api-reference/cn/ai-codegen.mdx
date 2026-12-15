@@ -34,11 +34,22 @@ curl "https://api.iapi.si/v1/images/edits" \
 
 ## Responses
 
+生成时间较长时，设置 `background: true`。用返回的 `id` 查询进度。状态为 `completed` 时，从 `output[].url` 读取图片链接。
+
 ```bash
 curl "https://api.iapi.si/v1/responses" \
   -H "Authorization: Bearer $IAPI_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"model": "gpt-image-2", "input": "晨雾中的湖面，一艘红色小船缓缓驶过。", "tools": [{"type": "image_generation"}], "stream": false, "resolution": "1k"}'
+  -d '{"model": "gpt-image-2", "input": "晨雾中的湖面，一艘红色小船缓缓驶过。", "tools": [{"type": "image_generation"}], "stream": false, "resolution": "1k", "background": true}'
+```
+
+```bash
+RESPONSE_ID='resp_...'
+```
+
+```bash
+curl "https://api.iapi.si/v1/responses/$RESPONSE_ID" \
+  -H "Authorization: Bearer $IAPI_API_KEY"
 ```
 
 ## 视频

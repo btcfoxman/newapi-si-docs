@@ -34,11 +34,22 @@ curl "https://api.iapi.si/v1/images/edits" \
 
 ## Responses
 
+For longer jobs, set `background: true`. Poll with the returned `id`. When the status is `completed`, read the image links from `output[].url`.
+
 ```bash
 curl "https://api.iapi.si/v1/responses" \
   -H "Authorization: Bearer $IAPI_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"model": "gpt-image-2", "input": "A red boat glides across a misty lake at sunrise.", "tools": [{"type": "image_generation"}], "stream": false, "resolution": "1k"}'
+  -d '{"model": "gpt-image-2", "input": "A red boat glides across a misty lake at sunrise.", "tools": [{"type": "image_generation"}], "stream": false, "resolution": "1k", "background": true}'
+```
+
+```bash
+RESPONSE_ID='resp_...'
+```
+
+```bash
+curl "https://api.iapi.si/v1/responses/$RESPONSE_ID" \
+  -H "Authorization: Bearer $IAPI_API_KEY"
 ```
 
 ## Video

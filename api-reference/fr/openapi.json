@@ -5876,6 +5876,11 @@
               "4k"
             ]
           },
+          "background": {
+            "type": "boolean",
+            "default": false,
+            "description": "Pour les tâches longues, activez `background: true`. Suivez la progression avec le champ `id` reçu. Au statut `completed`, les liens figurent dans `output[].url`."
+          },
           "n": {
             "type": "integer",
             "enum": [

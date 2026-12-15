@@ -5880,6 +5880,11 @@
               "4k"
             ]
           },
+          "background": {
+            "type": "boolean",
+            "default": false,
+            "description": "For longer jobs, set `background: true`. Poll with the returned `id`. When the status is `completed`, read the image links from `output[].url`."
+          },
           "n": {
             "type": "integer",
             "enum": [

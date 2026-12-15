@@ -5880,6 +5880,11 @@
               "4k"
             ]
           },
+          "background": {
+            "type": "boolean",
+            "default": false,
+            "description": "Với tác vụ dài, đặt `background: true`. Dùng `id` trả về để kiểm tra tiến độ. Khi trạng thái là `completed`, lấy liên kết ảnh từ `output[].url`."
+          },
           "n": {
             "type": "integer",
             "enum": [
