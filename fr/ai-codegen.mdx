@@ -29,7 +29,7 @@ curl "https://api.iapi.si/v1/messages" \
 curl "https://api.iapi.si/v1/images/edits" \
   -H "Authorization: Bearer $IAPI_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"model": "gpt-image-2", "prompt": "Donne au ciel les tons chauds du coucher de soleil.", "image": "https://docs.iapi.si/public/assets/logo.webp"}'
+  -d '{"model": "gpt-image-2", "prompt": "Donne au ciel les tons chauds du coucher de soleil.", "image": "https://docs.iapi.si/public/assets/logo.webp", "resolution": "1k"}'
 ```
 
 ## Responses
@@ -38,7 +38,7 @@ curl "https://api.iapi.si/v1/images/edits" \
 curl "https://api.iapi.si/v1/responses" \
   -H "Authorization: Bearer $IAPI_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"model": "gpt-image-2", "input": "Une barque rouge glisse sur un lac brumeux à l’aube.", "tools": [{"type": "image_generation"}], "stream": false}'
+  -d '{"model": "gpt-image-2", "input": "Une barque rouge glisse sur un lac brumeux à l’aube.", "tools": [{"type": "image_generation"}], "stream": false, "resolution": "1k"}'
 ```
 
 ## Vidéo
@@ -47,7 +47,7 @@ curl "https://api.iapi.si/v1/responses" \
 curl "https://api.iapi.si/v1/videos" \
   -H "Authorization: Bearer $IAPI_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"model": "sd-2-5", "prompt": "Une barque rouge glisse sur un lac brumeux à l’aube.", "duration": 5}'
+  -d '{"model": "sd-2-5", "prompt": "Une barque rouge glisse sur un lac brumeux à l’aube.", "duration": 5, "resolution": "720p"}'
 ```
 
 ### Exemple de réponse

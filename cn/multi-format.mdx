@@ -29,7 +29,7 @@ curl "https://api.iapi.si/v1/messages" \
 curl "https://api.iapi.si/v1/images/edits" \
   -H "Authorization: Bearer $IAPI_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"model": "gpt-image-2", "prompt": "将天空改成日落时的暖色调。", "image": "https://docs.iapi.si/public/assets/logo.webp"}'
+  -d '{"model": "gpt-image-2", "prompt": "将天空改成日落时的暖色调。", "image": "https://docs.iapi.si/public/assets/logo.webp", "resolution": "1k"}'
 ```
 
 ## 视频
@@ -40,7 +40,7 @@ curl "https://api.iapi.si/v1/images/edits" \
 curl "https://api.iapi.si/v1/videos" \
   -H "Authorization: Bearer $IAPI_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"model": "vidu-q4", "prompt": "晨雾中的湖面，一艘红色小船缓缓驶过。", "duration": 5, "image_urls": ["https://docs.iapi.si/public/assets/logo.webp"]}'
+  -d '{"model": "vidu-q4", "prompt": "晨雾中的湖面，一艘红色小船缓缓驶过。", "duration": 5, "image_urls": ["https://docs.iapi.si/public/assets/logo.webp"], "resolution": "720p"}'
 ```
 
 保存返回的 `id`，用它查询进度。状态为 `completed` 时下载视频。`failed` 时检查错误信息。

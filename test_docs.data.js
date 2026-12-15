@@ -1,6 +1,151 @@
 window.TEST_DOCS_DATA = {
   "OPS": [
     {
+      "id": "GET /suno/fetch/{task_id}",
+      "method": "GET",
+      "path": "/suno/fetch/{task_id}",
+      "summary": "Check music status",
+      "tags": [
+        "Music"
+      ],
+      "needs_auth": true,
+      "path_params": [
+        {
+          "name": "task_id",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "query_params": [],
+      "header_params": [],
+      "body_params": [
+        {
+          "name": "task_id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "id",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "supported_models": [],
+      "request_content_types": [],
+      "default_content_type": "",
+      "default_cases": [
+        {}
+      ],
+      "drift_status": "ok",
+      "drift_count": 0,
+      "drift_types": [],
+      "doc_source": "relay-openapi+contract-transform",
+      "interface_extension": {},
+      "description": "Use `GET /v1/models` to check access for your key. Copy the full model ID, including its capitalization."
+    },
+    {
+      "id": "POST /suno/submit/music",
+      "method": "POST",
+      "path": "/suno/submit/music",
+      "summary": "Generate music",
+      "tags": [
+        "Music"
+      ],
+      "needs_auth": true,
+      "path_params": [],
+      "query_params": [],
+      "header_params": [],
+      "body_params": [
+        {
+          "name": "model",
+          "required": true,
+          "type": "string",
+          "enum": [
+            "sd-music-1.0-preview"
+          ]
+        },
+        {
+          "name": "upstream_model",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "prompt",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "duration",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "extraParams",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "name": "make_instrumental",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "light_music",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "pure_music",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "custom_mode",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "tags",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "lyrics",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "supported_models": [
+        "sd-music-1.0-preview"
+      ],
+      "request_content_types": [
+        "application/json"
+      ],
+      "default_content_type": "application/json",
+      "default_cases": [
+        {
+          "__body": {
+            "model": "sd-music-1.0-preview",
+            "prompt": "Upbeat piano with soft drums",
+            "duration": 30
+          }
+        }
+      ],
+      "drift_status": "ok",
+      "drift_count": 0,
+      "drift_types": [],
+      "doc_source": "relay-openapi+contract-transform",
+      "interface_extension": {},
+      "description": "Use `GET /v1/models` to check access for your key. Copy the full model ID, including its capitalization."
+    },
+    {
       "id": "POST /v1/chat/completions",
       "method": "POST",
       "path": "/v1/chat/completions",
@@ -475,12 +620,9 @@ window.TEST_DOCS_DATA = {
           "type": "string",
           "enum": [
             "gpt-image-2",
-            "gpt-image-2-2k",
-            "gpt-image-2-4k",
             "gpt-image-2.5-flare",
-            "gpt-image-2.5-flare-2k",
             "gpt-image-2.5-sunburst",
-            "gpt-image-2.5-sunburst-2k",
+            "mj-v8.2",
             "muse-image",
             "nano-banana-2-lite",
             "nano-banana-2.1",
@@ -545,12 +687,9 @@ window.TEST_DOCS_DATA = {
       ],
       "supported_models": [
         "gpt-image-2",
-        "gpt-image-2-2k",
-        "gpt-image-2-4k",
         "gpt-image-2.5-flare",
-        "gpt-image-2.5-flare-2k",
         "gpt-image-2.5-sunburst",
-        "gpt-image-2.5-sunburst-2k",
+        "mj-v8.2",
         "muse-image",
         "nano-banana-2-lite",
         "nano-banana-2.1",
@@ -566,77 +705,65 @@ window.TEST_DOCS_DATA = {
           "__body": {
             "model": "gpt-image-2",
             "prompt": "Give the sky the warm colors of sunset.",
-            "image": "https://docs.iapi.si/public/assets/logo.webp"
-          }
-        },
-        {
-          "__body": {
-            "model": "gpt-image-2-2k",
-            "prompt": "Give the sky the warm colors of sunset.",
-            "image": "https://docs.iapi.si/public/assets/logo.webp"
-          }
-        },
-        {
-          "__body": {
-            "model": "gpt-image-2-4k",
-            "prompt": "Give the sky the warm colors of sunset.",
-            "image": "https://docs.iapi.si/public/assets/logo.webp"
+            "image": "https://docs.iapi.si/public/assets/logo.webp",
+            "resolution": "1k"
           }
         },
         {
           "__body": {
             "model": "gpt-image-2.5-flare",
             "prompt": "Give the sky the warm colors of sunset.",
-            "image": "https://docs.iapi.si/public/assets/logo.webp"
-          }
-        },
-        {
-          "__body": {
-            "model": "gpt-image-2.5-flare-2k",
-            "prompt": "Give the sky the warm colors of sunset.",
-            "image": "https://docs.iapi.si/public/assets/logo.webp"
+            "image": "https://docs.iapi.si/public/assets/logo.webp",
+            "resolution": "1k"
           }
         },
         {
           "__body": {
             "model": "gpt-image-2.5-sunburst",
             "prompt": "Give the sky the warm colors of sunset.",
-            "image": "https://docs.iapi.si/public/assets/logo.webp"
+            "image": "https://docs.iapi.si/public/assets/logo.webp",
+            "resolution": "1k"
           }
         },
         {
           "__body": {
-            "model": "gpt-image-2.5-sunburst-2k",
+            "model": "mj-v8.2",
             "prompt": "Give the sky the warm colors of sunset.",
-            "image": "https://docs.iapi.si/public/assets/logo.webp"
+            "image": "https://docs.iapi.si/public/assets/logo.webp",
+            "resolution": "1k",
+            "n": 4
           }
         },
         {
           "__body": {
             "model": "muse-image",
             "prompt": "Give the sky the warm colors of sunset.",
-            "image": "https://docs.iapi.si/public/assets/logo.webp"
+            "image": "https://docs.iapi.si/public/assets/logo.webp",
+            "resolution": "1k"
           }
         },
         {
           "__body": {
             "model": "nano-banana-2-lite",
             "prompt": "Give the sky the warm colors of sunset.",
-            "image": "https://docs.iapi.si/public/assets/logo.webp"
+            "image": "https://docs.iapi.si/public/assets/logo.webp",
+            "resolution": "1k"
           }
         },
         {
           "__body": {
             "model": "nano-banana-2.1",
             "prompt": "Give the sky the warm colors of sunset.",
-            "image": "https://docs.iapi.si/public/assets/logo.webp"
+            "image": "https://docs.iapi.si/public/assets/logo.webp",
+            "resolution": "1k"
           }
         },
         {
           "__body": {
             "model": "nano-banana-3",
             "prompt": "Give the sky the warm colors of sunset.",
-            "image": "https://docs.iapi.si/public/assets/logo.webp"
+            "image": "https://docs.iapi.si/public/assets/logo.webp",
+            "resolution": "1k"
           }
         }
       ],
@@ -666,12 +793,9 @@ window.TEST_DOCS_DATA = {
           "type": "string",
           "enum": [
             "gpt-image-2",
-            "gpt-image-2-2k",
-            "gpt-image-2-4k",
             "gpt-image-2.5-flare",
-            "gpt-image-2.5-flare-2k",
             "gpt-image-2.5-sunburst",
-            "gpt-image-2.5-sunburst-2k",
+            "mj-v8.2",
             "muse-image",
             "nano-banana-2-lite",
             "nano-banana-2.1",
@@ -737,12 +861,9 @@ window.TEST_DOCS_DATA = {
       ],
       "supported_models": [
         "gpt-image-2",
-        "gpt-image-2-2k",
-        "gpt-image-2-4k",
         "gpt-image-2.5-flare",
-        "gpt-image-2.5-flare-2k",
         "gpt-image-2.5-sunburst",
-        "gpt-image-2.5-sunburst-2k",
+        "mj-v8.2",
         "muse-image",
         "nano-banana-2-lite",
         "nano-banana-2.1",
@@ -757,73 +878,65 @@ window.TEST_DOCS_DATA = {
         {
           "__body": {
             "model": "gpt-image-2",
-            "prompt": "A red boat glides across a misty lake at sunrise."
-          }
-        },
-        {
-          "__body": {
-            "model": "gpt-image-2-2k",
-            "prompt": "A red boat glides across a misty lake at sunrise."
-          }
-        },
-        {
-          "__body": {
-            "model": "gpt-image-2-4k",
-            "prompt": "A red boat glides across a misty lake at sunrise."
+            "prompt": "A red boat glides across a misty lake at sunrise.",
+            "resolution": "1k"
           }
         },
         {
           "__body": {
             "model": "gpt-image-2.5-flare",
-            "prompt": "A red boat glides across a misty lake at sunrise."
-          }
-        },
-        {
-          "__body": {
-            "model": "gpt-image-2.5-flare-2k",
-            "prompt": "A red boat glides across a misty lake at sunrise."
+            "prompt": "A red boat glides across a misty lake at sunrise.",
+            "resolution": "1k"
           }
         },
         {
           "__body": {
             "model": "gpt-image-2.5-sunburst",
-            "prompt": "A red boat glides across a misty lake at sunrise."
+            "prompt": "A red boat glides across a misty lake at sunrise.",
+            "resolution": "1k"
           }
         },
         {
           "__body": {
-            "model": "gpt-image-2.5-sunburst-2k",
-            "prompt": "A red boat glides across a misty lake at sunrise."
+            "model": "mj-v8.2",
+            "prompt": "A red boat glides across a misty lake at sunrise.",
+            "resolution": "1k",
+            "n": 4
           }
         },
         {
           "__body": {
             "model": "muse-image",
-            "prompt": "A red boat glides across a misty lake at sunrise."
+            "prompt": "A red boat glides across a misty lake at sunrise.",
+            "resolution": "1k"
           }
         },
         {
           "__body": {
             "model": "nano-banana-2-lite",
-            "prompt": "A red boat glides across a misty lake at sunrise."
+            "prompt": "A red boat glides across a misty lake at sunrise.",
+            "resolution": "1k"
           }
         },
         {
           "__body": {
             "model": "nano-banana-2.1",
-            "prompt": "A red boat glides across a misty lake at sunrise."
+            "prompt": "A red boat glides across a misty lake at sunrise.",
+            "resolution": "1k"
           }
         },
         {
           "__body": {
             "model": "nano-banana-3",
-            "prompt": "A red boat glides across a misty lake at sunrise."
+            "prompt": "A red boat glides across a misty lake at sunrise.",
+            "resolution": "1k"
           }
         },
         {
           "__body": {
             "model": "seedream-5.0-pro",
-            "prompt": "A red boat glides across a misty lake at sunrise."
+            "prompt": "A red boat glides across a misty lake at sunrise.",
+            "resolution": "1.5k"
           }
         }
       ],
@@ -909,12 +1022,9 @@ window.TEST_DOCS_DATA = {
           "type": "string",
           "enum": [
             "gpt-image-2",
-            "gpt-image-2-2k",
-            "gpt-image-2-4k",
             "gpt-image-2.5-flare",
-            "gpt-image-2.5-flare-2k",
             "gpt-image-2.5-sunburst",
-            "gpt-image-2.5-sunburst-2k",
+            "mj-v8.2",
             "muse-image",
             "nano-banana-2-lite",
             "nano-banana-2.1",
@@ -984,12 +1094,9 @@ window.TEST_DOCS_DATA = {
       ],
       "supported_models": [
         "gpt-image-2",
-        "gpt-image-2-2k",
-        "gpt-image-2-4k",
         "gpt-image-2.5-flare",
-        "gpt-image-2.5-flare-2k",
         "gpt-image-2.5-sunburst",
-        "gpt-image-2.5-sunburst-2k",
+        "mj-v8.2",
         "muse-image",
         "nano-banana-2-lite",
         "nano-banana-2.1",
@@ -1009,31 +1116,8 @@ window.TEST_DOCS_DATA = {
                 "type": "image_generation"
               }
             ],
-            "stream": false
-          }
-        },
-        {
-          "__body": {
-            "model": "gpt-image-2-2k",
-            "input": "A red boat glides across a misty lake at sunrise.",
-            "tools": [
-              {
-                "type": "image_generation"
-              }
-            ],
-            "stream": false
-          }
-        },
-        {
-          "__body": {
-            "model": "gpt-image-2-4k",
-            "input": "A red boat glides across a misty lake at sunrise.",
-            "tools": [
-              {
-                "type": "image_generation"
-              }
-            ],
-            "stream": false
+            "stream": false,
+            "resolution": "1k"
           }
         },
         {
@@ -1045,19 +1129,8 @@ window.TEST_DOCS_DATA = {
                 "type": "image_generation"
               }
             ],
-            "stream": false
-          }
-        },
-        {
-          "__body": {
-            "model": "gpt-image-2.5-flare-2k",
-            "input": "A red boat glides across a misty lake at sunrise.",
-            "tools": [
-              {
-                "type": "image_generation"
-              }
-            ],
-            "stream": false
+            "stream": false,
+            "resolution": "1k"
           }
         },
         {
@@ -1069,19 +1142,22 @@ window.TEST_DOCS_DATA = {
                 "type": "image_generation"
               }
             ],
-            "stream": false
+            "stream": false,
+            "resolution": "1k"
           }
         },
         {
           "__body": {
-            "model": "gpt-image-2.5-sunburst-2k",
+            "model": "mj-v8.2",
             "input": "A red boat glides across a misty lake at sunrise.",
             "tools": [
               {
                 "type": "image_generation"
               }
             ],
-            "stream": false
+            "stream": false,
+            "resolution": "1k",
+            "n": 4
           }
         },
         {
@@ -1093,7 +1169,8 @@ window.TEST_DOCS_DATA = {
                 "type": "image_generation"
               }
             ],
-            "stream": false
+            "stream": false,
+            "resolution": "1k"
           }
         },
         {
@@ -1105,7 +1182,8 @@ window.TEST_DOCS_DATA = {
                 "type": "image_generation"
               }
             ],
-            "stream": false
+            "stream": false,
+            "resolution": "1k"
           }
         },
         {
@@ -1117,7 +1195,8 @@ window.TEST_DOCS_DATA = {
                 "type": "image_generation"
               }
             ],
-            "stream": false
+            "stream": false,
+            "resolution": "1k"
           }
         },
         {
@@ -1129,7 +1208,8 @@ window.TEST_DOCS_DATA = {
                 "type": "image_generation"
               }
             ],
-            "stream": false
+            "stream": false,
+            "resolution": "1k"
           }
         }
       ],
@@ -1162,37 +1242,21 @@ window.TEST_DOCS_DATA = {
             "hailuo-2.3",
             "happyhorse-1.0",
             "happyhorse-1.1",
-            "happyhorse-1.1-1080p",
             "happywan",
-            "happywan-1080p",
-            "happywan-480p",
             "kling-4.0",
-            "kling-4.0-1080p",
-            "magi-2-1080p",
+            "kling-pre-4.5",
+            "magi-2",
             "minimax-h3",
-            "minimax-h3-768p",
             "muse-video",
             "omni-flash-1.2",
+            "pixverse-v7",
             "sd-2-0",
-            "sd-2-0-1080p",
-            "sd-2-0-480p",
-            "sd-2-0-4k",
             "sd-2-0-fast",
-            "sd-2-0-fast-480p",
             "sd-2-0-mini",
-            "sd-2-0-mini-480p",
-            "sd-2-5-1080p",
-            "sd-2-5-480p",
-            "sd-2-5-4k",
             "sd-2-5-flash",
-            "sd-2-5-flash-480p",
             "vidu-q4",
-            "vidu-q4-540p",
             "wan-3.0",
-            "wan-3.0-1080p",
-            "wan-3.0-480p",
-            "wan-3.0-prime",
-            "wan-3.0-prime-1080p"
+            "wan-3.0-prime"
           ]
         },
         {
@@ -1321,37 +1385,21 @@ window.TEST_DOCS_DATA = {
         "hailuo-2.3",
         "happyhorse-1.0",
         "happyhorse-1.1",
-        "happyhorse-1.1-1080p",
         "happywan",
-        "happywan-1080p",
-        "happywan-480p",
         "kling-4.0",
-        "kling-4.0-1080p",
-        "magi-2-1080p",
+        "kling-pre-4.5",
+        "magi-2",
         "minimax-h3",
-        "minimax-h3-768p",
         "muse-video",
         "omni-flash-1.2",
+        "pixverse-v7",
         "sd-2-0",
-        "sd-2-0-1080p",
-        "sd-2-0-480p",
-        "sd-2-0-4k",
         "sd-2-0-fast",
-        "sd-2-0-fast-480p",
         "sd-2-0-mini",
-        "sd-2-0-mini-480p",
-        "sd-2-5-1080p",
-        "sd-2-5-480p",
-        "sd-2-5-4k",
         "sd-2-5-flash",
-        "sd-2-5-flash-480p",
         "vidu-q4",
-        "vidu-q4-540p",
         "wan-3.0",
-        "wan-3.0-1080p",
-        "wan-3.0-480p",
-        "wan-3.0-prime",
-        "wan-3.0-prime-1080p"
+        "wan-3.0-prime"
       ],
       "request_content_types": [
         "application/json"
@@ -1362,7 +1410,8 @@ window.TEST_DOCS_DATA = {
           "__body": {
             "model": "sd-2-5",
             "prompt": "A red boat glides across a misty lake at sunrise.",
-            "duration": 5
+            "duration": 5,
+            "resolution": "720p"
           }
         },
         {
@@ -1372,189 +1421,120 @@ window.TEST_DOCS_DATA = {
             "duration": 6,
             "image_urls": [
               "https://docs.iapi.si/public/assets/logo.webp"
-            ]
+            ],
+            "resolution": "768p"
           }
         },
         {
           "__body": {
             "model": "happyhorse-1.0",
             "prompt": "A red boat glides across a misty lake at sunrise.",
-            "duration": 5
+            "duration": 5,
+            "resolution": "720p"
           }
         },
         {
           "__body": {
             "model": "happyhorse-1.1",
             "prompt": "A red boat glides across a misty lake at sunrise.",
-            "duration": 5
-          }
-        },
-        {
-          "__body": {
-            "model": "happyhorse-1.1-1080p",
-            "prompt": "A red boat glides across a misty lake at sunrise.",
-            "duration": 5
+            "duration": 5,
+            "resolution": "720p"
           }
         },
         {
           "__body": {
             "model": "happywan",
             "prompt": "A red boat glides across a misty lake at sunrise.",
-            "duration": 5
-          }
-        },
-        {
-          "__body": {
-            "model": "happywan-1080p",
-            "prompt": "A red boat glides across a misty lake at sunrise.",
-            "duration": 5
-          }
-        },
-        {
-          "__body": {
-            "model": "happywan-480p",
-            "prompt": "A red boat glides across a misty lake at sunrise.",
-            "duration": 5
+            "duration": 5,
+            "resolution": "720p"
           }
         },
         {
           "__body": {
             "model": "kling-4.0",
             "prompt": "A red boat glides across a misty lake at sunrise.",
-            "duration": 5
+            "duration": 5,
+            "resolution": "720p"
           }
         },
         {
           "__body": {
-            "model": "kling-4.0-1080p",
+            "model": "kling-pre-4.5",
             "prompt": "A red boat glides across a misty lake at sunrise.",
-            "duration": 5
+            "duration": 5,
+            "resolution": "480p"
           }
         },
         {
           "__body": {
-            "model": "magi-2-1080p",
+            "model": "magi-2",
             "prompt": "A red boat glides across a misty lake at sunrise.",
-            "duration": 5
+            "duration": 5,
+            "resolution": "1080p"
           }
         },
         {
           "__body": {
             "model": "minimax-h3",
             "prompt": "A red boat glides across a misty lake at sunrise.",
-            "duration": 5
-          }
-        },
-        {
-          "__body": {
-            "model": "minimax-h3-768p",
-            "prompt": "A red boat glides across a misty lake at sunrise.",
-            "duration": 5
+            "duration": 5,
+            "resolution": "2k"
           }
         },
         {
           "__body": {
             "model": "muse-video",
             "prompt": "A red boat glides across a misty lake at sunrise.",
-            "duration": 5
+            "duration": 5,
+            "resolution": "720p"
           }
         },
         {
           "__body": {
             "model": "omni-flash-1.2",
             "prompt": "A red boat glides across a misty lake at sunrise.",
-            "duration": 5
+            "duration": 5,
+            "resolution": "720p"
+          }
+        },
+        {
+          "__body": {
+            "model": "pixverse-v7",
+            "prompt": "A red boat glides across a misty lake at sunrise.",
+            "duration": 5,
+            "resolution": "720p"
           }
         },
         {
           "__body": {
             "model": "sd-2-0",
             "prompt": "A red boat glides across a misty lake at sunrise.",
-            "duration": 5
-          }
-        },
-        {
-          "__body": {
-            "model": "sd-2-0-1080p",
-            "prompt": "A red boat glides across a misty lake at sunrise.",
-            "duration": 5
-          }
-        },
-        {
-          "__body": {
-            "model": "sd-2-0-480p",
-            "prompt": "A red boat glides across a misty lake at sunrise.",
-            "duration": 5
-          }
-        },
-        {
-          "__body": {
-            "model": "sd-2-0-4k",
-            "prompt": "A red boat glides across a misty lake at sunrise.",
-            "duration": 5
+            "duration": 5,
+            "resolution": "720p"
           }
         },
         {
           "__body": {
             "model": "sd-2-0-fast",
             "prompt": "A red boat glides across a misty lake at sunrise.",
-            "duration": 5
-          }
-        },
-        {
-          "__body": {
-            "model": "sd-2-0-fast-480p",
-            "prompt": "A red boat glides across a misty lake at sunrise.",
-            "duration": 5
+            "duration": 5,
+            "resolution": "720p"
           }
         },
         {
           "__body": {
             "model": "sd-2-0-mini",
             "prompt": "A red boat glides across a misty lake at sunrise.",
-            "duration": 5
-          }
-        },
-        {
-          "__body": {
-            "model": "sd-2-0-mini-480p",
-            "prompt": "A red boat glides across a misty lake at sunrise.",
-            "duration": 5
-          }
-        },
-        {
-          "__body": {
-            "model": "sd-2-5-1080p",
-            "prompt": "A red boat glides across a misty lake at sunrise.",
-            "duration": 5
-          }
-        },
-        {
-          "__body": {
-            "model": "sd-2-5-480p",
-            "prompt": "A red boat glides across a misty lake at sunrise.",
-            "duration": 5
-          }
-        },
-        {
-          "__body": {
-            "model": "sd-2-5-4k",
-            "prompt": "A red boat glides across a misty lake at sunrise.",
-            "duration": 5
+            "duration": 5,
+            "resolution": "720p"
           }
         },
         {
           "__body": {
             "model": "sd-2-5-flash",
             "prompt": "A red boat glides across a misty lake at sunrise.",
-            "duration": 5
-          }
-        },
-        {
-          "__body": {
-            "model": "sd-2-5-flash-480p",
-            "prompt": "A red boat glides across a misty lake at sunrise.",
-            "duration": 5
+            "duration": 5,
+            "resolution": "720p"
           }
         },
         {
@@ -1564,52 +1544,24 @@ window.TEST_DOCS_DATA = {
             "duration": 5,
             "image_urls": [
               "https://docs.iapi.si/public/assets/logo.webp"
-            ]
-          }
-        },
-        {
-          "__body": {
-            "model": "vidu-q4-540p",
-            "prompt": "A red boat glides across a misty lake at sunrise.",
-            "duration": 5,
-            "image_urls": [
-              "https://docs.iapi.si/public/assets/logo.webp"
-            ]
+            ],
+            "resolution": "720p"
           }
         },
         {
           "__body": {
             "model": "wan-3.0",
             "prompt": "A red boat glides across a misty lake at sunrise.",
-            "duration": 5
-          }
-        },
-        {
-          "__body": {
-            "model": "wan-3.0-1080p",
-            "prompt": "A red boat glides across a misty lake at sunrise.",
-            "duration": 5
-          }
-        },
-        {
-          "__body": {
-            "model": "wan-3.0-480p",
-            "prompt": "A red boat glides across a misty lake at sunrise.",
-            "duration": 5
+            "duration": 5,
+            "resolution": "720p"
           }
         },
         {
           "__body": {
             "model": "wan-3.0-prime",
             "prompt": "A red boat glides across a misty lake at sunrise.",
-            "duration": 5
-          }
-        },
-        {
-          "__body": {
-            "model": "wan-3.0-prime-1080p",
-            "prompt": "A red boat glides across a misty lake at sunrise.",
-            "duration": 5
+            "duration": 5,
+            "resolution": "720p"
           }
         }
       ],

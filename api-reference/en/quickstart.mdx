@@ -26,7 +26,7 @@ curl "https://api.iapi.si/v1/chat/completions" \
 curl "https://api.iapi.si/v1/images/generations" \
   -H "Authorization: Bearer $IAPI_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"model": "gpt-image-2", "prompt": "A red boat glides across a misty lake at sunrise."}'
+  -d '{"model": "gpt-image-2", "prompt": "A red boat glides across a misty lake at sunrise.", "resolution": "1k"}'
 ```
 
 ## Video
@@ -35,7 +35,7 @@ curl "https://api.iapi.si/v1/images/generations" \
 curl "https://api.iapi.si/v1/videos" \
   -H "Authorization: Bearer $IAPI_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"model": "sd-2-5", "prompt": "A red boat glides across a misty lake at sunrise.", "duration": 5}'
+  -d '{"model": "sd-2-5", "prompt": "A red boat glides across a misty lake at sunrise.", "duration": 5, "resolution": "720p"}'
 ```
 
 ### Example response
@@ -64,6 +64,26 @@ curl "https://api.iapi.si/v1/videos/$TASK_ID" \
 curl "https://api.iapi.si/v1/videos/$TASK_ID/content" \
   -H "Authorization: Bearer $IAPI_API_KEY" \
   -L -o video.mp4
+```
+
+## Music
+
+```bash
+curl "https://api.iapi.si/suno/submit/music" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "sd-music-1.0-preview", "prompt": "Upbeat piano with soft drums", "duration": 30}'
+```
+
+Use `data` as the task ID. On success, read `data.data[0].audio_url`.
+
+```bash
+TASK_ID='your_task_id'
+```
+
+```bash
+curl "https://api.iapi.si/suno/fetch/$TASK_ID" \
+  -H "Authorization: Bearer $IAPI_API_KEY"
 ```
 
 [Available models](/en/models)

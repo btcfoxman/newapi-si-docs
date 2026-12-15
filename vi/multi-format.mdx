@@ -29,7 +29,7 @@ curl "https://api.iapi.si/v1/messages" \
 curl "https://api.iapi.si/v1/images/edits" \
   -H "Authorization: Bearer $IAPI_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"model": "gpt-image-2", "prompt": "Đổi màu bầu trời sang tông ấm của hoàng hôn.", "image": "https://docs.iapi.si/public/assets/logo.webp"}'
+  -d '{"model": "gpt-image-2", "prompt": "Đổi màu bầu trời sang tông ấm của hoàng hôn.", "image": "https://docs.iapi.si/public/assets/logo.webp", "resolution": "1k"}'
 ```
 
 ## Video
@@ -40,7 +40,7 @@ Cần ảnh đầu vào. Hãy thay URL mẫu bằng URL ảnh của bạn.
 curl "https://api.iapi.si/v1/videos" \
   -H "Authorization: Bearer $IAPI_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"model": "vidu-q4", "prompt": "Một chiếc thuyền đỏ lướt trên mặt hồ mờ sương lúc bình minh.", "duration": 5, "image_urls": ["https://docs.iapi.si/public/assets/logo.webp"]}'
+  -d '{"model": "vidu-q4", "prompt": "Một chiếc thuyền đỏ lướt trên mặt hồ mờ sương lúc bình minh.", "duration": 5, "image_urls": ["https://docs.iapi.si/public/assets/logo.webp"], "resolution": "720p"}'
 ```
 
 Lưu `id` để kiểm tra tiến độ. Tải video khi trạng thái là `completed`. Nếu là `failed`, hãy xem thông báo lỗi.

@@ -29,7 +29,7 @@ curl "https://api.iapi.si/v1/messages" \
 curl "https://api.iapi.si/v1/images/edits" \
   -H "Authorization: Bearer $IAPI_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"model": "gpt-image-2", "prompt": "Give the sky the warm colors of sunset.", "image": "https://docs.iapi.si/public/assets/logo.webp"}'
+  -d '{"model": "gpt-image-2", "prompt": "Give the sky the warm colors of sunset.", "image": "https://docs.iapi.si/public/assets/logo.webp", "resolution": "1k"}'
 ```
 
 ## Video
@@ -40,7 +40,7 @@ An input image is required. Replace the sample URL with your image URL.
 curl "https://api.iapi.si/v1/videos" \
   -H "Authorization: Bearer $IAPI_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"model": "vidu-q4", "prompt": "A red boat glides across a misty lake at sunrise.", "duration": 5, "image_urls": ["https://docs.iapi.si/public/assets/logo.webp"]}'
+  -d '{"model": "vidu-q4", "prompt": "A red boat glides across a misty lake at sunrise.", "duration": 5, "image_urls": ["https://docs.iapi.si/public/assets/logo.webp"], "resolution": "720p"}'
 ```
 
 Save the returned `id` and use it to check progress. Download the video when the status is `completed`. If it is `failed`, check the error message.

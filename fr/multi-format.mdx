@@ -29,7 +29,7 @@ curl "https://api.iapi.si/v1/messages" \
 curl "https://api.iapi.si/v1/images/edits" \
   -H "Authorization: Bearer $IAPI_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"model": "gpt-image-2", "prompt": "Donne au ciel les tons chauds du coucher de soleil.", "image": "https://docs.iapi.si/public/assets/logo.webp"}'
+  -d '{"model": "gpt-image-2", "prompt": "Donne au ciel les tons chauds du coucher de soleil.", "image": "https://docs.iapi.si/public/assets/logo.webp", "resolution": "1k"}'
 ```
 
 ## Vidéo
@@ -40,7 +40,7 @@ Une image est requise. Remplacez l’URL par celle de votre image.
 curl "https://api.iapi.si/v1/videos" \
   -H "Authorization: Bearer $IAPI_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"model": "vidu-q4", "prompt": "Une barque rouge glisse sur un lac brumeux à l’aube.", "duration": 5, "image_urls": ["https://docs.iapi.si/public/assets/logo.webp"]}'
+  -d '{"model": "vidu-q4", "prompt": "Une barque rouge glisse sur un lac brumeux à l’aube.", "duration": 5, "image_urls": ["https://docs.iapi.si/public/assets/logo.webp"], "resolution": "720p"}'
 ```
 
 Conservez l’`id` pour suivre la tâche. Téléchargez la vidéo au statut `completed`. Si le statut est `failed`, consultez le message d’erreur.

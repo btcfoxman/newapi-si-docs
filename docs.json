@@ -60,6 +60,13 @@
                   "api-reference/en/video-generation-sora-compatible-formats/get-video-task-status",
                   "api-reference/en/video-generation-sora-compatible-formats/get-video-content"
                 ]
+              },
+              {
+                "group": "Music",
+                "pages": [
+                  "api-reference/en/music-generation-task-format/create-a-music-or-sound-generation-task",
+                  "api-reference/en/music-generation-task-format/query-a-music-task-by-id"
+                ]
               }
             ]
           },
@@ -189,6 +196,13 @@
                   "api-reference/cn/视频生成sora兼容格式/创建视频",
                   "api-reference/cn/视频生成sora兼容格式/获取视频任务状态",
                   "api-reference/cn/视频生成sora兼容格式/获取视频内容"
+                ]
+              },
+              {
+                "group": "音乐",
+                "pages": [
+                  "api-reference/cn/音乐生成任务格式/创建音乐或声音生成任务",
+                  "api-reference/cn/音乐生成任务格式/按-id-查询音乐任务"
                 ]
               }
             ]
@@ -320,6 +334,13 @@
                   "api-reference/zh-tw/影片生成sora相容格式/取得影片任務狀態",
                   "api-reference/zh-tw/影片生成sora相容格式/獲取影片內容"
                 ]
+              },
+              {
+                "group": "音樂",
+                "pages": [
+                  "api-reference/zh-tw/音樂生成任務格式/建立音樂或聲音生成任務",
+                  "api-reference/zh-tw/音樂生成任務格式/依-id-查詢音樂任務"
+                ]
               }
             ]
           },
@@ -449,6 +470,13 @@
                   "api-reference/fr/formats-compatibles-avec-la-génération-de-vidéossora/créer-une-vidéo",
                   "api-reference/fr/formats-compatibles-avec-la-génération-de-vidéossora/obtenir-le-statut-de-la-tâche-vidéo",
                   "api-reference/fr/formats-compatibles-avec-la-génération-de-vidéossora/obtenir-le-contenu-de-la-vidéo"
+                ]
+              },
+              {
+                "group": "Musique",
+                "pages": [
+                  "api-reference/fr/format-de-tâche-de-génération-musicale/créer-une-tâche-de-génération-de-musique-ou-de-son",
+                  "api-reference/fr/format-de-tâche-de-génération-musicale/interroger-la-tâche-musicale-par-id"
                 ]
               }
             ]
@@ -580,6 +608,13 @@
                   "api-reference/ja/動画生成sora対応形式/動画タスクステータスの取得",
                   "api-reference/ja/動画生成sora対応形式/動画コンテンツの取得"
                 ]
+              },
+              {
+                "group": "音楽",
+                "pages": [
+                  "api-reference/ja/音楽生成タスクの形式/音楽または音声生成タスクを作成する",
+                  "api-reference/ja/音楽生成タスクの形式/id-で音楽タスクを照会"
+                ]
               }
             ]
           },
@@ -710,6 +745,13 @@
                   "api-reference/ru/совместимый-формат-для-sora-генерации-видео/получить-статус-задачи-видео",
                   "api-reference/ru/совместимый-формат-для-sora-генерации-видео/получение-видеоконтента"
                 ]
+              },
+              {
+                "group": "Музыка",
+                "pages": [
+                  "api-reference/ru/формат-задачи-генерации-музыки/создать-задачу-генерации-музыки-или-звука",
+                  "api-reference/ru/формат-задачи-генерации-музыки/запросить-музыкальную-задачу-по-id"
+                ]
               }
             ]
           },
@@ -839,6 +881,13 @@
                   "api-reference/vi/định-dạng-tương-thích-sora-cho-tạo-video/tạo-video",
                   "api-reference/vi/định-dạng-tương-thích-sora-cho-tạo-video/lấy-trạng-thái-tác-vụ-video",
                   "api-reference/vi/định-dạng-tương-thích-sora-cho-tạo-video/lấy-nội-dung-video"
+                ]
+              },
+              {
+                "group": "Âm nhạc",
+                "pages": [
+                  "api-reference/vi/định-dạng-tác-vụ-tạo-nhạc/tạo-tác-vụ-tạo-nhạc-hoặc-âm-thanh",
+                  "api-reference/vi/định-dạng-tác-vụ-tạo-nhạc/truy-vấn-tác-vụ-nhạc-theo-id"
                 ]
               }
             ]

@@ -29,7 +29,7 @@ curl "https://api.iapi.si/v1/messages" \
 curl "https://api.iapi.si/v1/images/edits" \
   -H "Authorization: Bearer $IAPI_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"model": "gpt-image-2", "prompt": "空を夕焼けの暖かい色に変えてください。", "image": "https://docs.iapi.si/public/assets/logo.webp"}'
+  -d '{"model": "gpt-image-2", "prompt": "空を夕焼けの暖かい色に変えてください。", "image": "https://docs.iapi.si/public/assets/logo.webp", "resolution": "1k"}'
 ```
 
 ## Responses
@@ -38,7 +38,7 @@ curl "https://api.iapi.si/v1/images/edits" \
 curl "https://api.iapi.si/v1/responses" \
   -H "Authorization: Bearer $IAPI_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"model": "gpt-image-2", "input": "朝もやの湖を赤い小舟が静かに進む。", "tools": [{"type": "image_generation"}], "stream": false}'
+  -d '{"model": "gpt-image-2", "input": "朝もやの湖を赤い小舟が静かに進む。", "tools": [{"type": "image_generation"}], "stream": false, "resolution": "1k"}'
 ```
 
 ## 動画
@@ -47,7 +47,7 @@ curl "https://api.iapi.si/v1/responses" \
 curl "https://api.iapi.si/v1/videos" \
   -H "Authorization: Bearer $IAPI_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"model": "sd-2-5", "prompt": "朝もやの湖を赤い小舟が静かに進む。", "duration": 5}'
+  -d '{"model": "sd-2-5", "prompt": "朝もやの湖を赤い小舟が静かに進む。", "duration": 5, "resolution": "720p"}'
 ```
 
 ### レスポンス例

@@ -26,7 +26,7 @@ curl "https://api.iapi.si/v1/chat/completions" \
 curl "https://api.iapi.si/v1/images/generations" \
   -H "Authorization: Bearer $IAPI_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"model": "gpt-image-2", "prompt": "晨霧中的湖面，一艘紅色小船緩緩駛過。"}'
+  -d '{"model": "gpt-image-2", "prompt": "晨霧中的湖面，一艘紅色小船緩緩駛過。", "resolution": "1k"}'
 ```
 
 ## 影片
@@ -35,7 +35,7 @@ curl "https://api.iapi.si/v1/images/generations" \
 curl "https://api.iapi.si/v1/videos" \
   -H "Authorization: Bearer $IAPI_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"model": "sd-2-5", "prompt": "晨霧中的湖面，一艘紅色小船緩緩駛過。", "duration": 5}'
+  -d '{"model": "sd-2-5", "prompt": "晨霧中的湖面，一艘紅色小船緩緩駛過。", "duration": 5, "resolution": "720p"}'
 ```
 
 ### 回應範例
@@ -64,6 +64,26 @@ curl "https://api.iapi.si/v1/videos/$TASK_ID" \
 curl "https://api.iapi.si/v1/videos/$TASK_ID/content" \
   -H "Authorization: Bearer $IAPI_API_KEY" \
   -L -o video.mp4
+```
+
+## 音樂
+
+```bash
+curl "https://api.iapi.si/suno/submit/music" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "sd-music-1.0-preview", "prompt": "輕快的鋼琴曲，搭配柔和鼓點", "duration": 30}'
+```
+
+以 `data` 作為任務 ID。成功後讀取 `data.data[0].audio_url`。
+
+```bash
+TASK_ID='your_task_id'
+```
+
+```bash
+curl "https://api.iapi.si/suno/fetch/$TASK_ID" \
+  -H "Authorization: Bearer $IAPI_API_KEY"
 ```
 
 [可用模型](/zh-tw/models)
