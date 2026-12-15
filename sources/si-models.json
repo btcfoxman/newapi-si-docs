@@ -1,239 +1,5 @@
 {
-  "claude-opus-4-6": [
-    "anthropic",
-    "openai"
-  ],
-  "sd-2-5-480p": [
-    "openai-video"
-  ],
-  "minimax-h3-768p": [
-    "openai-video"
-  ],
-  "gpt-image-2.5-sunburst": [
-    "image-edit",
-    "image-generation",
-    "openai-response"
-  ],
-  "sd-2-0-480p": [
-    "openai-video"
-  ],
-  "nano-banana-2-lite": [
-    "image-edit",
-    "image-generation",
-    "openai-response"
-  ],
-  "gpt-5.6-terra": [
-    "openai"
-  ],
-  "gpt-6-sol": [
-    "openai"
-  ],
-  "muse-video": [
-    "openai-video"
-  ],
-  "sd-2-0-fast": [
-    "openai-video"
-  ],
-  "gpt-image-2-4k": [
-    "image-edit",
-    "image-generation",
-    "openai-response"
-  ],
-  "happyhorse-1.1": [
-    "openai-video"
-  ],
-  "happyhorse-1.0": [
-    "openai-video"
-  ],
-  "gpt-image-2.5-flare": [
-    "image-edit",
-    "image-generation",
-    "openai-response"
-  ],
-  "vidu-q4-540p": [
-    "openai-video"
-  ],
-  "omni-flash-1.2": [
-    "openai-video"
-  ],
   "claude-fable-5": [
-    "anthropic",
-    "openai"
-  ],
-  "claude-opus-4-8": [
-    "anthropic",
-    "openai"
-  ],
-  "gpt-image-2.5-sunburst-2k": [
-    "image-edit",
-    "image-generation",
-    "openai-response"
-  ],
-  "happyhorse-1.1-1080p": [
-    "openai-video"
-  ],
-  "claude-sonnet-5": [
-    "anthropic",
-    "openai"
-  ],
-  "gpt-image-2-2k": [
-    "image-edit",
-    "image-generation",
-    "openai-response"
-  ],
-  "sd-2-5-4k": [
-    "openai-video"
-  ],
-  "sd-2-0-1080p": [
-    "openai-video"
-  ],
-  "sd-2-0-4k": [
-    "openai-video"
-  ],
-  "sd-2-0-mini-480p": [
-    "openai-video"
-  ],
-  "gpt-6-astra": [
-    "openai"
-  ],
-  "nano-banana-2.1": [
-    "image-edit",
-    "image-generation",
-    "openai-response"
-  ],
-  "gpt-5.6-sol": [
-    "openai"
-  ],
-  "gpt-image-2.5-flare-2k": [
-    "image-edit",
-    "image-generation",
-    "openai-response"
-  ],
-  "kling-4.0-1080p": [
-    "openai-video"
-  ],
-  "vidu-q4": [
-    "openai-video"
-  ],
-  "happywan-480p": [
-    "openai-video"
-  ],
-  "nano-banana-3": [
-    "image-edit",
-    "image-generation",
-    "openai-response"
-  ],
-  "gpt-6.1-sol": [
-    "openai"
-  ],
-  "minimax-h3": [
-    "openai-video"
-  ],
-  "hailuo-2.3": [
-    "openai-video"
-  ],
-  "kling-4.0": [
-    "openai-video"
-  ],
-  "sd-2-0-fast-480p": [
-    "openai-video"
-  ],
-  "happywan": [
-    "openai-video"
-  ],
-  "wan-3.0-480p": [
-    "openai-video"
-  ],
-  "sd-2-5-1080p": [
-    "openai-video"
-  ],
-  "wan-3.0-prime-1080p": [
-    "openai-video"
-  ],
-  "seedream-5.0-pro": [
-    "image-generation"
-  ],
-  "happywan-1080p": [
-    "openai-video"
-  ],
-  "claude-sonnet-4-6": [
-    "anthropic",
-    "openai"
-  ],
-  "wan-3.0": [
-    "openai-video"
-  ],
-  "sd-2-5-flash": [
-    "openai-video"
-  ],
-  "wan-3.0-prime": [
-    "openai-video"
-  ],
-  "sd-2-0": [
-    "openai-video"
-  ],
-  "sd-2-5": [
-    "openai-video"
-  ],
-  "muse-image": [
-    "image-edit",
-    "image-generation",
-    "openai-response"
-  ],
-  "gpt-image-2": [
-    "image-edit",
-    "image-generation",
-    "openai-response"
-  ],
-  "claude-opus-4-7": [
-    "anthropic",
-    "openai"
-  ],
-  "sd-2-0-mini": [
-    "openai-video"
-  ],
-  "wan-3.0-1080p": [
-    "openai-video"
-  ],
-  "magi-2-1080p": [
-    "openai-video"
-  ],
-  "sd-2-5-flash-480p": [
-    "openai-video"
-  ],
-  "claude-opus-4-5-20251101": [
-    "anthropic",
-    "openai"
-  ],
-  "claude-sonnet-4-5-20250929": [
-    "anthropic",
-    "openai"
-  ],
-  "claude-opus-5": [
-    "anthropic",
-    "openai"
-  ],
-  "claude-sonnet-5-5": [
-    "anthropic",
-    "openai"
-  ],
-  "claude-haiku-4-5-20251001": [
-    "anthropic",
-    "openai"
-  ],
-  "claude-opus-5-5": [
-    "anthropic",
-    "openai"
-  ],
-  "claude-haiku-4-5": [
-    "anthropic",
-    "openai"
-  ],
-  "claude-sonnet-4-5": [
-    "anthropic",
-    "openai"
-  ],
-  "claude-haiku-5-5": [
     "anthropic",
     "openai"
   ],
@@ -245,13 +11,187 @@
     "anthropic",
     "openai"
   ],
-  "gpt-6.2-sol": [
+  "claude-haiku-4-5": [
+    "anthropic",
+    "openai"
+  ],
+  "claude-haiku-4-5-20251001": [
+    "anthropic",
+    "openai"
+  ],
+  "claude-haiku-5-5": [
+    "anthropic",
+    "openai"
+  ],
+  "claude-opus-4-5-20251101": [
+    "anthropic",
+    "openai"
+  ],
+  "claude-opus-4-6": [
+    "anthropic",
+    "openai"
+  ],
+  "claude-opus-4-7": [
+    "anthropic",
+    "openai"
+  ],
+  "claude-opus-4-8": [
+    "anthropic",
+    "openai"
+  ],
+  "claude-opus-5": [
+    "anthropic",
+    "openai"
+  ],
+  "claude-opus-5-5": [
+    "anthropic",
+    "openai"
+  ],
+  "claude-sonnet-4-5": [
+    "anthropic",
+    "openai"
+  ],
+  "claude-sonnet-4-5-20250929": [
+    "anthropic",
+    "openai"
+  ],
+  "claude-sonnet-4-6": [
+    "anthropic",
+    "openai"
+  ],
+  "claude-sonnet-5": [
+    "anthropic",
+    "openai"
+  ],
+  "claude-sonnet-5-5": [
+    "anthropic",
+    "openai"
+  ],
+  "gpt-5.6-sol": [
+    "openai"
+  ],
+  "gpt-5.6-terra": [
+    "openai"
+  ],
+  "gpt-6-astra": [
+    "openai"
+  ],
+  "gpt-6-sol": [
+    "openai"
+  ],
+  "gpt-6.1-sol": [
     "openai"
   ],
   "gpt-6.2-astra": [
     "openai"
   ],
+  "gpt-6.2-sol": [
+    "openai"
+  ],
   "gpt-6.3-astra": [
     "openai"
+  ],
+  "gpt-image-2": [
+    "image-edit",
+    "image-generation",
+    "openai-response"
+  ],
+  "gpt-image-2.5-flare": [
+    "image-edit",
+    "image-generation",
+    "openai-response"
+  ],
+  "gpt-image-2.5-sunburst": [
+    "image-edit",
+    "image-generation",
+    "openai-response"
+  ],
+  "hailuo-2.3": [
+    "openai-video"
+  ],
+  "happyhorse-1.0": [
+    "openai-video"
+  ],
+  "happyhorse-1.1": [
+    "openai-video"
+  ],
+  "happywan": [
+    "openai-video"
+  ],
+  "kling-4.0": [
+    "openai-video"
+  ],
+  "kling-pre-4.5": [
+    "openai-video"
+  ],
+  "magi-2": [
+    "openai-video"
+  ],
+  "minimax-h3": [
+    "openai-video"
+  ],
+  "mj-v8.2": [
+    "image-edit",
+    "image-generation",
+    "openai-response"
+  ],
+  "muse-image": [
+    "image-edit",
+    "image-generation",
+    "openai-response"
+  ],
+  "muse-video": [
+    "openai-video"
+  ],
+  "nano-banana-2-lite": [
+    "image-edit",
+    "image-generation",
+    "openai-response"
+  ],
+  "nano-banana-2.1": [
+    "image-edit",
+    "image-generation",
+    "openai-response"
+  ],
+  "nano-banana-3": [
+    "image-edit",
+    "image-generation",
+    "openai-response"
+  ],
+  "omni-flash-1.2": [
+    "openai-video"
+  ],
+  "pixverse-v7": [
+    "openai-video"
+  ],
+  "sd-2-0": [
+    "openai-video"
+  ],
+  "sd-2-0-fast": [
+    "openai-video"
+  ],
+  "sd-2-0-mini": [
+    "openai-video"
+  ],
+  "sd-2-5": [
+    "openai-video"
+  ],
+  "sd-2-5-flash": [
+    "openai-video"
+  ],
+  "sd-music-1.0-preview": [
+    "suno-music"
+  ],
+  "seedream-5.0-pro": [
+    "image-generation"
+  ],
+  "vidu-q4": [
+    "openai-video"
+  ],
+  "wan-3.0": [
+    "openai-video"
+  ],
+  "wan-3.0-prime": [
+    "openai-video"
   ]
 }

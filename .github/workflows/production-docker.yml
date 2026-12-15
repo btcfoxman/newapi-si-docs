@@ -30,6 +30,7 @@ jobs:
       NEWAPI_DOCS_TRANSLATE_API_BASE: ${{ vars.NEWAPI_DOCS_TRANSLATE_API_BASE }}
       NEWAPI_DOCS_TRANSLATE_API_KEY: ${{ secrets.NEWAPI_DOCS_TRANSLATE_API_KEY }}
       NEWAPI_DOCS_TRANSLATE_MODEL: ${{ vars.NEWAPI_DOCS_TRANSLATE_MODEL }}
+      IAPI_DOCS_PREVIEW: ${{ github.event_name == 'workflow_dispatch' && !inputs.publish }}
       PYTHONUNBUFFERED: '1'
     steps:
       - uses: actions/checkout@v4

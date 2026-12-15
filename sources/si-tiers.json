@@ -1,0 +1,285 @@
+{
+  "sd-2-0": {
+    "minimum": 4,
+    "maximum": 15,
+    "reference": 15,
+    "default": "720p",
+    "tiers": [
+      "720p",
+      "480p",
+      "1080p",
+      "4k"
+    ]
+  },
+  "sd-2-0-mini": {
+    "minimum": 4,
+    "maximum": 15,
+    "reference": 15,
+    "default": "720p",
+    "tiers": [
+      "720p",
+      "480p"
+    ]
+  },
+  "sd-2-0-fast": {
+    "minimum": 4,
+    "maximum": 15,
+    "reference": 15,
+    "default": "720p",
+    "tiers": [
+      "720p",
+      "480p"
+    ]
+  },
+  "sd-2-5": {
+    "minimum": 4,
+    "maximum": 30,
+    "reference": 30,
+    "default": "720p",
+    "tiers": [
+      "720p",
+      "480p",
+      "1080p",
+      "4k"
+    ]
+  },
+  "sd-2-5-flash": {
+    "minimum": 4,
+    "maximum": 30,
+    "reference": 30,
+    "default": "720p",
+    "tiers": [
+      "720p",
+      "480p"
+    ]
+  },
+  "omni-flash-1.2": {
+    "minimum": 4,
+    "maximum": 15,
+    "reference": 0,
+    "default": "720p",
+    "tiers": [
+      "720p"
+    ]
+  },
+  "minimax-h3": {
+    "minimum": 5,
+    "maximum": 15,
+    "reference": 0,
+    "default": "2k",
+    "tiers": [
+      "2k",
+      "768p"
+    ]
+  },
+  "happyhorse-1.0": {
+    "minimum": 5,
+    "maximum": 15,
+    "reference": 0,
+    "default": "720p",
+    "tiers": [
+      "720p"
+    ]
+  },
+  "happyhorse-1.1": {
+    "minimum": 4,
+    "maximum": 15,
+    "reference": 0,
+    "default": "720p",
+    "tiers": [
+      "720p",
+      "1080p"
+    ]
+  },
+  "vidu-q4": {
+    "minimum": 3,
+    "maximum": 16,
+    "reference": 0,
+    "default": "720p",
+    "tiers": [
+      "720p",
+      "540p"
+    ]
+  },
+  "kling-4.0": {
+    "minimum": 4,
+    "maximum": 30,
+    "reference": 30,
+    "default": "720p",
+    "tiers": [
+      "720p",
+      "1080p"
+    ]
+  },
+  "happywan": {
+    "minimum": 4,
+    "maximum": 45,
+    "reference": 45,
+    "default": "720p",
+    "tiers": [
+      "720p",
+      "480p",
+      "1080p"
+    ]
+  },
+  "wan-3.0": {
+    "minimum": 2,
+    "maximum": 30,
+    "reference": 0,
+    "default": "720p",
+    "tiers": [
+      "720p",
+      "480p",
+      "1080p"
+    ]
+  },
+  "wan-3.0-prime": {
+    "minimum": 4,
+    "maximum": 15,
+    "reference": 0,
+    "default": "720p",
+    "tiers": [
+      "720p",
+      "1080p"
+    ]
+  },
+  "magi-2": {
+    "minimum": 4,
+    "maximum": 30,
+    "reference": 30,
+    "default": "1080p",
+    "tiers": [
+      "1080p"
+    ]
+  },
+  "hailuo-2.3": {
+    "minimum": 6,
+    "maximum": 10,
+    "reference": 0,
+    "default": "768p",
+    "tiers": [
+      "768p"
+    ]
+  },
+  "muse-video": {
+    "minimum": 5,
+    "maximum": 10,
+    "reference": 0,
+    "default": "720p",
+    "tiers": [
+      "720p"
+    ]
+  },
+  "pixverse-v7": {
+    "minimum": 4,
+    "maximum": 60,
+    "reference": 30,
+    "default": "720p",
+    "tiers": [
+      "720p",
+      "480p",
+      "1080p",
+      "2k"
+    ]
+  },
+  "kling-pre-4.5": {
+    "minimum": 4,
+    "maximum": 45,
+    "reference": 0,
+    "default": "480p",
+    "tiers": [
+      "480p",
+      "1080p"
+    ]
+  },
+  "gpt-image-2": {
+    "minimum": 0,
+    "maximum": 0,
+    "reference": 0,
+    "default": "1k",
+    "tiers": [
+      "1k",
+      "2k",
+      "4k"
+    ]
+  },
+  "gpt-image-2.5-sunburst": {
+    "minimum": 0,
+    "maximum": 0,
+    "reference": 0,
+    "default": "1k",
+    "tiers": [
+      "1k",
+      "2k"
+    ]
+  },
+  "gpt-image-2.5-flare": {
+    "minimum": 0,
+    "maximum": 0,
+    "reference": 0,
+    "default": "1k",
+    "tiers": [
+      "1k",
+      "2k"
+    ]
+  },
+  "nano-banana-2-lite": {
+    "minimum": 0,
+    "maximum": 0,
+    "reference": 0,
+    "default": "1k",
+    "tiers": [
+      "1k",
+      "2k"
+    ]
+  },
+  "nano-banana-2.1": {
+    "minimum": 0,
+    "maximum": 0,
+    "reference": 0,
+    "default": "1k",
+    "tiers": [
+      "1k",
+      "2k"
+    ]
+  },
+  "nano-banana-3": {
+    "minimum": 0,
+    "maximum": 0,
+    "reference": 0,
+    "default": "1k",
+    "tiers": [
+      "1k",
+      "2k"
+    ]
+  },
+  "muse-image": {
+    "minimum": 0,
+    "maximum": 0,
+    "reference": 0,
+    "default": "1k",
+    "tiers": [
+      "1k"
+    ]
+  },
+  "seedream-5.0-pro": {
+    "minimum": 0,
+    "maximum": 0,
+    "reference": 0,
+    "default": "1.5k",
+    "tiers": [
+      "1.5k",
+      "2k"
+    ]
+  },
+  "mj-v8.2": {
+    "minimum": 0,
+    "maximum": 0,
+    "reference": 0,
+    "default": "1k",
+    "tiers": [
+      "1k",
+      "2k"
+    ]
+  }
+}

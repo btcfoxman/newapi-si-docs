@@ -1,5 +1,6 @@
 """Apply the live IAPI model inventory to the seven reference builds."""
 import hashlib
+import os
 import json
 from pathlib import Path
 import re
@@ -17,7 +18,12 @@ VIDEO = "/v1/videos"
 STATUS = VIDEO + "/{task_id}"
 DOWNLOAD = STATUS + "/content"
 MESSAGES = "/v1/messages"
+MUSIC = "/suno/submit/music"
+TRACK = "/suno/fetch/{task_id}"
+TIERS = json.loads((Path(__file__).resolve().parents[2] / "sources/si-tiers.json").read_bytes())
 ROUTES = {
+    MUSIC: ("music","compose","suno-music"),
+    TRACK: ("music","track",None),
     MODELS: ("models", "list", None),
     CHAT: ("chat", "send", "openai"),
     IMAGE: ("image", "create", "image-generation"),
@@ -27,9 +33,9 @@ ROUTES = {
     STATUS: ("video", "query", None),
     DOWNLOAD: ("video", "download", None),
 }
-FIRST = {CHAT: "gpt-6-sol", IMAGE: "gpt-image-2", EDIT: "gpt-image-2",
+FIRST = {MUSIC: "sd-music-1.0-preview", CHAT: "gpt-6-sol", IMAGE: "gpt-image-2", EDIT: "gpt-image-2",
          RESPONSES: "gpt-image-2", VIDEO: "sd-2-5", MESSAGES: "claude-sonnet-4-6"}
-REFERENCE = {"vidu-q4", "vidu-q4-540p", "hailuo-2.3"}
+REFERENCE = {"vidu-q4", "hailuo-2.3"}
 IMAGE_URL = "https://docs.iapi.si/public/assets/logo.webp"
 LANGS = ["cn", "en", "zh-tw", "fr", "ja", "ru", "vi"]
 
@@ -45,6 +51,8 @@ def labels(lang):
 
 def inventory(root):
     snapshot = json.loads((root / "sources/si-models.json").read_bytes())
+    if os.getenv("IAPI_DOCS_PREVIEW") == "true":
+        return snapshot
     try:
         response = requests.get(BASE + "/api/pricing", headers={"Accept-Language": "en"}, timeout=15)
         response.raise_for_status()
@@ -75,18 +83,20 @@ def sample(path, name, t):
         body.update(prompt=t["scene"], duration=6 if name == "hailuo-2.3" else 5)
         if name in REFERENCE:
             body["image_urls"] = [IMAGE_URL]
+    elif path == MUSIC:
+        body.update(prompt=t["melody"], duration=30)
+    if name in TIERS:
+        body["resolution"] = TIERS[name]["default"]
+    if name == "mj-v8.2":
+        body["n"] = 4
     return body
 
 
 def video_spec(name):
-    suffix = name.rsplit("-", 1)[-1]
-    size = suffix if suffix in {"480p", "540p", "768p", "1080p", "4k"} else "720p"
-    if name == "minimax-h3":
-        size = "1440p"
-    durations = {"sd-2-5": "4–30", "magi": "4–30", "kling": "4–30", "happywan": "4–45",
-                 "wan-3.0-prime": "4–15", "wan-3.0": "2–30", "vidu": "3–16", "hailuo": "6 / 10",
-                 "muse": "5 / 8 / 10", "minimax": "5–15", "happyhorse-1.0": "5–15"}
-    return size, next((v for k, v in durations.items() if name.startswith(k)), "4–15")
+    rule = TIERS[name]
+    seconds = {"hailuo-2.3":"6 / 10","muse-video":"5 / 8 / 10"}.get(
+        name, f'{rule["minimum"]}–{rule["maximum"]}')
+    return " / ".join(rule["tiers"]), seconds
 
 
 def examples(active, t):
@@ -121,11 +131,16 @@ def page(file, title, *blocks):
 
 def matrix(active, cases, t, links):
     blocks = [t["choose"]]
-    for path in (CHAT, IMAGE, VIDEO):
+    for path in (CHAT, IMAGE, VIDEO, MUSIC):
         category, label, _ = ROUTES[path]
         blocks.append(f'## {t[category]} ({len(cases[path])})')
         blocks.append(f'[{t[label]}]({links[path]}) · `POST {path}`')
+        if path in (IMAGE, VIDEO):
+            blocks.append(t["tiers"])
+        if path == IMAGE:
+            blocks.append(t["bundle"])
         if path == VIDEO:
+            blocks.append(t["meter"] + " " + ", ".join("`" + m + "`" for m,v in TIERS.items() if v["reference"]))
             table = [f'| ID | {t["size"]} | {t["seconds"]} |', '| --- | --- | --- |']
             for name in sorted(cases[path]):
                 size, duration = video_spec(name)
@@ -135,6 +150,8 @@ def matrix(active, cases, t, links):
             table = [f'| ID | {t["api"]} |', '| --- | --- |']
             for name in sorted(cases[path]):
                 routes = [p for p in cases if name in cases[p]]
+                if path == IMAGE:
+                    routes.insert(0, " / ".join(TIERS[name]["tiers"]))
                 if "anthropic" in active[name]:
                     routes.append(MESSAGES)
                 table.append(f'| `{name}` | ' + " · ".join(f"`{p}`" for p in routes) + " |")
@@ -163,6 +180,7 @@ def guides(output, lang, active, cases, t, links):
     claude = curl(MESSAGES, sample(MESSAGES, FIRST[MESSAGES], t))
     task = {"id": "task_example", "object": "video", "model": FIRST[VIDEO], "status": "queued"}
     video = [example[VIDEO], "### " + t["result"], "```json\n" + json.dumps(task, indent=2) + "\n```", t["poll"], "```bash\nTASK_ID='your_task_id'\n```", curl(STATUS), curl(DOWNLOAD)]
+    music = [example[MUSIC], t["receipt"], "```bash\nTASK_ID='your_task_id'\n```", curl(TRACK)]
     sections = [f'### [{t[label]}]({links[path]})\n\n`{path}`'
                 for path, (_, label, _) in ROUTES.items()]
     page(folder / "models.mdx", t["models"], *matrix(active, cases, t, links))
@@ -172,7 +190,7 @@ def guides(output, lang, active, cases, t, links):
     for dest in (folder, api):
         page(dest / "quickstart.mdx", t["start"], t["access"], t["first"], curl(MODELS),
              "## " + t["chat"], example[CHAT], "## " + t["image"], example[IMAGE],
-             "## " + t["video"], *video, index)
+             "## " + t["video"], *video, "## " + t["music"], *music, index)
         page(dest / "online-debug.mdx", t["debug"], t["try"],
              *[f'[{t[ROUTES[p][1]]}]({links[p]})' for p in cases], t["retry"])
         page(dest / "ai-codegen.mdx", t["example"], index, "## OpenAI", example[CHAT],
@@ -330,6 +348,11 @@ def publish_reference(output, lang, spec, active, cases, t, navigation):
                 op["responses"]["200"]["content"]["application/json"]["example"] = example
             if path == VIDEO:
                 op["description"] += "\n\n" + ", ".join(sorted(REFERENCE)) + " — " + t["ref"]
+            if path in (MUSIC, TRACK):
+                op["description"] = t["receipt"]
+                content = op["responses"]["200"]["content"]["application/json"]
+                content["example"] = {"code":"success","message":"","data":"task_example" if path == MUSIC else
+                    {"task_id":"task_example","status":"SUCCESS","data":[{"audio_url":"https://example.org/music.mp3"}]}}
             if path == EDIT:
                 op["description"] = t["ref"]
             endpoint.write_text("---\ntitle: " + json.dumps(t[title], ensure_ascii=False) +
@@ -339,7 +362,19 @@ def publish_reference(output, lang, spec, active, cases, t, navigation):
                 schema = entry["schema"]
                 if "$ref" in schema:
                     schema = spec["components"]["schemas"][schema["$ref"].split("/")[-1]]
+                if path == MUSIC:
+                    entry["schema"] = schema = {"type":"object","required":["model","prompt"],"properties":{
+                        "model":{"type":"string"},"prompt":{"type":"string","minLength":1,"maxLength":4000},
+                        "duration":{"type":"integer","minimum":30,"maximum":360,"default":30}}}
                 fields = schema["properties"]
+                if path in (IMAGE, EDIT, VIDEO, RESPONSES):
+                    fields["resolution"] = {"type":"string","description":t["tiers"],
+                                            "enum":sorted({r for m in cases[path] for r in TIERS[m]["tiers"]})}
+                if path in (IMAGE,EDIT,RESPONSES):
+                    fields["n"] = {"type":"integer","enum":[1,4],"description":t["bundle"]}
+                if path == VIDEO:
+                    fields["audio_urls"] = {"type":"array","items":{"type":"string","format":"uri"}}
+                    fields["input_video_seconds"] = {"type":"number","description":t["meter"]}
                 fields["model"].update(enum=list(cases[path]), example=FIRST[path])
                 if path == VIDEO:
                     fields["image_urls"] = {"type": "array", "items": {"type": "string", "format": "uri"}}
@@ -353,7 +388,7 @@ def publish_reference(output, lang, spec, active, cases, t, navigation):
     assert links.keys() == ROUTES.keys()
     tabs = navigation["tabs"]
     tabs[0]["groups"] = [tabs[0]["groups"][0]] + [
-        {"group": t[k], "pages": groups[k]} for k in ("models", "chat", "image", "video")]
+        {"group": t[k], "pages": groups[k]} for k in ("models", "chat", "image", "video", "music")]
     for tab in tabs:
         for group in tab["groups"]:
             group["pages"] = [p for p in group["pages"] if not p.endswith("/skills/music")]
@@ -398,6 +433,7 @@ def publish_catalog(root, output, config):
                 if name in REFERENCE:
                     assert body["image_urls"]
                 if path == VIDEO:
+                    assert body["resolution"] in TIERS[name]["tiers"]
                     assert type(body["duration"]) is int and body["duration"] > 0
             declared.update(allowed)
         matrix_text = (output / lang / "models.mdx").read_text("utf8")
