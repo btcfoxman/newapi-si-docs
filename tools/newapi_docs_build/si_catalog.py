@@ -1,4 +1,5 @@
 """Apply the live IAPI model inventory to the seven reference builds."""
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -141,6 +142,13 @@ def matrix(active, cases, t, links):
     return blocks
 
 
+def cli_download(script):
+    digest = hashlib.sha256(script.read_bytes()).hexdigest()
+    return ("mkdir -p scripts &&\n"
+            f"curl -fsSL https://docs.iapi.si/public/{script.name}.txt -o scripts/{script.name} &&\n"
+            f"echo '{digest}  scripts/{script.name}' | shasum -a 256 -c -")
+
+
 def guides(output, lang, active, cases, t, links):
     folder = output / lang
     api = output / "api-reference" / lang
@@ -182,19 +190,21 @@ def guides(output, lang, active, cases, t, links):
         page(folder / f"sdk-{language}.mdx", {"nodejs": "Node.js", "python": "Python", "go": "Go"}[language],
              t["access"], code.replace("PROMPT", json.dumps(t["ask"], ensure_ascii=False)), index)
     skills = folder / "skills"
-    install = "```bash\nnpx skills add https://docs.iapi.si\n```"
+    install = "```bash\nnpx skills add https://docs.iapi.si --skill iapi-image iapi-video\n```"
     page(skills / "overview.mdx", "IAPI Skills",
          f'[{t["start"]}](/{lang}/skills/quickstart) · [{t["verify"]}](/{lang}/skills/agent-install)',
          f'[`iapi-image`](/{lang}/skills/image) · {t["create"]} · {t["edit"]}',
          f'[`iapi-video`](/{lang}/skills/video) · {t["submit"]} · {t["query"]} · {t["download"]}')
     page(skills / "quickstart.mdx", t["start"], "Node.js 18+", t["access"], install, t["secure"],
          f'[{t["verify"]}](/{lang}/skills/agent-install)')
-    page(skills / "agent-install.mdx", t["verify"], t["check"],
-         "```bash\nnode scripts/iapi-image.mjs models\n```",
-         "```bash\nnode scripts/iapi-video.mjs models\n```", index)
+    checks = []
+    for slug in ("iapi-image", "iapi-video"):
+        script = output / ".mintlify/skills" / slug / "scripts" / f"{slug}.mjs"
+        checks.append(f"## {slug}\n\n```bash\n{cli_download(script)} &&\nnode scripts/{script.name} models\n```")
+    page(skills / "agent-install.mdx", t["verify"], t["check"], *checks, index)
     for kind, path, cmd in [("image", IMAGE, "generate"), ("video", VIDEO, "sora-create")]:
         data = json.dumps(cases[path][FIRST[path]], ensure_ascii=False, indent=2)
-        page(skills / (kind + ".mdx"), t[kind], t["files"],
+        page(skills / (kind + ".mdx"), t[kind], f'[{t["verify"]}](/{lang}/skills/agent-install)', t["files"],
              f"```json\n{data}\n```", f"```bash\nnode scripts/iapi-{kind}.mjs {cmd} --json request.json\n```",
              t["poll"] if path == VIDEO else index,
              "```bash\nnode scripts/iapi-video.mjs sora-status --id \"$TASK_ID\"\n"
@@ -348,6 +358,21 @@ def publish_reference(output, lang, spec, active, cases, t, navigation):
 
 def publish_catalog(root, output, config):
     active = inventory(root)
+    shutil.rmtree(output / ".mintlify/skills/newapi-music")
+    for family in ("image", "video"):
+        package = output / f".mintlify/skills/newapi-{family}"
+        directory = package.rename(package.with_name(f"iapi-{family}"))
+        script = directory / f"scripts/newapi-{family}.mjs"
+        script = script.rename(script.with_name(f"iapi-{family}.mjs"))
+        prune_skill(directory, script)
+        # The discovery manifest distributes SKILL.md only. Serve CLI source
+        # as plain text so the documentation site never executes it.
+        download = output / "public" / (script.name + ".txt")
+        shutil.copyfile(script, download)
+        commands = cli_download(script)
+        with (directory / "SKILL.md").open("a", encoding="utf8") as skill:
+            skill.write("\n## CLI setup\n\nIf the scripts directory is missing, run this in the skill directory. "
+                        "Verify the checksum before running the CLI.\n\n```bash\n" + commands + "\n```\n")
     for navigation in config["navigation"]["languages"]:
         lang = navigation["language"].replace("zh-Hant", "zh-tw")
         t = labels(lang)
@@ -398,12 +423,6 @@ def publish_catalog(root, output, config):
                 if param["name"] == "model":
                     param["enum"] = op["supported_models"]
     bundle.write_text("window.TEST_DOCS_DATA = " + json.dumps(data, ensure_ascii=False, indent=2) + ";\n", encoding="utf8")
-    shutil.rmtree(output / ".mintlify/skills/newapi-music")
-    for family in ("image", "video"):
-        package = output / f".mintlify/skills/newapi-{family}"
-        directory = package.rename(package.with_name(f"iapi-{family}"))
-        script = directory / f"scripts/newapi-{family}.mjs"
-        prune_skill(directory, script.rename(script.with_name(f"iapi-{family}.mjs")))
     return list(active)
 
 
