@@ -13,12 +13,12 @@ Enregistrez ce contenu dans `request.json` et lancez la commande dans le dossier
 ```
 
 ```bash
-node scripts/newapi-video.mjs sora-create --json request.json
+node scripts/iapi-video.mjs sora-create --json request.json
 ```
 
 Conservez l’`id` pour suivre la tâche. Téléchargez la vidéo au statut `completed`. Si le statut est `failed`, consultez le message d’erreur.
 
 ```bash
-node scripts/newapi-video.mjs sora-status --id "$TASK_ID"
-node scripts/newapi-video.mjs sora-content --id "$TASK_ID" --out video.mp4
+node scripts/iapi-video.mjs sora-status --id "$TASK_ID"
+node scripts/iapi-video.mjs sora-content --id "$TASK_ID" --out video.mp4
 ```

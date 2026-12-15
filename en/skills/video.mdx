@@ -13,12 +13,12 @@ Save this as `request.json` and run the command in the skill directory.
 ```
 
 ```bash
-node scripts/newapi-video.mjs sora-create --json request.json
+node scripts/iapi-video.mjs sora-create --json request.json
 ```
 
 Save the returned `id` and use it to check progress. Download the video when the status is `completed`. If it is `failed`, check the error message.
 
 ```bash
-node scripts/newapi-video.mjs sora-status --id "$TASK_ID"
-node scripts/newapi-video.mjs sora-content --id "$TASK_ID" --out video.mp4
+node scripts/iapi-video.mjs sora-status --id "$TASK_ID"
+node scripts/iapi-video.mjs sora-content --id "$TASK_ID" --out video.mp4
 ```

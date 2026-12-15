@@ -13,12 +13,12 @@ title: "Видео"
 ```
 
 ```bash
-node scripts/newapi-video.mjs sora-create --json request.json
+node scripts/iapi-video.mjs sora-create --json request.json
 ```
 
 Сохраните `id` для проверки статуса. При `completed` скачайте видео. При `failed` проверьте сообщение об ошибке.
 
 ```bash
-node scripts/newapi-video.mjs sora-status --id "$TASK_ID"
-node scripts/newapi-video.mjs sora-content --id "$TASK_ID" --out video.mp4
+node scripts/iapi-video.mjs sora-status --id "$TASK_ID"
+node scripts/iapi-video.mjs sora-content --id "$TASK_ID" --out video.mp4
 ```

@@ -143,7 +143,9 @@
           }
         },
         "footer": {
-          "socials": {}
+          "socials": {
+            "telegram": "https://t.me/iapi_si"
+          }
         }
       },
       {
@@ -271,7 +273,9 @@
           }
         },
         "footer": {
-          "socials": {}
+          "socials": {
+            "telegram": "https://t.me/iapi_si"
+          }
         }
       },
       {
@@ -399,7 +403,9 @@
           }
         },
         "footer": {
-          "socials": {}
+          "socials": {
+            "telegram": "https://t.me/iapi_si"
+          }
         }
       },
       {
@@ -527,7 +533,9 @@
           }
         },
         "footer": {
-          "socials": {}
+          "socials": {
+            "telegram": "https://t.me/iapi_si"
+          }
         }
       },
       {
@@ -655,7 +663,9 @@
           }
         },
         "footer": {
-          "socials": {}
+          "socials": {
+            "telegram": "https://t.me/iapi_si"
+          }
         }
       },
       {
@@ -783,7 +793,9 @@
           }
         },
         "footer": {
-          "socials": {}
+          "socials": {
+            "telegram": "https://t.me/iapi_si"
+          }
         }
       },
       {
@@ -911,7 +923,9 @@
           }
         },
         "footer": {
-          "socials": {}
+          "socials": {
+            "telegram": "https://t.me/iapi_si"
+          }
         }
       }
     ]

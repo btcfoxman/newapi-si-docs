@@ -13,12 +13,12 @@ title: "動画"
 ```
 
 ```bash
-node scripts/newapi-video.mjs sora-create --json request.json
+node scripts/iapi-video.mjs sora-create --json request.json
 ```
 
 返された `id` で進捗を確認します。`completed` なら動画をダウンロードし、`failed` ならエラーを確認します。
 
 ```bash
-node scripts/newapi-video.mjs sora-status --id "$TASK_ID"
-node scripts/newapi-video.mjs sora-content --id "$TASK_ID" --out video.mp4
+node scripts/iapi-video.mjs sora-status --id "$TASK_ID"
+node scripts/iapi-video.mjs sora-content --id "$TASK_ID" --out video.mp4
 ```

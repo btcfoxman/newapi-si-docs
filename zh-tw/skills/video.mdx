@@ -13,12 +13,12 @@ title: "影片"
 ```
 
 ```bash
-node scripts/newapi-video.mjs sora-create --json request.json
+node scripts/iapi-video.mjs sora-create --json request.json
 ```
 
 保留回傳的 `id` 以查詢進度。狀態為 `completed` 時下載影片，`failed` 時查看錯誤訊息。
 
 ```bash
-node scripts/newapi-video.mjs sora-status --id "$TASK_ID"
-node scripts/newapi-video.mjs sora-content --id "$TASK_ID" --out video.mp4
+node scripts/iapi-video.mjs sora-status --id "$TASK_ID"
+node scripts/iapi-video.mjs sora-content --id "$TASK_ID" --out video.mp4
 ```

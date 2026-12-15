@@ -23,7 +23,7 @@ const COMMANDS = {
     "body": true
   }
 };
-const SLUG = "newapi-image";
+const SLUG = "iapi-image";
 
 function option(name) {
   const index = process.argv.indexOf(name);
@@ -52,9 +52,9 @@ async function main() {
     usage();
     process.exit(2);
   }
-  const apiKey = process.env.NEWAPI_API_KEY;
-  if (!apiKey) throw new Error("NEWAPI_API_KEY is required");
-  const baseURL = (process.env.NEWAPI_BASE_URL || DEFAULT_BASE_URL).replace(/\/+$/, "");
+  const apiKey = process.env.IAPI_API_KEY;
+  if (!apiKey) throw new Error("IAPI_API_KEY is required");
+  const baseURL = (process.env.IAPI_BASE_URL || DEFAULT_BASE_URL).replace(/\/+$/, "");
   let path = spec.path;
   if (spec.id) {
     const id = option("--id");
@@ -68,7 +68,7 @@ async function main() {
     body = await readFile(inputPath, "utf8");
     JSON.parse(body);
   }
-  const timeout = Number(process.env.NEWAPI_TIMEOUT_MS || 120000);
+  const timeout = Number(process.env.IAPI_TIMEOUT_MS || 120000);
   const response = await fetch(baseURL + path, {
     method: spec.method,
     headers: { Authorization: `Bearer ${apiKey}`, Accept: "application/json", ...(body ? { "Content-Type": "application/json" } : {}) },
