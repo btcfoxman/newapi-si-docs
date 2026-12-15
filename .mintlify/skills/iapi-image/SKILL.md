@@ -38,6 +38,6 @@ If the scripts directory is missing, run this in the skill directory. Verify the
 
 ```bash
 mkdir -p scripts &&
-curl -fsSL https://docs.iapi.si/public/iapi-image.mjs.txt -o scripts/iapi-image.mjs &&
+curl -fsSL -H 'Accept: application/vnd.github.raw+json' https://api.github.com/repositories/1481697686/git/blobs/a3dbcd73568a9516186117cbccd9502146915fd0 -o scripts/iapi-image.mjs &&
 echo 'b7206e89458afb88605929f1077822d6211e1eac4d41f25c52e4c719d7f946ff  scripts/iapi-image.mjs' | shasum -a 256 -c -
 ```
