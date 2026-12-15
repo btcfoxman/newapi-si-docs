@@ -180,6 +180,9 @@ def guides(output, lang, active, cases, t, links):
     claude = curl(MESSAGES, sample(MESSAGES, FIRST[MESSAGES], t))
     task = {"id": "task_example", "object": "video", "model": FIRST[VIDEO], "status": "queued"}
     video = [example[VIDEO], "### " + t["result"], "```json\n" + json.dumps(task, indent=2) + "\n```", t["poll"], "```bash\nTASK_ID='your_task_id'\n```", curl(STATUS), curl(DOWNLOAD)]
+    image_job = {**cases[RESPONSES][FIRST[RESPONSES]], "background": True}
+    image_poll = [t["background"], curl(RESPONSES, image_job), "```bash\nRESPONSE_ID='resp_...'\n```",
+                  curl(RESPONSES + "/$RESPONSE_ID")]
     music = [example[MUSIC], t["receipt"], "```bash\nTASK_ID='your_task_id'\n```", curl(TRACK)]
     sections = [f'### [{t[label]}]({links[path]})\n\n`{path}`'
                 for path, (_, label, _) in ROUTES.items()]
@@ -195,7 +198,7 @@ def guides(output, lang, active, cases, t, links):
              *[f'[{t[ROUTES[p][1]]}]({links[p]})' for p in cases], t["retry"])
         page(dest / "ai-codegen.mdx", t["example"], index, "## OpenAI", example[CHAT],
              "## Anthropic Messages", claude, "## " + t["edit"], example[EDIT],
-             "## Responses", example[RESPONSES], "## " + t["video"], *video)
+             "## Responses", *image_poll, "## " + t["video"], *video)
     page(folder / "multi-format.mdx", t["format"], index, "## Chat Completions", example[CHAT],
          "## Anthropic Messages", claude, "## " + t["edit"], example[EDIT],
          "## " + t["video"], t["ref"], curl(VIDEO, cases[VIDEO]["vidu-q4"]), t["poll"])
@@ -370,6 +373,8 @@ def publish_reference(output, lang, spec, active, cases, t, navigation):
                 if path in (IMAGE, EDIT, VIDEO, RESPONSES):
                     fields["resolution"] = {"type":"string","description":t["tiers"],
                                             "enum":sorted({r for m in cases[path] for r in TIERS[m]["tiers"]})}
+                if path == RESPONSES:
+                    fields["background"] = {"type":"boolean","default":False,"description":t["background"]}
                 if path in (IMAGE,EDIT,RESPONSES):
                     fields["n"] = {"type":"integer","enum":[1,4],"description":t["bundle"]}
                 if path == VIDEO:
