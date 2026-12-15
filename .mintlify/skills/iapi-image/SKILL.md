@@ -31,3 +31,13 @@ node scripts/iapi-image.mjs <command> [options]
 ```
 
 Use `--json request.json` for request bodies and `--id <task_id>` for status commands. Creation and status checks are separate operations. Before a billable request, confirm cost-sensitive parameters with the user. Full documentation: https://docs.iapi.si.
+
+## CLI setup
+
+If the scripts directory is missing, run this in the skill directory. Verify the checksum before running the CLI.
+
+```bash
+mkdir -p scripts &&
+curl -fsSL https://docs.iapi.si/public/iapi-image.mjs.txt -o scripts/iapi-image.mjs &&
+echo 'b7206e89458afb88605929f1077822d6211e1eac4d41f25c52e4c719d7f946ff  scripts/iapi-image.mjs' | shasum -a 256 -c -
+```

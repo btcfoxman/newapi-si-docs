@@ -4,11 +4,21 @@ title: "Kiểm tra cài đặt"
 
 Chạy lệnh trong thư mục của từng kỹ năng. Danh sách mô hình cho biết khóa và kết nối hoạt động.
 
+## iapi-image
+
 ```bash
+mkdir -p scripts &&
+curl -fsSL https://docs.iapi.si/public/iapi-image.mjs.txt -o scripts/iapi-image.mjs &&
+echo 'b7206e89458afb88605929f1077822d6211e1eac4d41f25c52e4c719d7f946ff  scripts/iapi-image.mjs' | shasum -a 256 -c - &&
 node scripts/iapi-image.mjs models
 ```
 
+## iapi-video
+
 ```bash
+mkdir -p scripts &&
+curl -fsSL https://docs.iapi.si/public/iapi-video.mjs.txt -o scripts/iapi-video.mjs &&
+echo 'ca317770ba2b17ff0566321b7ebaa8469e8aedb4b47942a813ae44f096aa1395  scripts/iapi-video.mjs' | shasum -a 256 -c - &&
 node scripts/iapi-video.mjs models
 ```
 
