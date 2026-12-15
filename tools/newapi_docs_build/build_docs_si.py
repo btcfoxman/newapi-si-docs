@@ -91,7 +91,10 @@ def build(root: Path):
     # caches remain useful and the reference generators stay unchanged.
     for path in output.rglob('*'):
         if path.is_file() and path.suffix in {'.mdx', '.md', '.json', '.mjs', '.js', '.css'}:
-            path.write_text(brand(path.read_text(encoding='utf-8')), encoding='utf-8')
+            text = brand(path.read_text(encoding='utf-8'))
+            if 'skills' in path.relative_to(output).parts:
+                text = text.replace('newapi-', 'iapi-').replace('NEWAPI_', 'IAPI_')
+            path.write_text(text, encoding='utf-8')
     shutil.copytree(root/'sources/assets', output/'public/assets', dirs_exist_ok=True)
     config = read_json(output/'docs.json')
     config['name'] = 'IAPI'
@@ -104,17 +107,26 @@ def build(root: Path):
     assert {item['language'] for item in languages} == {'en', 'cn', 'zh-Hant', 'fr', 'ja', 'ru', 'vi'}
     assert languages[0]['tabs'][0]['groups'][0]['pages'][0] == 'api-reference/en/conventions'
     for language in languages:
-        language.get('footer',{}).get('socials',{}).pop('telegram',None)
-    write_json(output/'docs.json',config)
+        socials = language.setdefault('footer', {}).setdefault('socials', {})
+        socials['telegram'] = 'https://t.me/iapi_si'
     bundle = (generator/'test_docs.data.js').read_text(encoding='utf-8-sig')
     (output/'test_docs.data.js').write_text(brand(bundle),encoding='utf-8')
     models = publish_catalog(root, output, config)
     write_json(output/'docs.json', config)
+    for family in ('image', 'video'):
+        slug = 'iapi-' + family
+        package = output/'.mintlify/skills'/slug
+        assert f'name: {slug}' in (package/'SKILL.md').read_text(encoding='utf-8')
+        script = package/'scripts'/f'{slug}.mjs'
+        help_text = subprocess.run(['node', str(script), 'help'], check=True, capture_output=True, text=True)
+        assert script.name in help_text.stderr + help_text.stdout
     for lang in LANGUAGES:
         assert operations(read_json(output/f'api-reference/{lang}/openapi.json')) == manifest['operations']
     for path in output.rglob('*'):
         if path.is_file() and path.suffix in {'.mdx','.md','.json','.mjs','.js'}:
             text = path.read_text(encoding='utf-8')
+            if 'skills' in path.relative_to(output).parts:
+                assert 'newapi' not in (str(path.relative_to(output)) + text).lower(), path
             for forbidden in ['aiid.edu.kg','OverseasAPI','NewAPIs','docs.newapi.si','api.newapi.si','www.newapi.si','119.29.24.33','/data/docker','[[KEEP_']:
                 assert forbidden not in text, f'Invalid public output: {path.relative_to(output)} / {forbidden}'
     # Publish only the completed output; old source-independent pages disappear

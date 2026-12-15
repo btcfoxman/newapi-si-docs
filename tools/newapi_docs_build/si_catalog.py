@@ -182,23 +182,23 @@ def guides(output, lang, active, cases, t, links):
         page(folder / f"sdk-{language}.mdx", {"nodejs": "Node.js", "python": "Python", "go": "Go"}[language],
              t["access"], code.replace("PROMPT", json.dumps(t["ask"], ensure_ascii=False)), index)
     skills = folder / "skills"
-    install = "```bash\nnpx skills add https://docs.iapi.si\nexport NEWAPI_API_KEY=\"$IAPI_API_KEY\"\n```"
+    install = "```bash\nnpx skills add https://docs.iapi.si\n```"
     page(skills / "overview.mdx", "IAPI Skills",
          f'[{t["start"]}](/{lang}/skills/quickstart) · [{t["verify"]}](/{lang}/skills/agent-install)',
-         f'[`newapi-image`](/{lang}/skills/image) · {t["create"]} · {t["edit"]}',
-         f'[`newapi-video`](/{lang}/skills/video) · {t["submit"]} · {t["query"]} · {t["download"]}')
+         f'[`iapi-image`](/{lang}/skills/image) · {t["create"]} · {t["edit"]}',
+         f'[`iapi-video`](/{lang}/skills/video) · {t["submit"]} · {t["query"]} · {t["download"]}')
     page(skills / "quickstart.mdx", t["start"], "Node.js 18+", t["access"], install, t["secure"],
          f'[{t["verify"]}](/{lang}/skills/agent-install)')
     page(skills / "agent-install.mdx", t["verify"], t["check"],
-         "```bash\nnode scripts/newapi-image.mjs models\n```",
-         "```bash\nnode scripts/newapi-video.mjs models\n```", index)
+         "```bash\nnode scripts/iapi-image.mjs models\n```",
+         "```bash\nnode scripts/iapi-video.mjs models\n```", index)
     for kind, path, cmd in [("image", IMAGE, "generate"), ("video", VIDEO, "sora-create")]:
         data = json.dumps(cases[path][FIRST[path]], ensure_ascii=False, indent=2)
         page(skills / (kind + ".mdx"), t[kind], t["files"],
-             f"```json\n{data}\n```", f"```bash\nnode scripts/newapi-{kind}.mjs {cmd} --json request.json\n```",
+             f"```json\n{data}\n```", f"```bash\nnode scripts/iapi-{kind}.mjs {cmd} --json request.json\n```",
              t["poll"] if path == VIDEO else index,
-             "```bash\nnode scripts/newapi-video.mjs sora-status --id \"$TASK_ID\"\n"
-             "node scripts/newapi-video.mjs sora-content --id \"$TASK_ID\" --out video.mp4\n```"
+             "```bash\nnode scripts/iapi-video.mjs sora-status --id \"$TASK_ID\"\n"
+             "node scripts/iapi-video.mjs sora-content --id \"$TASK_ID\" --out video.mp4\n```"
              if path == VIDEO else f'[{t["edit"]}]({links[EDIT]})')
     (skills / "music.mdx").unlink()
 
@@ -400,12 +400,14 @@ def publish_catalog(root, output, config):
     bundle.write_text("window.TEST_DOCS_DATA = " + json.dumps(data, ensure_ascii=False, indent=2) + ";\n", encoding="utf8")
     shutil.rmtree(output / ".mintlify/skills/newapi-music")
     for family in ("image", "video"):
-        prune_skill(output / f".mintlify/skills/newapi-{family}", family)
+        package = output / f".mintlify/skills/newapi-{family}"
+        directory = package.rename(package.with_name(f"iapi-{family}"))
+        script = directory / f"scripts/newapi-{family}.mjs"
+        prune_skill(directory, script.rename(script.with_name(f"iapi-{family}.mjs")))
     return list(active)
 
 
-def prune_skill(directory, family):
-    script = directory / f"scripts/newapi-{family}.mjs"
+def prune_skill(directory, script):
     text = script.read_text("utf8")
     prefix, table = text.split("const COMMANDS = ", 1)
     original, suffix = table.split(";\nconst SLUG", 1)
@@ -417,6 +419,6 @@ def prune_skill(directory, family):
         match = re.match(r"- `([a-z-]+)`:", line)
         if match and match[1] not in commands:
             continue
-        lines.append(line.replace("Sora-compatible and Seedance-compatible", "IAPI")
+        lines.append(line.replace("Sora-compatible and Seedance-compatible video generation", "video generation")
                      .replace("Sora-compatible ", "").replace("a IAPI API key", "an IAPI key"))
     skill.write_text("\n".join(lines) + "\n", encoding="utf8")
