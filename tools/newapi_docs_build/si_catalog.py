@@ -143,9 +143,14 @@ def matrix(active, cases, t, links):
 
 
 def cli_download(script):
-    digest = hashlib.sha256(script.read_bytes()).hexdigest()
+    # Mintlify distributes SKILL.md only. Pin the CLI to the same Git blob
+    # as the published package, even if a newer commit lands on main.
+    data = script.read_bytes()
+    blob = hashlib.sha1(b"blob %d\0" % len(data) + data, usedforsecurity=False).hexdigest()
+    digest = hashlib.sha256(data).hexdigest()
+    url = f"https://api.github.com/repositories/1481697686/git/blobs/{blob}"
     return ("mkdir -p scripts &&\n"
-            f"curl -fsSL https://docs.iapi.si/public/{script.name}.txt -o scripts/{script.name} &&\n"
+            f"curl -fsSL -H 'Accept: application/vnd.github.raw+json' {url} -o scripts/{script.name} &&\n"
             f"echo '{digest}  scripts/{script.name}' | shasum -a 256 -c -")
 
 
@@ -365,10 +370,6 @@ def publish_catalog(root, output, config):
         script = directory / f"scripts/newapi-{family}.mjs"
         script = script.rename(script.with_name(f"iapi-{family}.mjs"))
         prune_skill(directory, script)
-        # The discovery manifest distributes SKILL.md only. Serve CLI source
-        # as plain text so the documentation site never executes it.
-        download = output / "public" / (script.name + ".txt")
-        shutil.copyfile(script, download)
         commands = cli_download(script)
         with (directory / "SKILL.md").open("a", encoding="utf8") as skill:
             skill.write("\n## CLI setup\n\nIf the scripts directory is missing, run this in the skill directory. "
