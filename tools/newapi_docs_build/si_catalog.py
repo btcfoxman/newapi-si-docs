@@ -325,7 +325,7 @@ def publish_reference(output, lang, spec, active, cases, t, navigation):
     links = {}
     for path, methods in spec["paths"].items():
         for method, op in methods.items():
-            if not isinstance(op, dict) or "operationId" not in op:
+            if not isinstance(op, dict) or ("operationId" not in op and path not in (MUSIC, TRACK)):
                 continue
             route = op["x-mint"]["href"]
             endpoint = output / (route.lstrip("/") + ".mdx")
