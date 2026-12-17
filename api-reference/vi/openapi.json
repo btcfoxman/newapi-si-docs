@@ -1270,7 +1270,6 @@
                       "kling-pre-4.5",
                       "magi-2",
                       "minimax-h3",
-                      "muse-video",
                       "omni-flash-1.2",
                       "pixverse-v7",
                       "sd-2-0",
@@ -1554,15 +1553,6 @@
                     "prompt": "Một chiếc thuyền đỏ lướt trên mặt hồ mờ sương lúc bình minh.",
                     "duration": 5,
                     "resolution": "2k"
-                  }
-                },
-                "muse-video": {
-                  "summary": "muse-video",
-                  "value": {
-                    "model": "muse-video",
-                    "prompt": "Một chiếc thuyền đỏ lướt trên mặt hồ mờ sương lúc bình minh.",
-                    "duration": 5,
-                    "resolution": "720p"
                   }
                 },
                 "omni-flash-1.2": {
@@ -2028,14 +2018,28 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "model",
-                  "prompt"
+                  "model"
+                ],
+                "anyOf": [
+                  {
+                    "required": [
+                      "prompt"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "customMode",
+                      "title",
+                      "lyrics"
+                    ]
+                  }
                 ],
                 "properties": {
                   "model": {
                     "type": "string",
                     "enum": [
-                      "sd-music-1.0-preview"
+                      "sd-music-1.0-preview",
+                      "suno_music"
                     ],
                     "example": "sd-music-1.0-preview"
                   },
@@ -2044,11 +2048,28 @@
                     "minLength": 1,
                     "maxLength": 4000
                   },
+                  "instrumental": {
+                    "type": "boolean"
+                  },
+                  "customMode": {
+                    "type": "boolean"
+                  },
+                  "title": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "tags": {
+                    "type": "string",
+                    "maxLength": 1000
+                  },
+                  "lyrics": {
+                    "type": "string",
+                    "maxLength": 5000
+                  },
                   "duration": {
                     "type": "integer",
                     "minimum": 30,
-                    "maximum": 360,
-                    "default": 30
+                    "maximum": 360
                   }
                 }
               },
@@ -2059,6 +2080,14 @@
                     "model": "sd-music-1.0-preview",
                     "prompt": "Piano vui tươi với tiếng trống nhẹ",
                     "duration": 30
+                  }
+                },
+                "suno_music": {
+                  "summary": "suno_music",
+                  "value": {
+                    "model": "suno_music",
+                    "prompt": "Piano vui tươi với tiếng trống nhẹ",
+                    "instrumental": true
                   }
                 }
               }
@@ -2099,7 +2128,7 @@
         "x-mint": {
           "href": "/api-reference/vi/định-dạng-tác-vụ-tạo-nhạc/tạo-tác-vụ-tạo-nhạc-hoặc-âm-thanh"
         },
-        "description": "Dùng `data` làm ID tác vụ. Khi thành công, đọc `data.data[0].audio_url`."
+        "description": "Mô tả bài hát Suno bằng tối đa 250 ký tự. Đặt `instrumental` thành `true` để tạo nhạc không lời. Để dùng lời riêng, bật `customMode` và nhập `title` cùng `lyrics`. Chỉ SeedMusic hỗ trợ `duration`.\n\nDùng `data` làm ID tác vụ. Khi thành công, đọc `data.data[].audio_url`."
       }
     },
     "/suno/fetch/{task_id}": {
@@ -2207,7 +2236,7 @@
         "x-mint": {
           "href": "/api-reference/vi/định-dạng-tác-vụ-tạo-nhạc/truy-vấn-tác-vụ-nhạc-theo-id"
         },
-        "description": "Dùng `data` làm ID tác vụ. Khi thành công, đọc `data.data[0].audio_url`."
+        "description": "Dùng `data` làm ID tác vụ. Khi thành công, đọc `data.data[].audio_url`."
       }
     },
     "/text-to-video/kling-4.0": {

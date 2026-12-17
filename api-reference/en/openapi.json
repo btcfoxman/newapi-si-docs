@@ -1270,7 +1270,6 @@
                       "kling-pre-4.5",
                       "magi-2",
                       "minimax-h3",
-                      "muse-video",
                       "omni-flash-1.2",
                       "pixverse-v7",
                       "sd-2-0",
@@ -1554,15 +1553,6 @@
                     "prompt": "A red boat glides across a misty lake at sunrise.",
                     "duration": 5,
                     "resolution": "2k"
-                  }
-                },
-                "muse-video": {
-                  "summary": "muse-video",
-                  "value": {
-                    "model": "muse-video",
-                    "prompt": "A red boat glides across a misty lake at sunrise.",
-                    "duration": 5,
-                    "resolution": "720p"
                   }
                 },
                 "omni-flash-1.2": {
@@ -2028,14 +2018,28 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "model",
-                  "prompt"
+                  "model"
+                ],
+                "anyOf": [
+                  {
+                    "required": [
+                      "prompt"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "customMode",
+                      "title",
+                      "lyrics"
+                    ]
+                  }
                 ],
                 "properties": {
                   "model": {
                     "type": "string",
                     "enum": [
-                      "sd-music-1.0-preview"
+                      "sd-music-1.0-preview",
+                      "suno_music"
                     ],
                     "example": "sd-music-1.0-preview"
                   },
@@ -2044,11 +2048,28 @@
                     "minLength": 1,
                     "maxLength": 4000
                   },
+                  "instrumental": {
+                    "type": "boolean"
+                  },
+                  "customMode": {
+                    "type": "boolean"
+                  },
+                  "title": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "tags": {
+                    "type": "string",
+                    "maxLength": 1000
+                  },
+                  "lyrics": {
+                    "type": "string",
+                    "maxLength": 5000
+                  },
                   "duration": {
                     "type": "integer",
                     "minimum": 30,
-                    "maximum": 360,
-                    "default": 30
+                    "maximum": 360
                   }
                 }
               },
@@ -2059,6 +2080,14 @@
                     "model": "sd-music-1.0-preview",
                     "prompt": "Upbeat piano with soft drums",
                     "duration": 30
+                  }
+                },
+                "suno_music": {
+                  "summary": "suno_music",
+                  "value": {
+                    "model": "suno_music",
+                    "prompt": "Upbeat piano with soft drums",
+                    "instrumental": true
                   }
                 }
               }
@@ -2099,7 +2128,7 @@
         "x-mint": {
           "href": "/api-reference/en/music-generation-task-format/create-a-music-or-sound-generation-task"
         },
-        "description": "Use `data` as the task ID. On success, read `data.data[0].audio_url`."
+        "description": "Describe a Suno song in up to 250 characters. Set `instrumental` to `true` for music without vocals. For your own lyrics, set `customMode` to `true` and provide `title` and `lyrics`. Only SeedMusic accepts `duration`.\n\nUse `data` as the task ID. On success, read `data.data[].audio_url`."
       }
     },
     "/suno/fetch/{task_id}": {
@@ -2207,7 +2236,7 @@
         "x-mint": {
           "href": "/api-reference/en/music-generation-task-format/query-a-music-task-by-id"
         },
-        "description": "Use `data` as the task ID. On success, read `data.data[0].audio_url`."
+        "description": "Use `data` as the task ID. On success, read `data.data[].audio_url`."
       }
     },
     "/text-to-video/kling-4.0": {

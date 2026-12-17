@@ -68,6 +68,19 @@ curl "https://api.iapi.si/v1/videos/$TASK_ID/content" \
 
 ## 音楽
 
+Suno の説明は250文字以内です。インスト曲は `instrumental` を `true` にします。歌詞を指定する場合は `customMode` を `true` にし、`title` と `lyrics` を入力します。`duration` は SeedMusic 専用です。
+
+### Suno
+
+```bash
+curl "https://api.iapi.si/suno/submit/music" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "suno_music", "prompt": "軽快なピアノと柔らかなドラム", "instrumental": true}'
+```
+
+### SeedMusic
+
 ```bash
 curl "https://api.iapi.si/suno/submit/music" \
   -H "Authorization: Bearer $IAPI_API_KEY" \
@@ -75,7 +88,7 @@ curl "https://api.iapi.si/suno/submit/music" \
   -d '{"model": "sd-music-1.0-preview", "prompt": "軽快なピアノと柔らかなドラム", "duration": 30}'
 ```
 
-`data` をタスク ID に使い、成功後に `data.data[0].audio_url` を取得します。
+`data` をタスク ID に使い、成功後に `data.data[].audio_url` を取得します。
 
 ```bash
 TASK_ID='your_task_id'

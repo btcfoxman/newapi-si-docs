@@ -63,7 +63,8 @@ window.TEST_DOCS_DATA = {
           "required": true,
           "type": "string",
           "enum": [
-            "sd-music-1.0-preview"
+            "sd-music-1.0-preview",
+            "suno_music"
           ]
         },
         {
@@ -123,7 +124,8 @@ window.TEST_DOCS_DATA = {
         }
       ],
       "supported_models": [
-        "sd-music-1.0-preview"
+        "sd-music-1.0-preview",
+        "suno_music"
       ],
       "request_content_types": [
         "application/json"
@@ -135,6 +137,13 @@ window.TEST_DOCS_DATA = {
             "model": "sd-music-1.0-preview",
             "prompt": "Upbeat piano with soft drums",
             "duration": 30
+          }
+        },
+        {
+          "__body": {
+            "model": "suno_music",
+            "prompt": "Upbeat piano with soft drums",
+            "instrumental": true
           }
         }
       ],
@@ -1247,7 +1256,6 @@ window.TEST_DOCS_DATA = {
             "kling-pre-4.5",
             "magi-2",
             "minimax-h3",
-            "muse-video",
             "omni-flash-1.2",
             "pixverse-v7",
             "sd-2-0",
@@ -1390,7 +1398,6 @@ window.TEST_DOCS_DATA = {
         "kling-pre-4.5",
         "magi-2",
         "minimax-h3",
-        "muse-video",
         "omni-flash-1.2",
         "pixverse-v7",
         "sd-2-0",
@@ -1479,14 +1486,6 @@ window.TEST_DOCS_DATA = {
             "prompt": "A red boat glides across a misty lake at sunrise.",
             "duration": 5,
             "resolution": "2k"
-          }
-        },
-        {
-          "__body": {
-            "model": "muse-video",
-            "prompt": "A red boat glides across a misty lake at sunrise.",
-            "duration": 5,
-            "resolution": "720p"
           }
         },
         {

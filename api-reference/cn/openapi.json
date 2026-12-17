@@ -1270,7 +1270,6 @@
                       "kling-pre-4.5",
                       "magi-2",
                       "minimax-h3",
-                      "muse-video",
                       "omni-flash-1.2",
                       "pixverse-v7",
                       "sd-2-0",
@@ -1554,15 +1553,6 @@
                     "prompt": "晨雾中的湖面，一艘红色小船缓缓驶过。",
                     "duration": 5,
                     "resolution": "2k"
-                  }
-                },
-                "muse-video": {
-                  "summary": "muse-video",
-                  "value": {
-                    "model": "muse-video",
-                    "prompt": "晨雾中的湖面，一艘红色小船缓缓驶过。",
-                    "duration": 5,
-                    "resolution": "720p"
                   }
                 },
                 "omni-flash-1.2": {
@@ -2028,14 +2018,28 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "model",
-                  "prompt"
+                  "model"
+                ],
+                "anyOf": [
+                  {
+                    "required": [
+                      "prompt"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "customMode",
+                      "title",
+                      "lyrics"
+                    ]
+                  }
                 ],
                 "properties": {
                   "model": {
                     "type": "string",
                     "enum": [
-                      "sd-music-1.0-preview"
+                      "sd-music-1.0-preview",
+                      "suno_music"
                     ],
                     "example": "sd-music-1.0-preview"
                   },
@@ -2044,11 +2048,28 @@
                     "minLength": 1,
                     "maxLength": 4000
                   },
+                  "instrumental": {
+                    "type": "boolean"
+                  },
+                  "customMode": {
+                    "type": "boolean"
+                  },
+                  "title": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "tags": {
+                    "type": "string",
+                    "maxLength": 1000
+                  },
+                  "lyrics": {
+                    "type": "string",
+                    "maxLength": 5000
+                  },
                   "duration": {
                     "type": "integer",
                     "minimum": 30,
-                    "maximum": 360,
-                    "default": 30
+                    "maximum": 360
                   }
                 }
               },
@@ -2059,6 +2080,14 @@
                     "model": "sd-music-1.0-preview",
                     "prompt": "轻快的钢琴曲，配柔和的鼓点",
                     "duration": 30
+                  }
+                },
+                "suno_music": {
+                  "summary": "suno_music",
+                  "value": {
+                    "model": "suno_music",
+                    "prompt": "轻快的钢琴曲，配柔和的鼓点",
+                    "instrumental": true
                   }
                 }
               }
@@ -2099,7 +2128,7 @@
         "x-mint": {
           "href": "/api-reference/cn/音乐生成任务格式/创建音乐或声音生成任务"
         },
-        "description": "用返回的 `data` 作为任务 ID。成功后读取 `data.data[0].audio_url`。"
+        "description": "Suno 的描述最多 250 字符。纯音乐请设 `instrumental` 为 `true`。自定义歌曲请设 `customMode` 为 `true`，并填写 `title` 和 `lyrics`。只有 SeedMusic 支持 `duration`。\n\n用返回的 `data` 作为任务 ID。成功后读取 `data.data[].audio_url`。"
       }
     },
     "/suno/fetch/{task_id}": {
@@ -2207,7 +2236,7 @@
         "x-mint": {
           "href": "/api-reference/cn/音乐生成任务格式/按-id-查询音乐任务"
         },
-        "description": "用返回的 `data` 作为任务 ID。成功后读取 `data.data[0].audio_url`。"
+        "description": "用返回的 `data` 作为任务 ID。成功后读取 `data.data[].audio_url`。"
       }
     },
     "/text-to-video/kling-4.0": {

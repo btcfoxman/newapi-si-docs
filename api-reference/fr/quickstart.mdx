@@ -68,6 +68,19 @@ curl "https://api.iapi.si/v1/videos/$TASK_ID/content" \
 
 ## Musique
 
+Décrivez le morceau Suno en 250 caractères maximum. Réglez `instrumental` sur `true` pour un morceau sans voix. Pour vos propres paroles, activez `customMode` et indiquez `title` et `lyrics`. Seul SeedMusic accepte `duration`.
+
+### Suno
+
+```bash
+curl "https://api.iapi.si/suno/submit/music" \
+  -H "Authorization: Bearer $IAPI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "suno_music", "prompt": "Piano joyeux et percussions douces", "instrumental": true}'
+```
+
+### SeedMusic
+
 ```bash
 curl "https://api.iapi.si/suno/submit/music" \
   -H "Authorization: Bearer $IAPI_API_KEY" \
@@ -75,7 +88,7 @@ curl "https://api.iapi.si/suno/submit/music" \
   -d '{"model": "sd-music-1.0-preview", "prompt": "Piano joyeux et percussions douces", "duration": 30}'
 ```
 
-Utilisez `data` comme identifiant. En cas de succès, lisez `data.data[0].audio_url`.
+Utilisez `data` comme identifiant. En cas de succès, lisez `data.data[].audio_url`.
 
 ```bash
 TASK_ID='your_task_id'
