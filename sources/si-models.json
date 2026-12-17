@@ -140,9 +140,6 @@
     "image-generation",
     "openai-response"
   ],
-  "muse-video": [
-    "openai-video"
-  ],
   "nano-banana-2-lite": [
     "image-edit",
     "image-generation",
@@ -184,6 +181,9 @@
   ],
   "seedream-5.0-pro": [
     "image-generation"
+  ],
+  "suno_music": [
+    "suno-music"
   ],
   "vidu-q4": [
     "openai-video"

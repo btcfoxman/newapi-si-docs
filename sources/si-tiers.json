@@ -161,15 +161,6 @@
       "768p"
     ]
   },
-  "muse-video": {
-    "minimum": 5,
-    "maximum": 10,
-    "reference": 0,
-    "default": "720p",
-    "tiers": [
-      "720p"
-    ]
-  },
   "pixverse-v7": {
     "minimum": 4,
     "maximum": 60,

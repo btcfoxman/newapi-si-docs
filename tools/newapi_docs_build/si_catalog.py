@@ -84,7 +84,11 @@ def sample(path, name, t):
         if name in REFERENCE:
             body["image_urls"] = [IMAGE_URL]
     elif path == MUSIC:
-        body.update(prompt=t["melody"], duration=30)
+        body["prompt"] = t["melody"]
+        if name == "suno_music":
+            body["instrumental"] = True
+        else:
+            body["duration"] = 30
     if name in TIERS:
         body["resolution"] = TIERS[name]["default"]
     if name == "mj-v8.2":
@@ -94,7 +98,7 @@ def sample(path, name, t):
 
 def video_spec(name):
     rule = TIERS[name]
-    seconds = {"hailuo-2.3":"6 / 10","muse-video":"5 / 8 / 10"}.get(
+    seconds = {"hailuo-2.3":"6 / 10"}.get(
         name, f'{rule["minimum"]}–{rule["maximum"]}')
     return " / ".join(rule["tiers"]), seconds
 
@@ -183,7 +187,8 @@ def guides(output, lang, active, cases, t, links):
     image_job = {**cases[RESPONSES][FIRST[RESPONSES]], "background": True}
     image_poll = [t["background"], curl(RESPONSES, image_job), "```bash\nRESPONSE_ID='resp_...'\n```",
                   curl(RESPONSES + "/$RESPONSE_ID")]
-    music = [example[MUSIC], t["receipt"], "```bash\nTASK_ID='your_task_id'\n```", curl(TRACK)]
+    music = [t["suno"], "### Suno", curl(MUSIC, cases[MUSIC]["suno_music"]),
+             "### SeedMusic", example[MUSIC], t["receipt"], "```bash\nTASK_ID='your_task_id'\n```", curl(TRACK)]
     sections = [f'### [{t[label]}]({links[path]})\n\n`{path}`'
                 for path, (_, label, _) in ROUTES.items()]
     page(folder / "models.mdx", t["models"], *matrix(active, cases, t, links))
@@ -352,7 +357,7 @@ def publish_reference(output, lang, spec, active, cases, t, navigation):
             if path == VIDEO:
                 op["description"] += "\n\n" + ", ".join(sorted(REFERENCE)) + " — " + t["ref"]
             if path in (MUSIC, TRACK):
-                op["description"] = t["receipt"]
+                op["description"] = (t["suno"] + "\n\n" if path == MUSIC else "") + t["receipt"]
                 content = op["responses"]["200"]["content"]["application/json"]
                 content["example"] = {"code":"success","message":"","data":"task_example" if path == MUSIC else
                     {"task_id":"task_example","status":"SUCCESS","data":[{"audio_url":"https://example.org/music.mp3"}]}}
@@ -366,9 +371,12 @@ def publish_reference(output, lang, spec, active, cases, t, navigation):
                 if "$ref" in schema:
                     schema = spec["components"]["schemas"][schema["$ref"].split("/")[-1]]
                 if path == MUSIC:
-                    entry["schema"] = schema = {"type":"object","required":["model","prompt"],"properties":{
+                    entry["schema"] = schema = {"type":"object","required":["model"],"anyOf":[{"required":["prompt"]},{"required":["customMode","title","lyrics"]}],"properties":{
                         "model":{"type":"string"},"prompt":{"type":"string","minLength":1,"maxLength":4000},
-                        "duration":{"type":"integer","minimum":30,"maximum":360,"default":30}}}
+                        "instrumental":{"type":"boolean"},"customMode":{"type":"boolean"},
+                        "title":{"type":"string","maxLength":80},"tags":{"type":"string","maxLength":1000},
+                        "lyrics":{"type":"string","maxLength":5000},
+                        "duration":{"type":"integer","minimum":30,"maximum":360}}}
                 fields = schema["properties"]
                 if path in (IMAGE, EDIT, VIDEO, RESPONSES):
                     fields["resolution"] = {"type":"string","description":t["tiers"],
@@ -435,6 +443,8 @@ def publish_catalog(root, output, config):
             for name, example in requests_by_model.items():
                 body = example["value"]
                 assert body["model"] == name
+                if path == MUSIC:
+                    assert ("duration" in body) == (name == "sd-music-1.0-preview")
                 if name in REFERENCE:
                     assert body["image_urls"]
                 if path == VIDEO:
