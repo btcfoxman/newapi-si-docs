@@ -1,4 +1,5 @@
 ﻿#!/usr/bin/env python3
+from muse2_docs import extend_extensions as extend_muse2
 import argparse
 import datetime as dt
 import json
@@ -1875,7 +1876,7 @@ def generate_interface_extensions(repo_root: Path) -> Dict[str, Any]:
         },
     }
     data["endpoints"].update(native_extensions())
-    return _scrub_public_extension_data(data)
+    return _scrub_public_extension_data(extend_muse2(data))
 
 
 def main() -> None:

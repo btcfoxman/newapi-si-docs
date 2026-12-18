@@ -452,7 +452,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="One-shot documentation build pipeline for new-api-docs.")
     parser.add_argument("--output", required=True, help="path to new-api-docs")
     parser.add_argument(
-        "--only-model-family", choices=["kling"],
+        "--only-model-family", choices=["kling", "muse2"],
         help="Publish only Kling video changes over an existing published docs checkout; preserve other API contracts and pages.",
     )
     parser.add_argument(
@@ -519,6 +519,12 @@ def main() -> None:
 
     repo_root = Path(__file__).resolve().parents[2]
     output_dir = Path(args.output).resolve()
+    if args.only_model_family == "muse2":
+        from muse2_docs_release import build_muse2_scope
+        print(json.dumps(build_muse2_scope(repo_root, output_dir), ensure_ascii=False))
+        if args.validate_mintlify:
+            _validate_mintlify(output_dir)
+        return
     publish_baseline = capture_kling_publish_baseline(output_dir) if args.only_model_family == "kling" else None
     test_docs_bundle = Path(__file__).resolve().parent / "test_docs.data.js"
     test_docs_baseline = test_docs_bundle.read_bytes() if publish_baseline is not None else None

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+from muse2_docs import augment_openapi as augment_muse2
 import argparse
 import copy
 import json
@@ -2230,6 +2231,7 @@ def export_public_openapi(
     _enhance_sora_video_query_paths(out.get("paths") or {})
     _remove_chat_reasoning_effort(out.get("paths") or {})
     _augment_vendor_video_modes(out, seedance_demo, veo3_demo)
+    out = augment_muse2(out)
     _enhance_kling_4_video_docs(out.get("paths") or {})
     enhance_vidu_q4_shared_parameters(out.get("paths") or {})
     for path, path_item in (out.get("paths") or {}).items():
