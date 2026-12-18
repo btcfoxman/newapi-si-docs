@@ -272,5 +272,50 @@
       "1k",
       "2k"
     ]
+  },
+  "sd-2-6": {
+    "minimum": 4,
+    "maximum": 30,
+    "reference": 30,
+    "default": "720p",
+    "tiers": [
+      "720p"
+    ]
+  },
+  "sd-2-6-1080p": {
+    "minimum": 4,
+    "maximum": 30,
+    "reference": 30,
+    "default": "1080p",
+    "tiers": [
+      "1080p"
+    ]
+  },
+  "sd-2-6-4k": {
+    "minimum": 4,
+    "maximum": 30,
+    "reference": 30,
+    "default": "4k",
+    "tiers": [
+      "4k"
+    ]
+  },
+  "sd-2-6-flash": {
+    "minimum": 4,
+    "maximum": 30,
+    "reference": 30,
+    "default": "720p",
+    "tiers": [
+      "720p"
+    ]
+  },
+  "sd-2-6-flash-1080p": {
+    "minimum": 4,
+    "maximum": 30,
+    "reference": 30,
+    "default": "1080p",
+    "tiers": [
+      "1080p"
+    ]
   }
 }
