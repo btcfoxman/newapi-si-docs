@@ -1520,12 +1520,12 @@
                       },
                       "duration": {
                         "type": "integer",
-                        "minimum": 4,
+                        "minimum": 5,
                         "maximum": 30
                       },
                       "seconds": {
                         "type": "string",
-                        "pattern": "^(?:[4-9]|[12][0-9]|30)$"
+                        "pattern": "^(?:[5-9]|[12][0-9]|30)$"
                       },
                       "mode": {
                         "type": "string",
@@ -1573,7 +1573,7 @@
                         }
                       }
                     },
-                    "description": "Muse Video 2 固定 720p，输出为 4～30 秒整数。支持文本与全能参考，最多 20 图、5 视频、5 音频，共 30 份素材。参考视频每段至少 4 秒、合计不超过 30 秒。画幅支持 16:9、9:16、4:3、3:4、1:1、21:9，提示词上限 32,000 字符。未传 mode 时素材保持全能参考；不支持首尾帧、编辑或续写模式。每任务返回一个视频。input_video_seconds 仅用于预估，结算采用服务端核验的参考视频时长，与输出同价。支持 OpenAI/Sora 提交及对应查询端点。"
+                    "description": "Muse Video 2 固定 720p，输出为 5～30 秒整数。支持文本与全能参考，最多 20 图、5 视频、5 音频，共 30 份素材。参考视频每段至少 4 秒、合计不超过 30 秒。画幅支持 16:9、9:16、4:3、3:4、1:1、21:9，提示词上限 32,000 字符。未传 mode 时素材保持全能参考；不支持首尾帧、编辑或续写模式。每任务返回一个视频。input_video_seconds 仅用于预估，结算采用服务端核验的参考视频时长，与输出同价。支持 OpenAI/Sora 提交及对应查询端点。"
                   }
                 ],
                 "x-muse2-models": true
@@ -1754,7 +1754,7 @@
                     "prompt": "彩色积木在柔和光线下缓慢旋转",
                     "aspect_ratio": "16:9",
                     "resolution": "720p",
-                    "seconds": "4"
+                    "seconds": "5"
                   }
                 }
               }
@@ -1868,7 +1868,7 @@
         "x-mint": {
           "href": "/api-reference/cn/视频生成sora兼容格式/创建视频"
         },
-        "description": "保存返回的 `id`，用它查询进度。状态为 `completed` 时下载视频。`failed` 时检查错误信息。\n\nhailuo-2.3, vidu-q4 — 需要参考图。请替换示例中的图片网址。\n\n{/* muse2:start */}\n\n### Muse Video 2\n\nMuse Video 2 固定 720p，输出为 4～30 秒整数。支持文本与全能参考，最多 20 图、5 视频、5 音频，共 30 份素材。参考视频每段至少 4 秒、合计不超过 30 秒。画幅支持 16:9、9:16、4:3、3:4、1:1、21:9，提示词上限 32,000 字符。未传 mode 时素材保持全能参考；不支持首尾帧、编辑或续写模式。每任务返回一个视频。input_video_seconds 仅用于预估，结算采用服务端核验的参考视频时长，与输出同价。支持 OpenAI/Sora 提交及对应查询端点。\n\n`muse-video-2`\n\n`POST /v1/videos`\n\n`GET /v1/videos/{task_id}`\n\n```json\n{\n  \"model\": \"muse-video-2\",\n  \"prompt\": \"彩色积木在柔和光线下缓慢旋转\",\n  \"aspect_ratio\": \"16:9\",\n  \"resolution\": \"720p\",\n  \"seconds\": \"4\"\n}\n```\n\n{/* muse2:end */}\n"
+        "description": "保存返回的 `id`，用它查询进度。状态为 `completed` 时下载视频。`failed` 时检查错误信息。\n\nhailuo-2.3, vidu-q4 — 需要参考图。请替换示例中的图片网址。\n\n{/* muse2:start */}\n\n### Muse Video 2\n\nMuse Video 2 固定 720p，输出为 5～30 秒整数。支持文本与全能参考，最多 20 图、5 视频、5 音频，共 30 份素材。参考视频每段至少 4 秒、合计不超过 30 秒。画幅支持 16:9、9:16、4:3、3:4、1:1、21:9，提示词上限 32,000 字符。未传 mode 时素材保持全能参考；不支持首尾帧、编辑或续写模式。每任务返回一个视频。input_video_seconds 仅用于预估，结算采用服务端核验的参考视频时长，与输出同价。支持 OpenAI/Sora 提交及对应查询端点。\n\n`muse-video-2`\n\n`POST /v1/videos`\n\n`GET /v1/videos/{task_id}`\n\n```json\n{\n  \"model\": \"muse-video-2\",\n  \"prompt\": \"彩色积木在柔和光线下缓慢旋转\",\n  \"aspect_ratio\": \"16:9\",\n  \"resolution\": \"720p\",\n  \"seconds\": \"5\"\n}\n```\n\n{/* muse2:end */}\n"
       }
     },
     "/v1/videos/{task_id}": {

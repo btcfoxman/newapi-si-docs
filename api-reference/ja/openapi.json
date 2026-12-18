@@ -1520,12 +1520,12 @@
                       },
                       "duration": {
                         "type": "integer",
-                        "minimum": 4,
+                        "minimum": 5,
                         "maximum": 30
                       },
                       "seconds": {
                         "type": "string",
-                        "pattern": "^(?:[4-9]|[12][0-9]|30)$"
+                        "pattern": "^(?:[5-9]|[12][0-9]|30)$"
                       },
                       "mode": {
                         "type": "string",
@@ -1573,7 +1573,7 @@
                         }
                       }
                     },
-                    "description": "Muse Video 2 は 720p 固定、出力は整数の 4～30 秒です。テキストと全能参照に対応し、画像 20・動画 5・音声 5、合計 30 件まで。参照動画は各 4 秒以上、合計 30 秒以内。比率は 16:9、9:16、4:3、3:4、1:1、21:9。プロンプトは 32,000 文字以内。mode 省略時も素材は参照のままです。開始・終了フレーム、編集、延長には非対応。1 タスクにつき動画 1 件。input_video_seconds は見積もりで、サーバー検証済み参照動画時間を出力と同単価で精算します。OpenAI/Sora の作成・照会に対応。"
+                    "description": "Muse Video 2 は 720p 固定、出力は整数の 5～30 秒です。テキストと全能参照に対応し、画像 20・動画 5・音声 5、合計 30 件まで。参照動画は各 4 秒以上、合計 30 秒以内。比率は 16:9、9:16、4:3、3:4、1:1、21:9。プロンプトは 32,000 文字以内。mode 省略時も素材は参照のままです。開始・終了フレーム、編集、延長には非対応。1 タスクにつき動画 1 件。input_video_seconds は見積もりで、サーバー検証済み参照動画時間を出力と同単価で精算します。OpenAI/Sora の作成・照会に対応。"
                   }
                 ],
                 "x-muse2-models": true
@@ -1754,7 +1754,7 @@
                     "prompt": "Colorful blocks rotating in soft light",
                     "aspect_ratio": "16:9",
                     "resolution": "720p",
-                    "seconds": "4"
+                    "seconds": "5"
                   }
                 }
               }
@@ -1868,7 +1868,7 @@
         "x-mint": {
           "href": "/api-reference/ja/動画生成sora対応形式/動画の生成"
         },
-        "description": "返された `id` で進捗を確認します。`completed` なら動画をダウンロードし、`failed` ならエラーを確認します。\n\nhailuo-2.3, vidu-q4 — 入力画像が必要です。サンプルの URL を画像の URL に置き換えてください。\n\n{/* muse2:start */}\n\n### Muse Video 2\n\nMuse Video 2 は 720p 固定、出力は整数の 4～30 秒です。テキストと全能参照に対応し、画像 20・動画 5・音声 5、合計 30 件まで。参照動画は各 4 秒以上、合計 30 秒以内。比率は 16:9、9:16、4:3、3:4、1:1、21:9。プロンプトは 32,000 文字以内。mode 省略時も素材は参照のままです。開始・終了フレーム、編集、延長には非対応。1 タスクにつき動画 1 件。input_video_seconds は見積もりで、サーバー検証済み参照動画時間を出力と同単価で精算します。OpenAI/Sora の作成・照会に対応。\n\n`muse-video-2`\n\n`POST /v1/videos`\n\n`GET /v1/videos/{task_id}`\n\n```json\n{\n  \"model\": \"muse-video-2\",\n  \"prompt\": \"Colorful blocks rotating in soft light\",\n  \"aspect_ratio\": \"16:9\",\n  \"resolution\": \"720p\",\n  \"seconds\": \"4\"\n}\n```\n\n{/* muse2:end */}\n"
+        "description": "返された `id` で進捗を確認します。`completed` なら動画をダウンロードし、`failed` ならエラーを確認します。\n\nhailuo-2.3, vidu-q4 — 入力画像が必要です。サンプルの URL を画像の URL に置き換えてください。\n\n{/* muse2:start */}\n\n### Muse Video 2\n\nMuse Video 2 は 720p 固定、出力は整数の 5～30 秒です。テキストと全能参照に対応し、画像 20・動画 5・音声 5、合計 30 件まで。参照動画は各 4 秒以上、合計 30 秒以内。比率は 16:9、9:16、4:3、3:4、1:1、21:9。プロンプトは 32,000 文字以内。mode 省略時も素材は参照のままです。開始・終了フレーム、編集、延長には非対応。1 タスクにつき動画 1 件。input_video_seconds は見積もりで、サーバー検証済み参照動画時間を出力と同単価で精算します。OpenAI/Sora の作成・照会に対応。\n\n`muse-video-2`\n\n`POST /v1/videos`\n\n`GET /v1/videos/{task_id}`\n\n```json\n{\n  \"model\": \"muse-video-2\",\n  \"prompt\": \"Colorful blocks rotating in soft light\",\n  \"aspect_ratio\": \"16:9\",\n  \"resolution\": \"720p\",\n  \"seconds\": \"5\"\n}\n```\n\n{/* muse2:end */}\n"
       }
     },
     "/v1/videos/{task_id}": {

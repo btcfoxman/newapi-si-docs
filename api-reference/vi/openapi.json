@@ -1520,12 +1520,12 @@
                       },
                       "duration": {
                         "type": "integer",
-                        "minimum": 4,
+                        "minimum": 5,
                         "maximum": 30
                       },
                       "seconds": {
                         "type": "string",
-                        "pattern": "^(?:[4-9]|[12][0-9]|30)$"
+                        "pattern": "^(?:[5-9]|[12][0-9]|30)$"
                       },
                       "mode": {
                         "type": "string",
@@ -1573,7 +1573,7 @@
                         }
                       }
                     },
-                    "description": "Muse Video 2: 720p cố định, đầu ra nguyên 4–30 giây. Hỗ trợ văn bản và tham chiếu đa phương tiện: tối đa 20 ảnh, 5 video và 5 âm thanh, tổng 30. Mỗi video tham chiếu ít nhất 4 giây; tổng thời lượng video không quá 30 giây. Tỷ lệ: 16:9, 9:16, 4:3, 3:4, 1:1, 21:9. Tối đa 32.000 ký tự. Bỏ mode vẫn giữ tư liệu làm tham chiếu. Không hỗ trợ khung đầu/cuối, chỉnh sửa hoặc nối dài. Một video mỗi tác vụ. input_video_seconds chỉ để ước tính; thời lượng video tham chiếu do máy chủ xác minh được tính cùng đơn giá đầu ra. Hỗ trợ gửi và truy vấn OpenAI/Sora."
+                    "description": "Muse Video 2: 720p cố định, đầu ra nguyên 5–30 giây. Hỗ trợ văn bản và tham chiếu đa phương tiện: tối đa 20 ảnh, 5 video và 5 âm thanh, tổng 30. Mỗi video tham chiếu ít nhất 4 giây; tổng thời lượng video không quá 30 giây. Tỷ lệ: 16:9, 9:16, 4:3, 3:4, 1:1, 21:9. Tối đa 32.000 ký tự. Bỏ mode vẫn giữ tư liệu làm tham chiếu. Không hỗ trợ khung đầu/cuối, chỉnh sửa hoặc nối dài. Một video mỗi tác vụ. input_video_seconds chỉ để ước tính; thời lượng video tham chiếu do máy chủ xác minh được tính cùng đơn giá đầu ra. Hỗ trợ gửi và truy vấn OpenAI/Sora."
                   }
                 ],
                 "x-muse2-models": true
@@ -1754,7 +1754,7 @@
                     "prompt": "Colorful blocks rotating in soft light",
                     "aspect_ratio": "16:9",
                     "resolution": "720p",
-                    "seconds": "4"
+                    "seconds": "5"
                   }
                 }
               }
@@ -1868,7 +1868,7 @@
         "x-mint": {
           "href": "/api-reference/vi/định-dạng-tương-thích-sora-cho-tạo-video/tạo-video"
         },
-        "description": "Lưu `id` để kiểm tra tiến độ. Tải video khi trạng thái là `completed`. Nếu là `failed`, hãy xem thông báo lỗi.\n\nhailuo-2.3, vidu-q4 — Cần ảnh đầu vào. Hãy thay URL mẫu bằng URL ảnh của bạn.\n\n{/* muse2:start */}\n\n### Muse Video 2\n\nMuse Video 2: 720p cố định, đầu ra nguyên 4–30 giây. Hỗ trợ văn bản và tham chiếu đa phương tiện: tối đa 20 ảnh, 5 video và 5 âm thanh, tổng 30. Mỗi video tham chiếu ít nhất 4 giây; tổng thời lượng video không quá 30 giây. Tỷ lệ: 16:9, 9:16, 4:3, 3:4, 1:1, 21:9. Tối đa 32.000 ký tự. Bỏ mode vẫn giữ tư liệu làm tham chiếu. Không hỗ trợ khung đầu/cuối, chỉnh sửa hoặc nối dài. Một video mỗi tác vụ. input_video_seconds chỉ để ước tính; thời lượng video tham chiếu do máy chủ xác minh được tính cùng đơn giá đầu ra. Hỗ trợ gửi và truy vấn OpenAI/Sora.\n\n`muse-video-2`\n\n`POST /v1/videos`\n\n`GET /v1/videos/{task_id}`\n\n```json\n{\n  \"model\": \"muse-video-2\",\n  \"prompt\": \"Colorful blocks rotating in soft light\",\n  \"aspect_ratio\": \"16:9\",\n  \"resolution\": \"720p\",\n  \"seconds\": \"4\"\n}\n```\n\n{/* muse2:end */}\n"
+        "description": "Lưu `id` để kiểm tra tiến độ. Tải video khi trạng thái là `completed`. Nếu là `failed`, hãy xem thông báo lỗi.\n\nhailuo-2.3, vidu-q4 — Cần ảnh đầu vào. Hãy thay URL mẫu bằng URL ảnh của bạn.\n\n{/* muse2:start */}\n\n### Muse Video 2\n\nMuse Video 2: 720p cố định, đầu ra nguyên 5–30 giây. Hỗ trợ văn bản và tham chiếu đa phương tiện: tối đa 20 ảnh, 5 video và 5 âm thanh, tổng 30. Mỗi video tham chiếu ít nhất 4 giây; tổng thời lượng video không quá 30 giây. Tỷ lệ: 16:9, 9:16, 4:3, 3:4, 1:1, 21:9. Tối đa 32.000 ký tự. Bỏ mode vẫn giữ tư liệu làm tham chiếu. Không hỗ trợ khung đầu/cuối, chỉnh sửa hoặc nối dài. Một video mỗi tác vụ. input_video_seconds chỉ để ước tính; thời lượng video tham chiếu do máy chủ xác minh được tính cùng đơn giá đầu ra. Hỗ trợ gửi và truy vấn OpenAI/Sora.\n\n`muse-video-2`\n\n`POST /v1/videos`\n\n`GET /v1/videos/{task_id}`\n\n```json\n{\n  \"model\": \"muse-video-2\",\n  \"prompt\": \"Colorful blocks rotating in soft light\",\n  \"aspect_ratio\": \"16:9\",\n  \"resolution\": \"720p\",\n  \"seconds\": \"5\"\n}\n```\n\n{/* muse2:end */}\n"
       }
     },
     "/v1/videos/{task_id}": {
