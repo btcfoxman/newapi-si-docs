@@ -2,8 +2,8 @@
 from copy import deepcopy
 
 MODELS = {'muse-video-2': '720p'}
-PATHS = ['/v1/videos', '/api/v3/contents/generations/tasks']
-DESCRIPTION = 'Muse Video 2 固定 720p，输出为 4～30 秒整数。支持文本与全能参考，最多 20 图、5 视频、5 音频，共 30 份素材。参考视频每段至少 4 秒、合计不超过 30 秒。画幅支持 16:9、9:16、4:3、3:4、1:1、21:9，提示词上限 32,000 字符。未传 mode 时素材保持全能参考；不支持首尾帧、编辑或续写模式。每任务返回一个视频。input_video_seconds 仅用于预估，结算采用服务端核验的参考视频时长，与输出同价。支持 OpenAI/Sora 与 Ark 提交及对应查询端点。'
+PATHS = ['/v1/videos']
+DESCRIPTION = 'Muse Video 2 固定 720p，输出为 4～30 秒整数。支持文本与全能参考，最多 20 图、5 视频、5 音频，共 30 份素材。参考视频每段至少 4 秒、合计不超过 30 秒。画幅支持 16:9、9:16、4:3、3:4、1:1、21:9，提示词上限 32,000 字符。未传 mode 时素材保持全能参考；不支持首尾帧、编辑或续写模式。每任务返回一个视频。input_video_seconds 仅用于预估，结算采用服务端核验的参考视频时长，与输出同价。支持 OpenAI/Sora 提交及对应查询端点。'
 
 
 def example(model, path):
