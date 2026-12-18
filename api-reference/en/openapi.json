@@ -1256,219 +1256,327 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "model": {
-                    "type": "string",
-                    "enum": [
-                      "sd-2-5",
-                      "hailuo-2.3",
-                      "happyhorse-1.0",
-                      "happyhorse-1.1",
-                      "happywan",
-                      "kling-4.0",
-                      "kling-pre-4.5",
-                      "magi-2",
-                      "minimax-h3",
-                      "omni-flash-1.2",
-                      "pixverse-v7",
-                      "sd-2-0",
-                      "sd-2-0-fast",
-                      "sd-2-0-mini",
-                      "sd-2-5-flash",
-                      "vidu-q4",
-                      "wan-3.0",
-                      "wan-3.0-prime"
-                    ],
-                    "example": "sd-2-5"
-                  },
-                  "prompt": {
-                    "type": "string"
-                  },
-                  "image": {
-                    "type": "string",
-                    "format": "binary"
-                  },
-                  "duration": {
-                    "type": "integer",
-                    "description": "Duration (seconds)"
-                  },
-                  "width": {
-                    "type": "integer",
-                    "description": "Video width"
-                  },
-                  "height": {
-                    "type": "integer",
-                    "description": "Video height"
-                  },
-                  "fps": {
-                    "type": "integer",
-                    "description": "Video frame rate"
-                  },
-                  "seed": {
-                    "type": "integer",
-                    "description": "Random seed"
-                  },
-                  "n": {
-                    "type": "integer",
-                    "description": "Number of videos to generate"
-                  },
-                  "response_format": {
-                    "type": "string",
-                    "description": "Response format"
-                  },
-                  "user": {
-                    "type": "string",
-                    "description": "User identifier"
-                  },
-                  "metadata": {
-                    "type": "object",
-                    "additionalProperties": true,
-                    "description": "Dynamic extension field container. Numerous model-specific fields are deserialized from here."
-                  },
-                  "tool": {
-                    "type": "string"
-                  },
-                  "mode": {
-                    "type": "string",
-                    "x-kling-modes": [
-                      "t2v",
-                      "i2v",
-                      "i2v_first_last",
-                      "reference_images",
-                      "reference_material"
-                    ]
-                  },
-                  "images": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    }
-                  },
-                  "content": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
-                    }
-                  },
-                  "contents": {
-                    "type": "array",
-                    "minItems": 1,
-                    "items": {
-                      "type": "object",
-                      "required": [
-                        "type"
-                      ],
-                      "properties": {
-                        "type": {
-                          "type": "string",
-                          "enum": [
-                            "prompt",
-                            "reference_image",
-                            "reference_video",
-                            "first_frame",
-                            "last_frame"
+                "anyOf": [
+                  {
+                    "allOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "model": {
+                            "type": "string",
+                            "enum": [
+                              "sd-2-5",
+                              "hailuo-2.3",
+                              "happyhorse-1.0",
+                              "happyhorse-1.1",
+                              "happywan",
+                              "kling-4.0",
+                              "kling-pre-4.5",
+                              "magi-2",
+                              "minimax-h3",
+                              "omni-flash-1.2",
+                              "pixverse-v7",
+                              "sd-2-0",
+                              "sd-2-0-fast",
+                              "sd-2-0-mini",
+                              "sd-2-5-flash",
+                              "vidu-q4",
+                              "wan-3.0",
+                              "wan-3.0-prime"
+                            ],
+                            "example": "sd-2-5"
+                          },
+                          "prompt": {
+                            "type": "string"
+                          },
+                          "image": {
+                            "type": "string",
+                            "format": "binary"
+                          },
+                          "duration": {
+                            "type": "integer",
+                            "description": "Duration (seconds)"
+                          },
+                          "width": {
+                            "type": "integer",
+                            "description": "Video width"
+                          },
+                          "height": {
+                            "type": "integer",
+                            "description": "Video height"
+                          },
+                          "fps": {
+                            "type": "integer",
+                            "description": "Video frame rate"
+                          },
+                          "seed": {
+                            "type": "integer",
+                            "description": "Random seed"
+                          },
+                          "n": {
+                            "type": "integer",
+                            "description": "Number of videos to generate"
+                          },
+                          "response_format": {
+                            "type": "string",
+                            "description": "Response format"
+                          },
+                          "user": {
+                            "type": "string",
+                            "description": "User identifier"
+                          },
+                          "metadata": {
+                            "type": "object",
+                            "additionalProperties": true,
+                            "description": "Dynamic extension field container. Numerous model-specific fields are deserialized from here."
+                          },
+                          "tool": {
+                            "type": "string"
+                          },
+                          "mode": {
+                            "type": "string",
+                            "x-kling-modes": [
+                              "t2v",
+                              "i2v",
+                              "i2v_first_last",
+                              "reference_images",
+                              "reference_material"
+                            ]
+                          },
+                          "images": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "content": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": true
+                            }
+                          },
+                          "contents": {
+                            "type": "array",
+                            "minItems": 1,
+                            "items": {
+                              "type": "object",
+                              "required": [
+                                "type"
+                              ],
+                              "properties": {
+                                "type": {
+                                  "type": "string",
+                                  "enum": [
+                                    "prompt",
+                                    "reference_image",
+                                    "reference_video",
+                                    "first_frame",
+                                    "last_frame"
+                                  ]
+                                },
+                                "text": {
+                                  "type": "string",
+                                  "description": "The text description when `type=prompt`."
+                                },
+                                "url": {
+                                  "type": "string",
+                                  "format": "uri",
+                                  "description": "Accessible URL of reference materials or the first/last frames."
+                                }
+                              }
+                            }
+                          },
+                          "settings": {
+                            "type": "object",
+                            "properties": {
+                              "duration": {
+                                "type": "integer",
+                                "minimum": 4,
+                                "maximum": 30
+                              },
+                              "resolution": {
+                                "type": "string",
+                                "enum": [
+                                  "720p",
+                                  "1080p"
+                                ]
+                              },
+                              "aspect_ratio": {
+                                "type": "string",
+                                "enum": [
+                                  "21:9",
+                                  "16:9",
+                                  "9:16",
+                                  "1:1"
+                                ]
+                              }
+                            }
+                          },
+                          "options": {
+                            "type": "object",
+                            "maxProperties": 0
+                          },
+                          "size": {
+                            "type": "string",
+                            "description": "Unified size input, which maps to resolution/aspect_ratio and related fields."
+                          },
+                          "seconds": {
+                            "type": "string"
+                          },
+                          "input_reference": {
+                            "type": "string"
+                          },
+                          "parameters": {
+                            "type": "object",
+                            "additionalProperties": true
+                          },
+                          "audio_urls": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "format": "uri"
+                            }
+                          },
+                          "resolution": {
+                            "type": "string",
+                            "description": "Set `resolution` to a listed value. The first is the default.",
+                            "enum": [
+                              "1080p",
+                              "2k",
+                              "480p",
+                              "4k",
+                              "540p",
+                              "720p",
+                              "768p"
+                            ]
+                          },
+                          "input_video_seconds": {
+                            "type": "number",
+                            "description": "Output is billed by requested seconds. For these models, the reference hold uses `input_video_seconds` or the requested output duration. The final charge uses the measured total rounded to the nearest second."
+                          },
+                          "image_urls": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "format": "uri"
+                            }
+                          },
+                          "video_urls": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "format": "uri"
+                            }
+                          }
+                        },
+                        "required": [
+                          "model"
+                        ]
+                      },
+                      {
+                        "not": {
+                          "properties": {
+                            "model": {
+                              "enum": [
+                                "muse-video-2"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "model"
                           ]
-                        },
-                        "text": {
-                          "type": "string",
-                          "description": "The text description when `type=prompt`."
-                        },
-                        "url": {
-                          "type": "string",
-                          "format": "uri",
-                          "description": "Accessible URL of reference materials or the first/last frames."
                         }
                       }
-                    }
+                    ]
                   },
-                  "settings": {
+                  {
                     "type": "object",
+                    "required": [
+                      "model"
+                    ],
                     "properties": {
+                      "model": {
+                        "type": "string",
+                        "enum": [
+                          "muse-video-2"
+                        ]
+                      },
+                      "resolution": {
+                        "type": "string",
+                        "enum": [
+                          "720p"
+                        ]
+                      },
+                      "prompt": {
+                        "type": "string",
+                        "maxLength": 32000
+                      },
+                      "content": {
+                        "type": "array",
+                        "items": {
+                          "type": "object"
+                        }
+                      },
                       "duration": {
                         "type": "integer",
                         "minimum": 4,
                         "maximum": 30
                       },
-                      "resolution": {
+                      "seconds": {
+                        "type": "string",
+                        "pattern": "^(?:[4-9]|[12][0-9]|30)$"
+                      },
+                      "mode": {
                         "type": "string",
                         "enum": [
-                          "720p",
-                          "1080p"
+                          "t2v",
+                          "reference_images",
+                          "reference_material",
+                          "generate"
                         ]
                       },
                       "aspect_ratio": {
-                        "type": "string",
-                        "enum": [
-                          "21:9",
-                          "16:9",
-                          "9:16",
-                          "1:1"
-                        ]
+                        "type": "string"
+                      },
+                      "ratio": {
+                        "type": "string"
+                      },
+                      "input_video_seconds": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 30,
+                        "description": "Estimate only; settlement uses the server-verified duration."
+                      },
+                      "image_urls": {
+                        "type": "array",
+                        "maxItems": 20,
+                        "items": {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      },
+                      "video_urls": {
+                        "type": "array",
+                        "maxItems": 5,
+                        "items": {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      },
+                      "audio_urls": {
+                        "type": "array",
+                        "maxItems": 5,
+                        "items": {
+                          "type": "string",
+                          "format": "uri"
+                        }
                       }
-                    }
-                  },
-                  "options": {
-                    "type": "object",
-                    "maxProperties": 0
-                  },
-                  "size": {
-                    "type": "string",
-                    "description": "Unified size input, which maps to resolution/aspect_ratio and related fields."
-                  },
-                  "seconds": {
-                    "type": "string"
-                  },
-                  "input_reference": {
-                    "type": "string"
-                  },
-                  "parameters": {
-                    "type": "object",
-                    "additionalProperties": true
-                  },
-                  "audio_urls": {
-                    "type": "array",
-                    "items": {
-                      "type": "string",
-                      "format": "uri"
-                    }
-                  },
-                  "resolution": {
-                    "type": "string",
-                    "description": "Set `resolution` to a listed value. The first is the default.",
-                    "enum": [
-                      "1080p",
-                      "2k",
-                      "480p",
-                      "4k",
-                      "540p",
-                      "720p",
-                      "768p"
-                    ]
-                  },
-                  "input_video_seconds": {
-                    "type": "number",
-                    "description": "Output is billed by requested seconds. For these models, the reference hold uses `input_video_seconds` or the requested output duration. The final charge uses the measured total rounded to the nearest second."
-                  },
-                  "image_urls": {
-                    "type": "array",
-                    "items": {
-                      "type": "string",
-                      "format": "uri"
-                    }
-                  },
-                  "video_urls": {
-                    "type": "array",
-                    "items": {
-                      "type": "string",
-                      "format": "uri"
-                    }
+                    },
+                    "description": "Muse Video 2: fixed 720p, integer output duration of 4–30 seconds. Text and multimodal reference generation; up to 20 images, 5 videos and 5 audio clips, 30 total. Each reference video must be at least 4 seconds; combined video duration must not exceed 30 seconds. Ratios: 16:9, 9:16, 4:3, 3:4, 1:1, 21:9. Prompt limit: 32,000 characters. Omitted mode keeps media as references. First/last frames, editing and extension are unsupported. One output per task. input_video_seconds is an estimate; settlement uses server-verified reference video duration at the output rate. OpenAI/Sora submission and polling are supported."
                   }
-                },
-                "required": [
-                  "model"
-                ]
+                ],
+                "x-muse2-models": true
               },
               "examples": {
                 "sd-2-5": {
@@ -1638,6 +1746,16 @@
                     "duration": 5,
                     "resolution": "720p"
                   }
+                },
+                "muse2_muse_video_2": {
+                  "summary": "muse-video-2",
+                  "value": {
+                    "model": "muse-video-2",
+                    "prompt": "Colorful blocks rotating in soft light",
+                    "aspect_ratio": "16:9",
+                    "resolution": "720p",
+                    "seconds": "4"
+                  }
                 }
               }
             }
@@ -1750,7 +1868,7 @@
         "x-mint": {
           "href": "/api-reference/en/video-generation-sora-compatible-formats/create-video"
         },
-        "description": "Save the returned `id` and use it to check progress. Download the video when the status is `completed`. If it is `failed`, check the error message.\n\nhailuo-2.3, vidu-q4 — An input image is required. Replace the sample URL with your image URL."
+        "description": "Save the returned `id` and use it to check progress. Download the video when the status is `completed`. If it is `failed`, check the error message.\n\nhailuo-2.3, vidu-q4 — An input image is required. Replace the sample URL with your image URL.\n\n{/* muse2:start */}\n\n### Muse Video 2\n\nMuse Video 2: fixed 720p, integer output duration of 4–30 seconds. Text and multimodal reference generation; up to 20 images, 5 videos and 5 audio clips, 30 total. Each reference video must be at least 4 seconds; combined video duration must not exceed 30 seconds. Ratios: 16:9, 9:16, 4:3, 3:4, 1:1, 21:9. Prompt limit: 32,000 characters. Omitted mode keeps media as references. First/last frames, editing and extension are unsupported. One output per task. input_video_seconds is an estimate; settlement uses server-verified reference video duration at the output rate. OpenAI/Sora submission and polling are supported.\n\n`muse-video-2`\n\n`POST /v1/videos`\n\n`GET /v1/videos/{task_id}`\n\n```json\n{\n  \"model\": \"muse-video-2\",\n  \"prompt\": \"Colorful blocks rotating in soft light\",\n  \"aspect_ratio\": \"16:9\",\n  \"resolution\": \"720p\",\n  \"seconds\": \"4\"\n}\n```\n\n{/* muse2:end */}\n"
       }
     },
     "/v1/videos/{task_id}": {

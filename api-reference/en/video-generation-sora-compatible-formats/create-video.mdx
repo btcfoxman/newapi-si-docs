@@ -3,3 +3,27 @@ title: "Generate a video"
 openapi: "/api-reference/en/openapi.json POST /v1/videos"
 generated: true
 ---
+
+{/* muse2:start */}
+
+### Muse Video 2
+
+Muse Video 2: fixed 720p, integer output duration of 4–30 seconds. Text and multimodal reference generation; up to 20 images, 5 videos and 5 audio clips, 30 total. Each reference video must be at least 4 seconds; combined video duration must not exceed 30 seconds. Ratios: 16:9, 9:16, 4:3, 3:4, 1:1, 21:9. Prompt limit: 32,000 characters. Omitted mode keeps media as references. First/last frames, editing and extension are unsupported. One output per task. input_video_seconds is an estimate; settlement uses server-verified reference video duration at the output rate. OpenAI/Sora submission and polling are supported.
+
+`muse-video-2`
+
+`POST /v1/videos`
+
+`GET /v1/videos/{task_id}`
+
+```json
+{
+  "model": "muse-video-2",
+  "prompt": "Colorful blocks rotating in soft light",
+  "aspect_ratio": "16:9",
+  "resolution": "720p",
+  "seconds": "4"
+}
+```
+
+{/* muse2:end */}

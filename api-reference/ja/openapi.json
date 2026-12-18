@@ -1256,219 +1256,327 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "model": {
-                    "type": "string",
-                    "enum": [
-                      "sd-2-5",
-                      "hailuo-2.3",
-                      "happyhorse-1.0",
-                      "happyhorse-1.1",
-                      "happywan",
-                      "kling-4.0",
-                      "kling-pre-4.5",
-                      "magi-2",
-                      "minimax-h3",
-                      "omni-flash-1.2",
-                      "pixverse-v7",
-                      "sd-2-0",
-                      "sd-2-0-fast",
-                      "sd-2-0-mini",
-                      "sd-2-5-flash",
-                      "vidu-q4",
-                      "wan-3.0",
-                      "wan-3.0-prime"
-                    ],
-                    "example": "sd-2-5"
-                  },
-                  "prompt": {
-                    "type": "string"
-                  },
-                  "image": {
-                    "type": "string",
-                    "format": "binary"
-                  },
-                  "duration": {
-                    "type": "integer",
-                    "description": "長さ（秒）"
-                  },
-                  "width": {
-                    "type": "integer",
-                    "description": "Video width"
-                  },
-                  "height": {
-                    "type": "integer",
-                    "description": "Video height"
-                  },
-                  "fps": {
-                    "type": "integer",
-                    "description": "Video frame rate"
-                  },
-                  "seed": {
-                    "type": "integer",
-                    "description": "Random seed"
-                  },
-                  "n": {
-                    "type": "integer",
-                    "description": "Number of videos to generate"
-                  },
-                  "response_format": {
-                    "type": "string",
-                    "description": "Response format"
-                  },
-                  "user": {
-                    "type": "string",
-                    "description": "User identifier"
-                  },
-                  "metadata": {
-                    "type": "object",
-                    "additionalProperties": true,
-                    "description": "動的拡張フィールドコンテナです。モデル固有の大量のフィールドがここからデシリアライズされます。"
-                  },
-                  "tool": {
-                    "type": "string"
-                  },
-                  "mode": {
-                    "type": "string",
-                    "x-kling-modes": [
-                      "t2v",
-                      "i2v",
-                      "i2v_first_last",
-                      "reference_images",
-                      "reference_material"
-                    ]
-                  },
-                  "images": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    }
-                  },
-                  "content": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": true
-                    }
-                  },
-                  "contents": {
-                    "type": "array",
-                    "minItems": 1,
-                    "items": {
-                      "type": "object",
-                      "required": [
-                        "type"
-                      ],
-                      "properties": {
-                        "type": {
-                          "type": "string",
-                          "enum": [
-                            "prompt",
-                            "reference_image",
-                            "reference_video",
-                            "first_frame",
-                            "last_frame"
+                "anyOf": [
+                  {
+                    "allOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "model": {
+                            "type": "string",
+                            "enum": [
+                              "sd-2-5",
+                              "hailuo-2.3",
+                              "happyhorse-1.0",
+                              "happyhorse-1.1",
+                              "happywan",
+                              "kling-4.0",
+                              "kling-pre-4.5",
+                              "magi-2",
+                              "minimax-h3",
+                              "omni-flash-1.2",
+                              "pixverse-v7",
+                              "sd-2-0",
+                              "sd-2-0-fast",
+                              "sd-2-0-mini",
+                              "sd-2-5-flash",
+                              "vidu-q4",
+                              "wan-3.0",
+                              "wan-3.0-prime"
+                            ],
+                            "example": "sd-2-5"
+                          },
+                          "prompt": {
+                            "type": "string"
+                          },
+                          "image": {
+                            "type": "string",
+                            "format": "binary"
+                          },
+                          "duration": {
+                            "type": "integer",
+                            "description": "長さ（秒）"
+                          },
+                          "width": {
+                            "type": "integer",
+                            "description": "Video width"
+                          },
+                          "height": {
+                            "type": "integer",
+                            "description": "Video height"
+                          },
+                          "fps": {
+                            "type": "integer",
+                            "description": "Video frame rate"
+                          },
+                          "seed": {
+                            "type": "integer",
+                            "description": "Random seed"
+                          },
+                          "n": {
+                            "type": "integer",
+                            "description": "Number of videos to generate"
+                          },
+                          "response_format": {
+                            "type": "string",
+                            "description": "Response format"
+                          },
+                          "user": {
+                            "type": "string",
+                            "description": "User identifier"
+                          },
+                          "metadata": {
+                            "type": "object",
+                            "additionalProperties": true,
+                            "description": "動的拡張フィールドコンテナです。モデル固有の大量のフィールドがここからデシリアライズされます。"
+                          },
+                          "tool": {
+                            "type": "string"
+                          },
+                          "mode": {
+                            "type": "string",
+                            "x-kling-modes": [
+                              "t2v",
+                              "i2v",
+                              "i2v_first_last",
+                              "reference_images",
+                              "reference_material"
+                            ]
+                          },
+                          "images": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "content": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": true
+                            }
+                          },
+                          "contents": {
+                            "type": "array",
+                            "minItems": 1,
+                            "items": {
+                              "type": "object",
+                              "required": [
+                                "type"
+                              ],
+                              "properties": {
+                                "type": {
+                                  "type": "string",
+                                  "enum": [
+                                    "prompt",
+                                    "reference_image",
+                                    "reference_video",
+                                    "first_frame",
+                                    "last_frame"
+                                  ]
+                                },
+                                "text": {
+                                  "type": "string",
+                                  "description": "type=prompt の場合のテキスト説明。"
+                                },
+                                "url": {
+                                  "type": "string",
+                                  "format": "uri",
+                                  "description": "参照素材または最初・最後のフレームのアクセス可能な URL。"
+                                }
+                              }
+                            }
+                          },
+                          "settings": {
+                            "type": "object",
+                            "properties": {
+                              "duration": {
+                                "type": "integer",
+                                "minimum": 4,
+                                "maximum": 30
+                              },
+                              "resolution": {
+                                "type": "string",
+                                "enum": [
+                                  "720p",
+                                  "1080p"
+                                ]
+                              },
+                              "aspect_ratio": {
+                                "type": "string",
+                                "enum": [
+                                  "21:9",
+                                  "16:9",
+                                  "9:16",
+                                  "1:1"
+                                ]
+                              }
+                            }
+                          },
+                          "options": {
+                            "type": "object",
+                            "maxProperties": 0
+                          },
+                          "size": {
+                            "type": "string",
+                            "description": "サイズの統一入力口で、resolution/aspect_ratio などにマッピングされます。"
+                          },
+                          "seconds": {
+                            "type": "string"
+                          },
+                          "input_reference": {
+                            "type": "string"
+                          },
+                          "parameters": {
+                            "type": "object",
+                            "additionalProperties": true
+                          },
+                          "audio_urls": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "format": "uri"
+                            }
+                          },
+                          "resolution": {
+                            "type": "string",
+                            "description": "`resolution` で選択します。先頭が既定値です。",
+                            "enum": [
+                              "1080p",
+                              "2k",
+                              "480p",
+                              "4k",
+                              "540p",
+                              "720p",
+                              "768p"
+                            ]
+                          },
+                          "input_video_seconds": {
+                            "type": "number",
+                            "description": "出力は指定秒数で課金します。以下のモデルの参照動画は `input_video_seconds` または出力秒数で仮計算し、実測合計を秒単位で四捨五入して精算します。"
+                          },
+                          "image_urls": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "format": "uri"
+                            }
+                          },
+                          "video_urls": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "format": "uri"
+                            }
+                          }
+                        },
+                        "required": [
+                          "model"
+                        ]
+                      },
+                      {
+                        "not": {
+                          "properties": {
+                            "model": {
+                              "enum": [
+                                "muse-video-2"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "model"
                           ]
-                        },
-                        "text": {
-                          "type": "string",
-                          "description": "type=prompt の場合のテキスト説明。"
-                        },
-                        "url": {
-                          "type": "string",
-                          "format": "uri",
-                          "description": "参照素材または最初・最後のフレームのアクセス可能な URL。"
                         }
                       }
-                    }
+                    ]
                   },
-                  "settings": {
+                  {
                     "type": "object",
+                    "required": [
+                      "model"
+                    ],
                     "properties": {
+                      "model": {
+                        "type": "string",
+                        "enum": [
+                          "muse-video-2"
+                        ]
+                      },
+                      "resolution": {
+                        "type": "string",
+                        "enum": [
+                          "720p"
+                        ]
+                      },
+                      "prompt": {
+                        "type": "string",
+                        "maxLength": 32000
+                      },
+                      "content": {
+                        "type": "array",
+                        "items": {
+                          "type": "object"
+                        }
+                      },
                       "duration": {
                         "type": "integer",
                         "minimum": 4,
                         "maximum": 30
                       },
-                      "resolution": {
+                      "seconds": {
+                        "type": "string",
+                        "pattern": "^(?:[4-9]|[12][0-9]|30)$"
+                      },
+                      "mode": {
                         "type": "string",
                         "enum": [
-                          "720p",
-                          "1080p"
+                          "t2v",
+                          "reference_images",
+                          "reference_material",
+                          "generate"
                         ]
                       },
                       "aspect_ratio": {
-                        "type": "string",
-                        "enum": [
-                          "21:9",
-                          "16:9",
-                          "9:16",
-                          "1:1"
-                        ]
+                        "type": "string"
+                      },
+                      "ratio": {
+                        "type": "string"
+                      },
+                      "input_video_seconds": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 30,
+                        "description": "見積もり専用です。精算にはサーバーが検証した時間を使用します。"
+                      },
+                      "image_urls": {
+                        "type": "array",
+                        "maxItems": 20,
+                        "items": {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      },
+                      "video_urls": {
+                        "type": "array",
+                        "maxItems": 5,
+                        "items": {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      },
+                      "audio_urls": {
+                        "type": "array",
+                        "maxItems": 5,
+                        "items": {
+                          "type": "string",
+                          "format": "uri"
+                        }
                       }
-                    }
-                  },
-                  "options": {
-                    "type": "object",
-                    "maxProperties": 0
-                  },
-                  "size": {
-                    "type": "string",
-                    "description": "サイズの統一入力口で、resolution/aspect_ratio などにマッピングされます。"
-                  },
-                  "seconds": {
-                    "type": "string"
-                  },
-                  "input_reference": {
-                    "type": "string"
-                  },
-                  "parameters": {
-                    "type": "object",
-                    "additionalProperties": true
-                  },
-                  "audio_urls": {
-                    "type": "array",
-                    "items": {
-                      "type": "string",
-                      "format": "uri"
-                    }
-                  },
-                  "resolution": {
-                    "type": "string",
-                    "description": "`resolution` で選択します。先頭が既定値です。",
-                    "enum": [
-                      "1080p",
-                      "2k",
-                      "480p",
-                      "4k",
-                      "540p",
-                      "720p",
-                      "768p"
-                    ]
-                  },
-                  "input_video_seconds": {
-                    "type": "number",
-                    "description": "出力は指定秒数で課金します。以下のモデルの参照動画は `input_video_seconds` または出力秒数で仮計算し、実測合計を秒単位で四捨五入して精算します。"
-                  },
-                  "image_urls": {
-                    "type": "array",
-                    "items": {
-                      "type": "string",
-                      "format": "uri"
-                    }
-                  },
-                  "video_urls": {
-                    "type": "array",
-                    "items": {
-                      "type": "string",
-                      "format": "uri"
-                    }
+                    },
+                    "description": "Muse Video 2 は 720p 固定、出力は整数の 4～30 秒です。テキストと全能参照に対応し、画像 20・動画 5・音声 5、合計 30 件まで。参照動画は各 4 秒以上、合計 30 秒以内。比率は 16:9、9:16、4:3、3:4、1:1、21:9。プロンプトは 32,000 文字以内。mode 省略時も素材は参照のままです。開始・終了フレーム、編集、延長には非対応。1 タスクにつき動画 1 件。input_video_seconds は見積もりで、サーバー検証済み参照動画時間を出力と同単価で精算します。OpenAI/Sora の作成・照会に対応。"
                   }
-                },
-                "required": [
-                  "model"
-                ]
+                ],
+                "x-muse2-models": true
               },
               "examples": {
                 "sd-2-5": {
@@ -1638,6 +1746,16 @@
                     "duration": 5,
                     "resolution": "720p"
                   }
+                },
+                "muse2_muse_video_2": {
+                  "summary": "muse-video-2",
+                  "value": {
+                    "model": "muse-video-2",
+                    "prompt": "Colorful blocks rotating in soft light",
+                    "aspect_ratio": "16:9",
+                    "resolution": "720p",
+                    "seconds": "4"
+                  }
                 }
               }
             }
@@ -1750,7 +1868,7 @@
         "x-mint": {
           "href": "/api-reference/ja/動画生成sora対応形式/動画の生成"
         },
-        "description": "返された `id` で進捗を確認します。`completed` なら動画をダウンロードし、`failed` ならエラーを確認します。\n\nhailuo-2.3, vidu-q4 — 入力画像が必要です。サンプルの URL を画像の URL に置き換えてください。"
+        "description": "返された `id` で進捗を確認します。`completed` なら動画をダウンロードし、`failed` ならエラーを確認します。\n\nhailuo-2.3, vidu-q4 — 入力画像が必要です。サンプルの URL を画像の URL に置き換えてください。\n\n{/* muse2:start */}\n\n### Muse Video 2\n\nMuse Video 2 は 720p 固定、出力は整数の 4～30 秒です。テキストと全能参照に対応し、画像 20・動画 5・音声 5、合計 30 件まで。参照動画は各 4 秒以上、合計 30 秒以内。比率は 16:9、9:16、4:3、3:4、1:1、21:9。プロンプトは 32,000 文字以内。mode 省略時も素材は参照のままです。開始・終了フレーム、編集、延長には非対応。1 タスクにつき動画 1 件。input_video_seconds は見積もりで、サーバー検証済み参照動画時間を出力と同単価で精算します。OpenAI/Sora の作成・照会に対応。\n\n`muse-video-2`\n\n`POST /v1/videos`\n\n`GET /v1/videos/{task_id}`\n\n```json\n{\n  \"model\": \"muse-video-2\",\n  \"prompt\": \"Colorful blocks rotating in soft light\",\n  \"aspect_ratio\": \"16:9\",\n  \"resolution\": \"720p\",\n  \"seconds\": \"4\"\n}\n```\n\n{/* muse2:end */}\n"
       }
     },
     "/v1/videos/{task_id}": {

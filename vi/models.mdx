@@ -95,3 +95,17 @@ Dùng `GET /v1/models` để kiểm tra quyền truy cập. Sao chép đầy đ�
 | --- | --- |
 | `sd-music-1.0-preview` | `/suno/submit/music` |
 | `suno_music` | `/suno/submit/music` |
+
+{/* muse2:start */}
+
+### Muse Video 2
+
+Muse Video 2: 720p cố định, đầu ra nguyên 4–30 giây. Hỗ trợ văn bản và tham chiếu đa phương tiện: tối đa 20 ảnh, 5 video và 5 âm thanh, tổng 30. Mỗi video tham chiếu ít nhất 4 giây; tổng thời lượng video không quá 30 giây. Tỷ lệ: 16:9, 9:16, 4:3, 3:4, 1:1, 21:9. Tối đa 32.000 ký tự. Bỏ mode vẫn giữ tư liệu làm tham chiếu. Không hỗ trợ khung đầu/cuối, chỉnh sửa hoặc nối dài. Một video mỗi tác vụ. input_video_seconds chỉ để ước tính; thời lượng video tham chiếu do máy chủ xác minh được tính cùng đơn giá đầu ra. Hỗ trợ gửi và truy vấn OpenAI/Sora.
+
+`muse-video-2`
+
+`POST /v1/videos`
+
+`GET /v1/videos/{task_id}`
+
+{/* muse2:end */}

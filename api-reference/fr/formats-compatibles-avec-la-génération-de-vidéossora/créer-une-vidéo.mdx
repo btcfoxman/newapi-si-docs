@@ -3,3 +3,27 @@ title: "Générer une vidéo"
 openapi: "/api-reference/fr/openapi.json POST /v1/videos"
 generated: true
 ---
+
+{/* muse2:start */}
+
+### Muse Video 2
+
+Muse Video 2 : 720p fixe, sortie entière de 4 à 30 secondes. Texte et références multimodales : 20 images, 5 vidéos et 5 audios au maximum, 30 au total. Chaque vidéo de référence dure au moins 4 secondes ; total vidéo limité à 30 secondes. Formats : 16:9, 9:16, 4:3, 3:4, 1:1, 21:9. Texte : 32 000 caractères maximum. Sans mode, les médias restent des références. Images initiale/finale, édition et prolongement non pris en charge. Une vidéo par tâche. input_video_seconds est une estimation ; la durée des vidéos de référence vérifiée par le serveur est facturée au même tarif que la sortie. Création et suivi OpenAI/Sora.
+
+`muse-video-2`
+
+`POST /v1/videos`
+
+`GET /v1/videos/{task_id}`
+
+```json
+{
+  "model": "muse-video-2",
+  "prompt": "Colorful blocks rotating in soft light",
+  "aspect_ratio": "16:9",
+  "resolution": "720p",
+  "seconds": "4"
+}
+```
+
+{/* muse2:end */}
