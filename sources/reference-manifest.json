@@ -42,7 +42,7 @@
     "sources/reference-pages/cn/tools-claude-code.mdx": "7c35d7cc8c850047b4014476d10bbfb538facfabf20a8e4e1fc3d458366673b5",
     "sources/reference-pages/cn/tools-cursor.mdx": "9c5c74f17b86add95ed2f2b8184231c920bc839c3a6fda6789c9119d0dee7e02",
     "sources/reference-pages/cn/tools-windsurf.mdx": "3bb6377527827e7e694494754b391f691bc3000ad7aa7a12c66cdf1d37e8a935",
-    "tools/newapi_docs_build/tripo_docs.py": "0deb62438823bc83ad3d56c7efa7ce87e3c2cdd8fb50e845d3b067cd2a92b217"
+    "tools/newapi_docs_build/tripo_docs.py": "b5503808ac9173a49e0dd1c3cae3e4fbbc41f733c2e70ff000e19d296c6ecac9"
   },
   "operations": [
     "GET /api/v1/tasks/{task_id}",
