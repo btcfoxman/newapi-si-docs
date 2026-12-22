@@ -109,3 +109,23 @@ Muse Video 2: фиксированное 720p, целая длительност
 `GET /v1/videos/{task_id}`
 
 {/* muse2:end */}
+
+{/* tripo:start */}
+
+## 3D-модели
+
+Проверяйте data.task_id из той же учётной записи. Ссылка на GLB находится в data.output.model_url, причина ошибки в data.error_message.
+
+[Из текста в 3D](/api-reference/ru/tripo/text-to-model) · `/v3/generation/text-to-model`
+
+[Из изображения в 3D](/api-reference/ru/tripo/image-to-model) · `/v3/generation/image-to-model`
+
+[Проверка задачи 3D](/api-reference/ru/tripo/task-status) · `/v3/tasks/{task_id}`
+
+- `sd3d-3.0` · ByteDance Seed3D 3.0 · Из изображения в 3D → GLB
+
+- `tripo-p2` · Tripo P2 · Из текста в 3D / Из изображения в 3D → GLB
+
+- `tripo-v3.1` · Tripo v3.1 · Из текста в 3D / Из изображения в 3D → GLB
+
+- `hyper-rodin-2.5` · Hyper3D Rodin 2.5 · Из текста в 3D / Из изображения в 3D → GLB

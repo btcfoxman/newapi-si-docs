@@ -109,3 +109,23 @@ Muse Video 2 固定 720p，输出为 5～30 秒整数。支持文本与全能参
 `GET /v1/videos/{task_id}`
 
 {/* muse2:end */}
+
+{/* tripo:start */}
+
+## 3D 模型生成
+
+保存 data.task_id，用同一账号轮询。成功后从 data.output.model_url 下载 GLB。失败时查看 data.error_message。
+
+[文生 3D 模型](/api-reference/cn/tripo/text-to-model) · `/v3/generation/text-to-model`
+
+[图生 3D 模型](/api-reference/cn/tripo/image-to-model) · `/v3/generation/image-to-model`
+
+[查询 3D 任务](/api-reference/cn/tripo/task-status) · `/v3/tasks/{task_id}`
+
+- `sd3d-3.0` · ByteDance Seed3D 3.0 · 图生 3D 模型 → GLB
+
+- `tripo-p2` · Tripo P2 · 文生 3D 模型 / 图生 3D 模型 → GLB
+
+- `tripo-v3.1` · Tripo v3.1 · 文生 3D 模型 / 图生 3D 模型 → GLB
+
+- `hyper-rodin-2.5` · Hyper3D Rodin 2.5 · 文生 3D 模型 / 图生 3D 模型 → GLB

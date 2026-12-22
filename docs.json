@@ -67,6 +67,14 @@
                   "api-reference/en/music-generation-task-format/create-a-music-or-sound-generation-task",
                   "api-reference/en/music-generation-task-format/query-a-music-task-by-id"
                 ]
+              },
+              {
+                "group": "3D models",
+                "pages": [
+                  "api-reference/en/tripo/text-to-model",
+                  "api-reference/en/tripo/image-to-model",
+                  "api-reference/en/tripo/task-status"
+                ]
               }
             ]
           },
@@ -203,6 +211,14 @@
                 "pages": [
                   "api-reference/cn/音乐生成任务格式/创建音乐或声音生成任务",
                   "api-reference/cn/音乐生成任务格式/按-id-查询音乐任务"
+                ]
+              },
+              {
+                "group": "3D 模型生成",
+                "pages": [
+                  "api-reference/cn/tripo/text-to-model",
+                  "api-reference/cn/tripo/image-to-model",
+                  "api-reference/cn/tripo/task-status"
                 ]
               }
             ]
@@ -341,6 +357,14 @@
                   "api-reference/zh-tw/音樂生成任務格式/建立音樂或聲音生成任務",
                   "api-reference/zh-tw/音樂生成任務格式/依-id-查詢音樂任務"
                 ]
+              },
+              {
+                "group": "3D 模型生成",
+                "pages": [
+                  "api-reference/zh-tw/tripo/text-to-model",
+                  "api-reference/zh-tw/tripo/image-to-model",
+                  "api-reference/zh-tw/tripo/task-status"
+                ]
               }
             ]
           },
@@ -477,6 +501,14 @@
                 "pages": [
                   "api-reference/fr/format-de-tâche-de-génération-musicale/créer-une-tâche-de-génération-de-musique-ou-de-son",
                   "api-reference/fr/format-de-tâche-de-génération-musicale/interroger-la-tâche-musicale-par-id"
+                ]
+              },
+              {
+                "group": "Modèles 3D",
+                "pages": [
+                  "api-reference/fr/tripo/text-to-model",
+                  "api-reference/fr/tripo/image-to-model",
+                  "api-reference/fr/tripo/task-status"
                 ]
               }
             ]
@@ -615,6 +647,14 @@
                   "api-reference/ja/音楽生成タスクの形式/音楽または音声生成タスクを作成する",
                   "api-reference/ja/音楽生成タスクの形式/id-で音楽タスクを照会"
                 ]
+              },
+              {
+                "group": "3D モデル",
+                "pages": [
+                  "api-reference/ja/tripo/text-to-model",
+                  "api-reference/ja/tripo/image-to-model",
+                  "api-reference/ja/tripo/task-status"
+                ]
               }
             ]
           },
@@ -752,6 +792,14 @@
                   "api-reference/ru/формат-задачи-генерации-музыки/создать-задачу-генерации-музыки-или-звука",
                   "api-reference/ru/формат-задачи-генерации-музыки/запросить-музыкальную-задачу-по-id"
                 ]
+              },
+              {
+                "group": "3D-модели",
+                "pages": [
+                  "api-reference/ru/tripo/text-to-model",
+                  "api-reference/ru/tripo/image-to-model",
+                  "api-reference/ru/tripo/task-status"
+                ]
               }
             ]
           },
@@ -888,6 +936,14 @@
                 "pages": [
                   "api-reference/vi/định-dạng-tác-vụ-tạo-nhạc/tạo-tác-vụ-tạo-nhạc-hoặc-âm-thanh",
                   "api-reference/vi/định-dạng-tác-vụ-tạo-nhạc/truy-vấn-tác-vụ-nhạc-theo-id"
+                ]
+              },
+              {
+                "group": "Mô hình 3D",
+                "pages": [
+                  "api-reference/vi/tripo/text-to-model",
+                  "api-reference/vi/tripo/image-to-model",
+                  "api-reference/vi/tripo/task-status"
                 ]
               }
             ]

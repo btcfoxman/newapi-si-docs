@@ -5193,6 +5193,316 @@
         },
         "description": "此端點暫未開放。"
       }
+    },
+    "/v3/generation/text-to-model": {
+      "post": {
+        "tags": [
+          "3D 模型生成"
+        ],
+        "summary": "文字生成 3D",
+        "operationId": "tripo_text_to_model",
+        "description": "使用 1 至 1024 個字元描述主體、外觀和材質。 儲存 data.task_id 並用同一帳號查詢。成功後從 data.output.model_url 下載 GLB，失敗時查看 data.error_message。\n\n`tripo-p2`, `tripo-v3.1`, `hyper-rodin-2.5`",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "model",
+                  "prompt"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "enum": [
+                      "tripo-p2",
+                      "tripo-v3.1",
+                      "hyper-rodin-2.5"
+                    ]
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024
+                  }
+                }
+              },
+              "example": {
+                "model": "tripo-p2",
+                "prompt": "A matte ceramic fox with a curled tail"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "data"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "enum": [
+                        0
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "task_id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "task_id"
+                      ]
+                    }
+                  }
+                },
+                "example": {
+                  "code": 0,
+                  "data": {
+                    "task_id": "task_example"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameters"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Task not found"
+          }
+        }
+      }
+    },
+    "/v3/generation/image-to-model": {
+      "post": {
+        "tags": [
+          "3D 模型生成"
+        ],
+        "summary": "圖片生成 3D",
+        "operationId": "tripo_image_to_model",
+        "description": "提供一張可公開存取的 JPEG 或 PNG 圖片，請勿同時提供提示詞。 儲存 data.task_id 並用同一帳號查詢。成功後從 data.output.model_url 下載 GLB，失敗時查看 data.error_message。\n\n`sd3d-3.0`, `tripo-p2`, `tripo-v3.1`, `hyper-rodin-2.5`",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "model",
+                  "input"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "enum": [
+                      "sd3d-3.0",
+                      "tripo-p2",
+                      "tripo-v3.1",
+                      "hyper-rodin-2.5"
+                    ]
+                  },
+                  "input": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "format": "uri",
+                        "pattern": "^https?://",
+                        "maxLength": 8192
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "url"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "url": {
+                            "type": "string",
+                            "format": "uri",
+                            "pattern": "^https?://",
+                            "maxLength": 8192
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "example": {
+                "model": "sd3d-3.0",
+                "input": "https://example.org/fox.png"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "data"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "enum": [
+                        0
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "task_id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "task_id"
+                      ]
+                    }
+                  }
+                },
+                "example": {
+                  "code": 0,
+                  "data": {
+                    "task_id": "task_example"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameters"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Task not found"
+          }
+        }
+      }
+    },
+    "/v3/tasks/{task_id}": {
+      "get": {
+        "tags": [
+          "3D 模型生成"
+        ],
+        "summary": "查詢 3D 任務",
+        "operationId": "tripo_task_status",
+        "description": " 儲存 data.task_id 並用同一帳號查詢。成功後從 data.output.model_url 下載 GLB，失敗時查看 data.error_message。",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "data"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "enum": [
+                        0
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "task_id": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "queued",
+                            "running",
+                            "success",
+                            "failed",
+                            "cancelled"
+                          ]
+                        },
+                        "progress": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 100
+                        },
+                        "error_message": {
+                          "type": "string"
+                        },
+                        "output": {
+                          "type": "object",
+                          "properties": {
+                            "model_url": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "task_id"
+                      ]
+                    }
+                  }
+                },
+                "example": {
+                  "code": 0,
+                  "data": {
+                    "task_id": "task_example",
+                    "status": "success",
+                    "progress": 100,
+                    "output": {
+                      "model_url": "https://example.org/fox.glb"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameters"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Task not found"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -7475,6 +7785,9 @@
     },
     {
       "name": "IAPI"
+    },
+    {
+      "name": "3D 模型生成"
     }
   ]
 }

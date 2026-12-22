@@ -109,3 +109,23 @@ Muse Video 2: fixed 720p, integer output duration of 5–30 seconds. Text and mu
 `GET /v1/videos/{task_id}`
 
 {/* muse2:end */}
+
+{/* tripo:start */}
+
+## 3D models
+
+Poll with data.task_id using the same account. Download the GLB from data.output.model_url on success. See data.error_message on failure.
+
+[Text to 3D](/api-reference/en/tripo/text-to-model) · `/v3/generation/text-to-model`
+
+[Image to 3D](/api-reference/en/tripo/image-to-model) · `/v3/generation/image-to-model`
+
+[Get a 3D task](/api-reference/en/tripo/task-status) · `/v3/tasks/{task_id}`
+
+- `sd3d-3.0` · ByteDance Seed3D 3.0 · Image to 3D → GLB
+
+- `tripo-p2` · Tripo P2 · Text to 3D / Image to 3D → GLB
+
+- `tripo-v3.1` · Tripo v3.1 · Text to 3D / Image to 3D → GLB
+
+- `hyper-rodin-2.5` · Hyper3D Rodin 2.5 · Text to 3D / Image to 3D → GLB

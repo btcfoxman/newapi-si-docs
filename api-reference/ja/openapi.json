@@ -5192,6 +5192,316 @@
         },
         "description": "この API は現在利用できません。"
       }
+    },
+    "/v3/generation/text-to-model": {
+      "post": {
+        "tags": [
+          "3D モデル"
+        ],
+        "summary": "テキストから 3D",
+        "operationId": "tripo_text_to_model",
+        "description": "1～1024 文字で対象の形や素材を指定します。 同じアカウントで data.task_id を照会します。成功時は data.output.model_url から GLB を取得し、失敗時は data.error_message を確認します。\n\n`tripo-p2`, `tripo-v3.1`, `hyper-rodin-2.5`",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "model",
+                  "prompt"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "enum": [
+                      "tripo-p2",
+                      "tripo-v3.1",
+                      "hyper-rodin-2.5"
+                    ]
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024
+                  }
+                }
+              },
+              "example": {
+                "model": "tripo-p2",
+                "prompt": "A matte ceramic fox with a curled tail"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "data"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "enum": [
+                        0
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "task_id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "task_id"
+                      ]
+                    }
+                  }
+                },
+                "example": {
+                  "code": 0,
+                  "data": {
+                    "task_id": "task_example"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameters"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Task not found"
+          }
+        }
+      }
+    },
+    "/v3/generation/image-to-model": {
+      "post": {
+        "tags": [
+          "3D モデル"
+        ],
+        "summary": "画像から 3D",
+        "operationId": "tripo_image_to_model",
+        "description": "公開 JPEG または PNG 画像を 1 枚指定します。プロンプトは指定できません。 同じアカウントで data.task_id を照会します。成功時は data.output.model_url から GLB を取得し、失敗時は data.error_message を確認します。\n\n`sd3d-3.0`, `tripo-p2`, `tripo-v3.1`, `hyper-rodin-2.5`",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "model",
+                  "input"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "enum": [
+                      "sd3d-3.0",
+                      "tripo-p2",
+                      "tripo-v3.1",
+                      "hyper-rodin-2.5"
+                    ]
+                  },
+                  "input": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "format": "uri",
+                        "pattern": "^https?://",
+                        "maxLength": 8192
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "url"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "url": {
+                            "type": "string",
+                            "format": "uri",
+                            "pattern": "^https?://",
+                            "maxLength": 8192
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "example": {
+                "model": "sd3d-3.0",
+                "input": "https://example.org/fox.png"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "data"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "enum": [
+                        0
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "task_id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "task_id"
+                      ]
+                    }
+                  }
+                },
+                "example": {
+                  "code": 0,
+                  "data": {
+                    "task_id": "task_example"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameters"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Task not found"
+          }
+        }
+      }
+    },
+    "/v3/tasks/{task_id}": {
+      "get": {
+        "tags": [
+          "3D モデル"
+        ],
+        "summary": "3D タスクの照会",
+        "operationId": "tripo_task_status",
+        "description": " 同じアカウントで data.task_id を照会します。成功時は data.output.model_url から GLB を取得し、失敗時は data.error_message を確認します。",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "data"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "enum": [
+                        0
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "task_id": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "queued",
+                            "running",
+                            "success",
+                            "failed",
+                            "cancelled"
+                          ]
+                        },
+                        "progress": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 100
+                        },
+                        "error_message": {
+                          "type": "string"
+                        },
+                        "output": {
+                          "type": "object",
+                          "properties": {
+                            "model_url": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "task_id"
+                      ]
+                    }
+                  }
+                },
+                "example": {
+                  "code": 0,
+                  "data": {
+                    "task_id": "task_example",
+                    "status": "success",
+                    "progress": 100,
+                    "output": {
+                      "model_url": "https://example.org/fox.glb"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameters"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Task not found"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -7474,6 +7784,9 @@
     },
     {
       "name": "IAPI"
+    },
+    {
+      "name": "3D モデル"
     }
   ]
 }

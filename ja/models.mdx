@@ -109,3 +109,23 @@ Muse Video 2 は 720p 固定、出力は整数の 5～30 秒です。テキス�
 `GET /v1/videos/{task_id}`
 
 {/* muse2:end */}
+
+{/* tripo:start */}
+
+## 3D モデル
+
+同じアカウントで data.task_id を照会します。成功時は data.output.model_url から GLB を取得し、失敗時は data.error_message を確認します。
+
+[テキストから 3D](/api-reference/ja/tripo/text-to-model) · `/v3/generation/text-to-model`
+
+[画像から 3D](/api-reference/ja/tripo/image-to-model) · `/v3/generation/image-to-model`
+
+[3D タスクの照会](/api-reference/ja/tripo/task-status) · `/v3/tasks/{task_id}`
+
+- `sd3d-3.0` · ByteDance Seed3D 3.0 · 画像から 3D → GLB
+
+- `tripo-p2` · Tripo P2 · テキストから 3D / 画像から 3D → GLB
+
+- `tripo-v3.1` · Tripo v3.1 · テキストから 3D / 画像から 3D → GLB
+
+- `hyper-rodin-2.5` · Hyper3D Rodin 2.5 · テキストから 3D / 画像から 3D → GLB
