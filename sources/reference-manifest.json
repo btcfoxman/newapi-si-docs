@@ -3,7 +3,7 @@
   "files": {
     "tools/newapi_docs_build/build_docs.py": "81f9672754c56487abbd3280101f78c84c2f40096ff37d82106b9c9058717e1a",
     "tools/newapi_docs_build/common.py": "0a7dafc7b72f9a7ab96ca66c0f1f324a39c4c80e1254002347727f4864d1d52c",
-    "tools/newapi_docs_build/export_public_openapi.py": "e6b2fce8135c1ac727ba176ec2fe2402a0c3dd773a359d144e0ff86786e82401",
+    "tools/newapi_docs_build/export_public_openapi.py": "543eaa2253359242fea774f16412a9cec2592199dd8a2a2ddadf1d58a01245c0",
     "tools/newapi_docs_build/gen_cn_docs_pages.py": "c735b8d3534c8eadea597f83703cbdcc7d4006330c50c8b65802cae073869a12",
     "tools/newapi_docs_build/gen_guide_pages.py": "243b2557529e685a27cf6d3a99b52171504ba67d0199b3cf63f4953f1d9bfe06",
     "tools/newapi_docs_build/gen_i18n_pages.py": "3ed937fb5693f0c001048dd7e42713257bb5f6e1e315ebb1007e53c847085541",

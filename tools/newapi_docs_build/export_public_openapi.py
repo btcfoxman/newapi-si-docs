@@ -2231,7 +2231,6 @@ def export_public_openapi(
     _enhance_sora_video_query_paths(out.get("paths") or {})
     _remove_chat_reasoning_effort(out.get("paths") or {})
     _augment_vendor_video_modes(out, seedance_demo, veo3_demo)
-    out = augment_muse2(out)
     _enhance_kling_4_video_docs(out.get("paths") or {})
     enhance_vidu_q4_shared_parameters(out.get("paths") or {})
     for path, path_item in (out.get("paths") or {}).items():
@@ -2258,6 +2257,7 @@ def export_public_openapi(
     alias_to_canonical = _load_hm_alias_mapping_from_config(config_path)
     out = _replace_model_aliases(out, alias_to_canonical)
     out = retire_legacy_kling_models(out)
+    out = augment_muse2(out)
     out = _scrub_public_upstream_mentions(out)
     out = scrub_public_billing_data(out)
     out = _format_json_code_fences_in_obj(out)
