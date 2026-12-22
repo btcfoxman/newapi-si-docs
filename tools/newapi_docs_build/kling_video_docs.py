@@ -505,6 +505,8 @@ def validate_kling_video_docs(spec: Dict[str, Any]) -> None:
     for path in ("/v1/videos", "/api/v3/contents/generations/tasks"):
         media = spec["paths"][path]["post"]["requestBody"]["content"]["application/json"]
         schema = media["schema"]
+        if schema.get("x-muse2-models"):
+            schema = schema["anyOf"][0]["allOf"][0]
         if isinstance(schema.get("anyOf"), list):
             schema = next((branch for branch in schema["anyOf"] if branch.get("x-kling-4-request")), {})
         properties = schema.get("properties", {})

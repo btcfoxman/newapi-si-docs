@@ -16,7 +16,7 @@
     "tools/newapi_docs_build/gen_test_docs_html.py": "912aefa6eb198bfad6c717efc0cd123180ebd50e798fe51cc2cac7f758a81d55",
     "tools/newapi_docs_build/i18n_route_segments.py": "b1df46ef7ba04943ec263df6e472c0418334767776e1814ea1f6c13fbe8ee2d6",
     "tools/newapi_docs_build/kling_native_docs.py": "b4721f9dd63c09f07440a5714759e0c313a7c598939c32e00cbebaa53d703b1d",
-    "tools/newapi_docs_build/kling_video_docs.py": "d9d89b9058564c72708e66be4fea15c622f761e25267d80cc25a26460665288a",
+    "tools/newapi_docs_build/kling_video_docs.py": "4a5fc8ab0a733e525f55c0c3c0b17a911d8dd060ba69580b07e4088d45ba9618",
     "tools/newapi_docs_build/magi_video_docs.py": "4fd727105b6b4806ca5b3612698e5f79588b2188a537d83cb5a2226de3706f6e",
     "tools/newapi_docs_build/skills_catalog.py": "882d4ed73fda1777d529e63e0f9fe37a4699712c5281441836cd3368a3eabc18",
     "tools/newapi_docs_build/translate_openapi_display_text.py": "b4df9bf4b33d82cc850097d834e556ef860803c451e9d2d4aa0f2454895c6435",
