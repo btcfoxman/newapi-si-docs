@@ -113,6 +113,9 @@ def build(root: Path):
     (output/'test_docs.data.js').write_text(brand(bundle),encoding='utf-8')
     models = publish_catalog(root, output, config)
     write_json(output/'docs.json', config)
+    from tripo_docs import publish
+    publish(output)
+    models = sorted(set(models) | {"sd3d-3.0", "tripo-p2", "tripo-v3.1", "hyper-rodin-2.5"})
     for family in ('image', 'video'):
         slug = 'iapi-' + family
         package = output/'.mintlify/skills'/slug
@@ -121,7 +124,7 @@ def build(root: Path):
         help_text = subprocess.run(['node', str(script), 'help'], check=True, capture_output=True, text=True)
         assert script.name in help_text.stderr + help_text.stdout
     for lang in LANGUAGES:
-        assert operations(read_json(output/f'api-reference/{lang}/openapi.json')) == manifest['operations']
+        assert operations(read_json(output/f'api-reference/{lang}/openapi.json')) == sorted(manifest['operations'] + manifest['tripo_operations'])
     for path in output.rglob('*'):
         if path.is_file() and path.suffix in {'.mdx','.md','.json','.mjs','.js'}:
             text = path.read_text(encoding='utf-8')

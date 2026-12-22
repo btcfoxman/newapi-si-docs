@@ -1,7 +1,7 @@
 {
   "generator": "tools/newapi_docs_build/build_docs.py",
   "files": {
-    "tools/newapi_docs_build/build_docs.py": "fb29e6d869de31931f62da939db5c2f53ce8115d65732c55b0fcbea8db2a467b",
+    "tools/newapi_docs_build/build_docs.py": "81f9672754c56487abbd3280101f78c84c2f40096ff37d82106b9c9058717e1a",
     "tools/newapi_docs_build/common.py": "0a7dafc7b72f9a7ab96ca66c0f1f324a39c4c80e1254002347727f4864d1d52c",
     "tools/newapi_docs_build/export_public_openapi.py": "e1243b2ff5d5a47fd8ee3e861ce493d33d028c047377d02d9e15844376243a38",
     "tools/newapi_docs_build/gen_cn_docs_pages.py": "c735b8d3534c8eadea597f83703cbdcc7d4006330c50c8b65802cae073869a12",
@@ -41,7 +41,8 @@
     "sources/reference-pages/cn/sdk-python.mdx": "827b48869e93961ea5ccafd6b925d2198c7695df5a9ef0980c5756ebbf1582a2",
     "sources/reference-pages/cn/tools-claude-code.mdx": "7c35d7cc8c850047b4014476d10bbfb538facfabf20a8e4e1fc3d458366673b5",
     "sources/reference-pages/cn/tools-cursor.mdx": "9c5c74f17b86add95ed2f2b8184231c920bc839c3a6fda6789c9119d0dee7e02",
-    "sources/reference-pages/cn/tools-windsurf.mdx": "3bb6377527827e7e694494754b391f691bc3000ad7aa7a12c66cdf1d37e8a935"
+    "sources/reference-pages/cn/tools-windsurf.mdx": "3bb6377527827e7e694494754b391f691bc3000ad7aa7a12c66cdf1d37e8a935",
+    "tools/newapi_docs_build/tripo_docs.py": "0deb62438823bc83ad3d56c7efa7ce87e3c2cdd8fb50e845d3b067cd2a92b217"
   },
   "operations": [
     "GET /api/v1/tasks/{task_id}",
@@ -105,5 +106,10 @@
   ],
   "adjustments": [
     "Removed private debugger default server URL; generator behavior otherwise retained."
+  ],
+  "tripo_operations": [
+    "POST /v3/generation/text-to-model",
+    "POST /v3/generation/image-to-model",
+    "GET /v3/tasks/{task_id}"
   ]
 }
