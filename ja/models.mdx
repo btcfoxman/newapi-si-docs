@@ -116,6 +116,8 @@ Muse Video 2 は 720p 固定、出力は整数の 5～30 秒です。テキス�
 
 同じアカウントで data.task_id を照会します。成功時は data.output.model_url から GLB を取得し、失敗時は data.error_message を確認します。
 
+公開 JPEG または PNG の URL を指定します。プロンプトは使えません。`sd3d-3.0` のみ、同じ被写体の画像 1〜6 枚を `input` オブジェクトで指定できます。`front` は必須、`back`、`left`、`right`、`top`、`bottom` は任意です。GLB を 1 個生成し、1 回分の料金がかかります。
+
 [テキストから 3D](/api-reference/ja/tripo/text-to-model) · `/v3/generation/text-to-model`
 
 [画像から 3D](/api-reference/ja/tripo/image-to-model) · `/v3/generation/image-to-model`

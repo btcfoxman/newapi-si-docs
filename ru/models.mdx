@@ -116,6 +116,8 @@ Muse Video 2: фиксированное 720p, целая длительност
 
 Проверяйте data.task_id из той же учётной записи. Ссылка на GLB находится в data.output.model_url, причина ошибки в data.error_message.
 
+Передайте публичную ссылку на JPEG или PNG без текста. Только `sd3d-3.0` принимает объект `input` с 1–6 видами одного предмета. Укажите `front` и при необходимости `back`, `left`, `right`, `top`, `bottom`. Все виды объединяются в один GLB и оплачиваются как одна генерация.
+
 [Из текста в 3D](/api-reference/ru/tripo/text-to-model) · `/v3/generation/text-to-model`
 
 [Из изображения в 3D](/api-reference/ru/tripo/image-to-model) · `/v3/generation/image-to-model`

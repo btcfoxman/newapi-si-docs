@@ -5294,44 +5294,109 @@
         ],
         "summary": "画像から 3D",
         "operationId": "tripo_image_to_model",
-        "description": "公開 JPEG または PNG 画像を 1 枚指定します。プロンプトは指定できません。 同じアカウントで data.task_id を照会します。成功時は data.output.model_url から GLB を取得し、失敗時は data.error_message を確認します。\n\n`sd3d-3.0`, `tripo-p2`, `tripo-v3.1`, `hyper-rodin-2.5`",
+        "description": "公開 JPEG または PNG の URL を指定します。プロンプトは使えません。`sd3d-3.0` のみ、同じ被写体の画像 1〜6 枚を `input` オブジェクトで指定できます。`front` は必須、`back`、`left`、`right`、`top`、`bottom` は任意です。GLB を 1 個生成し、1 回分の料金がかかります。 同じアカウントで data.task_id を照会します。成功時は data.output.model_url から GLB を取得し、失敗時は data.error_message を確認します。\n\n`sd3d-3.0`, `tripo-p2`, `tripo-v3.1`, `hyper-rodin-2.5`\n\n```json\n{\n  \"model\": \"sd3d-3.0\",\n  \"input\": {\n    \"front\": \"https://example.org/front.png\",\n    \"left\": \"https://example.org/left.png\"\n  }\n}\n```",
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "required": [
-                  "model",
-                  "input"
-                ],
-                "additionalProperties": false,
-                "properties": {
-                  "model": {
-                    "type": "string",
-                    "enum": [
-                      "sd3d-3.0",
-                      "tripo-p2",
-                      "tripo-v3.1",
-                      "hyper-rodin-2.5"
-                    ]
-                  },
-                  "input": {
-                    "oneOf": [
-                      {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "required": [
+                      "model",
+                      "input"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "model": {
                         "type": "string",
-                        "format": "uri",
-                        "pattern": "^https?://",
-                        "maxLength": 8192
+                        "enum": [
+                          "sd3d-3.0",
+                          "tripo-p2",
+                          "tripo-v3.1",
+                          "hyper-rodin-2.5"
+                        ]
                       },
-                      {
+                      "input": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "format": "uri",
+                            "pattern": "^https?://",
+                            "maxLength": 8192
+                          },
+                          {
+                            "type": "object",
+                            "required": [
+                              "url"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "url": {
+                                "type": "string",
+                                "format": "uri",
+                                "pattern": "^https?://",
+                                "maxLength": 8192
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "model",
+                      "input"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "model": {
+                        "type": "string",
+                        "enum": [
+                          "sd3d-3.0"
+                        ]
+                      },
+                      "input": {
                         "type": "object",
                         "required": [
-                          "url"
+                          "front"
                         ],
                         "additionalProperties": false,
                         "properties": {
-                          "url": {
+                          "front": {
+                            "type": "string",
+                            "format": "uri",
+                            "pattern": "^https?://",
+                            "maxLength": 8192
+                          },
+                          "back": {
+                            "type": "string",
+                            "format": "uri",
+                            "pattern": "^https?://",
+                            "maxLength": 8192
+                          },
+                          "left": {
+                            "type": "string",
+                            "format": "uri",
+                            "pattern": "^https?://",
+                            "maxLength": 8192
+                          },
+                          "right": {
+                            "type": "string",
+                            "format": "uri",
+                            "pattern": "^https?://",
+                            "maxLength": 8192
+                          },
+                          "top": {
+                            "type": "string",
+                            "format": "uri",
+                            "pattern": "^https?://",
+                            "maxLength": 8192
+                          },
+                          "bottom": {
                             "type": "string",
                             "format": "uri",
                             "pattern": "^https?://",
@@ -5339,9 +5404,9 @@
                           }
                         }
                       }
-                    ]
+                    }
                   }
-                }
+                ]
               },
               "example": {
                 "model": "sd3d-3.0",

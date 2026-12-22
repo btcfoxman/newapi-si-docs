@@ -116,6 +116,8 @@ Muse Video 2 固定 720p，输出为 5～30 秒整数。支持文本与全能参
 
 保存 data.task_id，用同一账号轮询。成功后从 data.output.model_url 下载 GLB。失败时查看 data.error_message。
 
+单图可直接传一张公开的 JPEG 或 PNG 图片链接，不能同时传提示词。仅 `sd3d-3.0` 支持多视角，可在 `input` 对象中传入同一物体的 1 至 6 张图片链接。必填 `front`（正面），可选 `back`（背面）、`left`（左侧）、`right`（右侧）、`top`（顶部）、`bottom`（底部）。缺少的视角请省略。所有视角合成一个 GLB，按一次生成计费。
+
 [文生 3D 模型](/api-reference/cn/tripo/text-to-model) · `/v3/generation/text-to-model`
 
 [图生 3D 模型](/api-reference/cn/tripo/image-to-model) · `/v3/generation/image-to-model`

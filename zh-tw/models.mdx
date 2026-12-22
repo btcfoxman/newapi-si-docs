@@ -116,6 +116,8 @@ Muse Video 2 固定 720p，輸出 5–30 秒整數。支援文字與全能參考
 
 儲存 data.task_id 並用同一帳號查詢。成功後從 data.output.model_url 下載 GLB，失敗時查看 data.error_message。
 
+單圖可直接傳公開的 JPEG 或 PNG 網址，不可同時傳提示詞。僅 `sd3d-3.0` 可用 `input` 物件傳入同一物體的 1 至 6 張圖片。必填 `front`（正面），選填 `back`、`left`、`right`、`top`、`bottom`。略過缺少的視角。所有視角合成一個 GLB，按一次生成計費。
+
 [文字生成 3D](/api-reference/zh-tw/tripo/text-to-model) · `/v3/generation/text-to-model`
 
 [圖片生成 3D](/api-reference/zh-tw/tripo/image-to-model) · `/v3/generation/image-to-model`

@@ -116,6 +116,8 @@ Muse Video 2: fixed 720p, integer output duration of 5–30 seconds. Text and mu
 
 Poll with data.task_id using the same account. Download the GLB from data.output.model_url on success. See data.error_message on failure.
 
+Submit a public JPEG or PNG URL without a prompt. Only `sd3d-3.0` also accepts an `input` object with 1–6 views of the same object. Include `front` and optionally `back`, `left`, `right`, `top`, `bottom`. Omit missing views. All views produce one GLB and count as one generation.
+
 [Text to 3D](/api-reference/en/tripo/text-to-model) · `/v3/generation/text-to-model`
 
 [Image to 3D](/api-reference/en/tripo/image-to-model) · `/v3/generation/image-to-model`
