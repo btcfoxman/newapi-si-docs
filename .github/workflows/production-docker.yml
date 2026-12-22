@@ -23,6 +23,28 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  tripo-scope:
+    if: github.event_name == 'workflow_dispatch' && !inputs.publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify SI Tripo documentation against the current public site
+        run: |
+          pip install PyYAML requests pytest jsonschema
+          python -m pytest -q tools/newapi_docs_build/test_tripo_docs.py
+          python tools/newapi_docs_build/build_docs.py --only-model-family tripo --output . --validate-mintlify
+          git diff --check -- api-reference docs.json en cn zh-tw vi ja ru fr
+          tar czf site.tar.gz api-reference docs.json en cn zh-tw vi ja ru fr
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tripo-site
+          path: site.tar.gz
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 45

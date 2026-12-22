@@ -149,7 +149,7 @@ def build(root: Path):
     write_json(root/'build-info.json', {
         'source_generator':'tools/newapi_docs_build/build_docs.py',
         'reference_manifest_sha256':hashlib.sha256((root/'sources/reference-manifest.json').read_bytes()).hexdigest(),
-        'languages':LANGUAGES, 'operations':manifest['operations'],
+        'languages':LANGUAGES, 'operations':sorted(manifest['operations'] + manifest['tripo_operations']),
         'endpoint_pages':summary['api_reference_pages']['page_count'],
         'reference_guide_pages':len(manifest['guide_pages']),
         'interface_inventory_match':True, 'available_models':models,

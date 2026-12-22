@@ -377,6 +377,11 @@ def publish_reference(output, lang, spec, active, cases, t, navigation):
                         "title":{"type":"string","maxLength":80},"tags":{"type":"string","maxLength":1000},
                         "lyrics":{"type":"string","maxLength":5000},
                         "duration":{"type":"integer","minimum":30,"maximum":360}}}
+                if schema.get("x-muse2-models"):
+                    # Keep the individual Muse 2 variants alongside the shared video schema.
+                    schema = schema["anyOf"][0]["allOf"][0]
+                    if "$ref" in schema:
+                        schema = spec["components"]["schemas"][schema["$ref"].split("/")[-1]]
                 fields = schema["properties"]
                 if path in (IMAGE, EDIT, VIDEO, RESPONSES):
                     fields["resolution"] = {"type":"string","description":t["tiers"],
