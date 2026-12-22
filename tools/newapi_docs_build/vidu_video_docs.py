@@ -17,6 +17,8 @@ VIDU_Q4_DESCRIPTION = (
 
 def _shared_video_schema(operation):
     schema = operation["requestBody"]["content"]["application/json"]["schema"]
+    if schema.get("x-muse2-models"):
+        schema = schema["anyOf"][0]["allOf"][0]
     if isinstance(schema.get("anyOf"), list):
         candidates = [branch for branch in schema["anyOf"]
                       if isinstance(branch, dict) and not branch.get("x-kling-4-request")]

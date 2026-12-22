@@ -21,7 +21,7 @@
     "tools/newapi_docs_build/skills_catalog.py": "882d4ed73fda1777d529e63e0f9fe37a4699712c5281441836cd3368a3eabc18",
     "tools/newapi_docs_build/translate_openapi_display_text.py": "b4df9bf4b33d82cc850097d834e556ef860803c451e9d2d4aa0f2454895c6435",
     "tools/newapi_docs_build/translation_runtime.py": "953e78c6ee9e3435cb5ae226d4ccf170b46624093671c3c41e98afe739e81476",
-    "tools/newapi_docs_build/vidu_video_docs.py": "231c6e6c9fa6eb454c994e8efd0d1b16cf43f17fc7050d63d2dfa11912d936fb",
+    "tools/newapi_docs_build/vidu_video_docs.py": "9a067b77fc63ed4e86c62ef90d690ac97c0112685b87e8c7ac031da7a438a931",
     "sources/reference-root/new-api/docs/openapi/relay.json": "465e20768652d7b3e89cd2438c5310554e3dbd34677cd0a25c9ea82d3e810840",
     "sources/reference-root/new-api/dto/video.go": "16dab3c6f98f0a7a14cc73e25d712843b4a1c98a2bae41b0dccd0d3dd88937f2",
     "sources/reference-root/new-api/dto/openai_video.go": "d9c6c03fd121c297f935904982d29ffb67bd23c2e6d845e65cbe8f901c260bc4",
