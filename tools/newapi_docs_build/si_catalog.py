@@ -63,6 +63,12 @@ def inventory(root):
     assert raw["success"] and raw["data"]
     active = {item["model_name"]: sorted(item["available_endpoint_types"])
               for item in raw["data"] if item["available"]}
+    # Tripo has its own model matrix and is appended after publish_catalog.
+    # Check it independently, keeping the base matrix comparison strict.
+    from tripo_docs import MODELS as tripo_models
+    for name in tripo_models:
+        expected = {"tripo-image", "tripo-query", "tripo-multiview" if name == "sd3d-3.0" else "tripo-text"}
+        assert set(active.pop(name, ())) == expected, f"Review public Tripo endpoints for {name}"
     assert active == snapshot, "Refresh sources/si-models.json from /api/pricing before publishing"
     return active
 
