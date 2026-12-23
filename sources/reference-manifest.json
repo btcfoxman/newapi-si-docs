@@ -42,7 +42,7 @@
     "sources/reference-pages/cn/tools-claude-code.mdx": "7c35d7cc8c850047b4014476d10bbfb538facfabf20a8e4e1fc3d458366673b5",
     "sources/reference-pages/cn/tools-cursor.mdx": "9c5c74f17b86add95ed2f2b8184231c920bc839c3a6fda6789c9119d0dee7e02",
     "sources/reference-pages/cn/tools-windsurf.mdx": "3bb6377527827e7e694494754b391f691bc3000ad7aa7a12c66cdf1d37e8a935",
-    "tools/newapi_docs_build/tripo_docs.py": "b5503808ac9173a49e0dd1c3cae3e4fbbc41f733c2e70ff000e19d296c6ecac9"
+    "tools/newapi_docs_build/tripo_docs.py": "7bbf3746bc6bb0ef89423d59cd5b17098854d16dea7096d4e113bc10b33ef8bf"
   },
   "operations": [
     "GET /api/v1/tasks/{task_id}",
@@ -110,6 +110,7 @@
   "tripo_operations": [
     "POST /v3/generation/text-to-model",
     "POST /v3/generation/image-to-model",
+    "POST /v3/generation/multiview-to-model",
     "GET /v3/tasks/{task_id}"
   ]
 }
