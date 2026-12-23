@@ -5201,7 +5201,7 @@
         ],
         "summary": "文生 3D 模型",
         "operationId": "tripo_text_to_model",
-        "description": "使用 1 至 1024 个字符描述主体、外形、材质和颜色。 保存 data.task_id，用同一账号轮询。成功后从 data.output.model_url 下载 GLB。失败时查看 data.error_message。\n\n`tripo-p2`, `tripo-v3.1`, `hyper-rodin-2.5`",
+        "description": "使用 1 至 1024 个字符描述主体、外形、材质和颜色。 保存 data.task_id，用同一账号轮询。成功后从 data.output.model_url 下载 GLB。失败时查看 data.error_message。\n\n`tripo-p2`, `tripo-v3.1`, `hyper-rodin-2.5`\n\n### 可选参数\n\n关闭纹理时忽略纹理精度。模型不支持的档位回到默认值。只有 Seed3D 使用平滑度。\n\n- `geometry_quality` · 几何精度 · `detailed` → sd3d-3.0, tripo-v3.1 · `low`, `standard`, `detailed` · 默认值 `standard`\n- `texture` · 纹理 · `true`, `false` · 默认值 `true`\n- `texture_quality` · 纹理精度 · `detailed` → sd3d-3.0, tripo-p2, tripo-v3.1 · `standard`, `detailed` · 默认值 `standard`\n- `smoothness` · 平滑度 · sd3d-3.0 · `smooth`, `micro` · 默认值 `smooth`",
         "requestBody": {
           "required": true,
           "content": {
@@ -5226,12 +5226,48 @@
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 1024
+                  },
+                  "geometry_quality": {
+                    "type": "string",
+                    "enum": [
+                      "low",
+                      "standard",
+                      "detailed"
+                    ],
+                    "default": "standard",
+                    "description": "几何精度 · `detailed` → sd3d-3.0, tripo-v3.1"
+                  },
+                  "texture": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "纹理"
+                  },
+                  "texture_quality": {
+                    "type": "string",
+                    "enum": [
+                      "standard",
+                      "detailed"
+                    ],
+                    "default": "standard",
+                    "description": "纹理精度 · `detailed` → sd3d-3.0, tripo-p2, tripo-v3.1"
+                  },
+                  "smoothness": {
+                    "type": "string",
+                    "enum": [
+                      "smooth",
+                      "micro"
+                    ],
+                    "default": "smooth",
+                    "description": "平滑度 · sd3d-3.0"
                   }
                 }
               },
               "example": {
                 "model": "tripo-p2",
-                "prompt": "A matte ceramic fox with a curled tail"
+                "prompt": "A matte ceramic fox with a curled tail",
+                "geometry_quality": "standard",
+                "texture": true,
+                "texture_quality": "standard"
               }
             }
           }
@@ -5295,7 +5331,7 @@
         ],
         "summary": "图生 3D 模型",
         "operationId": "tripo_image_to_model",
-        "description": "单图可直接传一张公开的 JPEG 或 PNG 图片链接，不能同时传提示词。仅 `sd3d-3.0` 支持多视角，可在 `input` 对象中传入同一物体的 1 至 6 张图片链接。必填 `front`（正面），可选 `back`（背面）、`left`（左侧）、`right`（右侧）、`top`（顶部）、`bottom`（底部）。缺少的视角请省略。所有视角合成一个 GLB，按一次生成计费。 保存 data.task_id，用同一账号轮询。成功后从 data.output.model_url 下载 GLB。失败时查看 data.error_message。\n\n`sd3d-3.0`, `tripo-p2`, `tripo-v3.1`, `hyper-rodin-2.5`\n\n```json\n{\n  \"model\": \"sd3d-3.0\",\n  \"input\": {\n    \"front\": \"https://example.org/front.png\",\n    \"left\": \"https://example.org/left.png\"\n  }\n}\n```",
+        "description": "单图可直接传一张公开的 JPEG 或 PNG 图片链接，不能同时传提示词。仅 `sd3d-3.0` 支持多视角，可在 `input` 对象中传入同一物体的 1 至 6 张图片链接。必填 `front`（正面），可选 `back`（背面）、`left`（左侧）、`right`（右侧）、`top`（顶部）、`bottom`（底部）。缺少的视角请省略。所有视角合成一个 GLB，按一次生成计费。 保存 data.task_id，用同一账号轮询。成功后从 data.output.model_url 下载 GLB。失败时查看 data.error_message。\n\n`sd3d-3.0`, `tripo-p2`, `tripo-v3.1`, `hyper-rodin-2.5`\n\n```json\n{\n  \"model\": \"sd3d-3.0\",\n  \"input\": {\n    \"front\": \"https://example.org/front.png\",\n    \"left\": \"https://example.org/left.png\"\n  }\n}\n```\n\n### 可选参数\n\n关闭纹理时忽略纹理精度。模型不支持的档位回到默认值。只有 Seed3D 使用平滑度。\n\n- `geometry_quality` · 几何精度 · `detailed` → sd3d-3.0, tripo-v3.1 · `low`, `standard`, `detailed` · 默认值 `standard`\n- `texture` · 纹理 · `true`, `false` · 默认值 `true`\n- `texture_quality` · 纹理精度 · `detailed` → sd3d-3.0, tripo-p2, tripo-v3.1 · `standard`, `detailed` · 默认值 `standard`\n- `smoothness` · 平滑度 · sd3d-3.0 · `smooth`, `micro` · 默认值 `smooth`",
         "requestBody": {
           "required": true,
           "content": {
@@ -5343,6 +5379,39 @@
                             }
                           }
                         ]
+                      },
+                      "geometry_quality": {
+                        "type": "string",
+                        "enum": [
+                          "low",
+                          "standard",
+                          "detailed"
+                        ],
+                        "default": "standard",
+                        "description": "几何精度 · `detailed` → sd3d-3.0, tripo-v3.1"
+                      },
+                      "texture": {
+                        "type": "boolean",
+                        "default": true,
+                        "description": "纹理"
+                      },
+                      "texture_quality": {
+                        "type": "string",
+                        "enum": [
+                          "standard",
+                          "detailed"
+                        ],
+                        "default": "standard",
+                        "description": "纹理精度 · `detailed` → sd3d-3.0, tripo-p2, tripo-v3.1"
+                      },
+                      "smoothness": {
+                        "type": "string",
+                        "enum": [
+                          "smooth",
+                          "micro"
+                        ],
+                        "default": "smooth",
+                        "description": "平滑度 · sd3d-3.0"
                       }
                     }
                   },
@@ -5404,6 +5473,39 @@
                             "maxLength": 8192
                           }
                         }
+                      },
+                      "geometry_quality": {
+                        "type": "string",
+                        "enum": [
+                          "low",
+                          "standard",
+                          "detailed"
+                        ],
+                        "default": "standard",
+                        "description": "几何精度 · `detailed` → sd3d-3.0, tripo-v3.1"
+                      },
+                      "texture": {
+                        "type": "boolean",
+                        "default": true,
+                        "description": "纹理"
+                      },
+                      "texture_quality": {
+                        "type": "string",
+                        "enum": [
+                          "standard",
+                          "detailed"
+                        ],
+                        "default": "standard",
+                        "description": "纹理精度 · `detailed` → sd3d-3.0, tripo-p2, tripo-v3.1"
+                      },
+                      "smoothness": {
+                        "type": "string",
+                        "enum": [
+                          "smooth",
+                          "micro"
+                        ],
+                        "default": "smooth",
+                        "description": "平滑度 · sd3d-3.0"
                       }
                     }
                   }
@@ -5411,7 +5513,10 @@
               },
               "example": {
                 "model": "sd3d-3.0",
-                "input": "https://example.org/fox.png"
+                "input": "https://example.org/fox.png",
+                "geometry_quality": "standard",
+                "texture": true,
+                "texture_quality": "standard"
               }
             }
           }
@@ -5552,6 +5657,203 @@
                     "output": {
                       "model_url": "https://example.org/fox.glb"
                     }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameters"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Task not found"
+          }
+        }
+      }
+    },
+    "/v3/generation/multiview-to-model": {
+      "post": {
+        "tags": [
+          "3D 模型生成"
+        ],
+        "summary": "多视图生成 3D",
+        "operationId": "tripo_multiview_to_model",
+        "description": "同一物体的 2–6 张图片。每项只写一个视角，必须包含正面，视角不能重复。也可按以下顺序传四个地址，缺图填空字符串或 `null`。 `[front, left, back, right]`\n\nfront, back, left, right, top, bottom 保存 data.task_id，用同一账号轮询。成功后从 data.output.model_url 下载 GLB。失败时查看 data.error_message。\n\n`sd3d-3.0`\n\n### 可选参数\n\n关闭纹理时忽略纹理精度。模型不支持的档位回到默认值。只有 Seed3D 使用平滑度。\n\n- `geometry_quality` · 几何精度 · `detailed` → sd3d-3.0, tripo-v3.1 · `low`, `standard`, `detailed` · 默认值 `standard`\n- `texture` · 纹理 · `true`, `false` · 默认值 `true`\n- `texture_quality` · 纹理精度 · `detailed` → sd3d-3.0, tripo-p2, tripo-v3.1 · `standard`, `detailed` · 默认值 `standard`\n- `smoothness` · 平滑度 · sd3d-3.0 · `smooth`, `micro` · 默认值 `smooth`",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "model",
+                  "inputs"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "enum": [
+                      "sd3d-3.0"
+                    ]
+                  },
+                  "inputs": {
+                    "oneOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "minProperties": 1,
+                          "maxProperties": 1,
+                          "additionalProperties": false,
+                          "properties": {
+                            "front": {
+                              "type": "string",
+                              "format": "uri",
+                              "pattern": "^https?://",
+                              "maxLength": 8192
+                            },
+                            "back": {
+                              "type": "string",
+                              "format": "uri",
+                              "pattern": "^https?://",
+                              "maxLength": 8192
+                            },
+                            "left": {
+                              "type": "string",
+                              "format": "uri",
+                              "pattern": "^https?://",
+                              "maxLength": 8192
+                            },
+                            "right": {
+                              "type": "string",
+                              "format": "uri",
+                              "pattern": "^https?://",
+                              "maxLength": 8192
+                            },
+                            "top": {
+                              "type": "string",
+                              "format": "uri",
+                              "pattern": "^https?://",
+                              "maxLength": 8192
+                            },
+                            "bottom": {
+                              "type": "string",
+                              "format": "uri",
+                              "pattern": "^https?://",
+                              "maxLength": 8192
+                            }
+                          }
+                        },
+                        "minItems": 2,
+                        "maxItems": 6,
+                        "uniqueItems": true
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^https?://|^$",
+                          "maxLength": 8192,
+                          "nullable": true
+                        },
+                        "minItems": 4,
+                        "maxItems": 4
+                      }
+                    ],
+                    "description": "同一物体的 2–6 张图片。每项只写一个视角，必须包含正面，视角不能重复。也可按以下顺序传四个地址，缺图填空字符串或 `null`。 `[front, left, back, right]`\n\nfront, back, left, right, top, bottom"
+                  },
+                  "geometry_quality": {
+                    "type": "string",
+                    "enum": [
+                      "low",
+                      "standard",
+                      "detailed"
+                    ],
+                    "default": "standard",
+                    "description": "几何精度 · `detailed` → sd3d-3.0, tripo-v3.1"
+                  },
+                  "texture": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "纹理"
+                  },
+                  "texture_quality": {
+                    "type": "string",
+                    "enum": [
+                      "standard",
+                      "detailed"
+                    ],
+                    "default": "standard",
+                    "description": "纹理精度 · `detailed` → sd3d-3.0, tripo-p2, tripo-v3.1"
+                  },
+                  "smoothness": {
+                    "type": "string",
+                    "enum": [
+                      "smooth",
+                      "micro"
+                    ],
+                    "default": "smooth",
+                    "description": "平滑度 · sd3d-3.0"
+                  }
+                }
+              },
+              "example": {
+                "model": "sd3d-3.0",
+                "inputs": [
+                  {
+                    "front": "https://example.org/front.png"
+                  },
+                  {
+                    "left": "https://example.org/left.png"
+                  }
+                ],
+                "geometry_quality": "detailed",
+                "texture": true,
+                "texture_quality": "standard",
+                "smoothness": "micro"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "data"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "enum": [
+                        0
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "task_id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "task_id"
+                      ]
+                    }
+                  }
+                },
+                "example": {
+                  "code": 0,
+                  "data": {
+                    "task_id": "task_example"
                   }
                 }
               }

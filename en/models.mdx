@@ -124,10 +124,21 @@ Submit a public JPEG or PNG URL without a prompt. Only `sd3d-3.0` also accepts a
 
 [Get a 3D task](/api-reference/en/tripo/task-status) · `/v3/tasks/{task_id}`
 
-- `sd3d-3.0` · ByteDance Seed3D 3.0 · Image to 3D → GLB
+[Multi-view to 3D](/api-reference/en/tripo/multiview-to-model) · `/v3/generation/multiview-to-model`
+
+- `sd3d-3.0` · ByteDance Seed3D 3.0 · Image to 3D / Multi-view to 3D → GLB
 
 - `tripo-p2` · Tripo P2 · Text to 3D / Image to 3D → GLB
 
 - `tripo-v3.1` · Tripo v3.1 · Text to 3D / Image to 3D → GLB
 
 - `hyper-rodin-2.5` · Hyper3D Rodin 2.5 · Text to 3D / Image to 3D → GLB
+
+### Optional parameters
+
+Disabling texture overrides texture quality. Unsupported levels use the default. Only Seed3D uses smoothness.
+
+- `geometry_quality` · Geometry quality · `detailed` → sd3d-3.0, tripo-v3.1 · `low`, `standard`, `detailed` · Default `standard`
+- `texture` · Texture · `true`, `false` · Default `true`
+- `texture_quality` · Texture quality · `detailed` → sd3d-3.0, tripo-p2, tripo-v3.1 · `standard`, `detailed` · Default `standard`
+- `smoothness` · Smoothness · sd3d-3.0 · `smooth`, `micro` · Default `smooth`

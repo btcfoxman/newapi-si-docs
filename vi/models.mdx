@@ -124,10 +124,21 @@ Gửi URL JPEG hoặc PNG công khai, không kèm mô tả. Chỉ `sd3d-3.0` nh�
 
 [Tra cứu tác vụ 3D](/api-reference/vi/tripo/task-status) · `/v3/tasks/{task_id}`
 
-- `sd3d-3.0` · ByteDance Seed3D 3.0 · Ảnh thành 3D → GLB
+[Tạo 3D từ nhiều góc nhìn](/api-reference/vi/tripo/multiview-to-model) · `/v3/generation/multiview-to-model`
+
+- `sd3d-3.0` · ByteDance Seed3D 3.0 · Ảnh thành 3D / Tạo 3D từ nhiều góc nhìn → GLB
 
 - `tripo-p2` · Tripo P2 · Văn bản thành 3D / Ảnh thành 3D → GLB
 
 - `tripo-v3.1` · Tripo v3.1 · Văn bản thành 3D / Ảnh thành 3D → GLB
 
 - `hyper-rodin-2.5` · Hyper3D Rodin 2.5 · Văn bản thành 3D / Ảnh thành 3D → GLB
+
+### Tham số tùy chọn
+
+Khi tắt kết cấu, chất lượng kết cấu bị bỏ qua. Mức không được hỗ trợ sẽ dùng giá trị mặc định. Chỉ Seed3D dùng độ mịn.
+
+- `geometry_quality` · Độ chi tiết hình học · `detailed` → sd3d-3.0, tripo-v3.1 · `low`, `standard`, `detailed` · Mặc định `standard`
+- `texture` · Kết cấu · `true`, `false` · Mặc định `true`
+- `texture_quality` · Chất lượng kết cấu · `detailed` → sd3d-3.0, tripo-p2, tripo-v3.1 · `standard`, `detailed` · Mặc định `standard`
+- `smoothness` · Độ mịn · sd3d-3.0 · `smooth`, `micro` · Mặc định `smooth`

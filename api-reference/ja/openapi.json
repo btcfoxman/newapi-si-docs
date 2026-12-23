@@ -5200,7 +5200,7 @@
         ],
         "summary": "テキストから 3D",
         "operationId": "tripo_text_to_model",
-        "description": "1～1024 文字で対象の形や素材を指定します。 同じアカウントで data.task_id を照会します。成功時は data.output.model_url から GLB を取得し、失敗時は data.error_message を確認します。\n\n`tripo-p2`, `tripo-v3.1`, `hyper-rodin-2.5`",
+        "description": "1～1024 文字で対象の形や素材を指定します。 同じアカウントで data.task_id を照会します。成功時は data.output.model_url から GLB を取得し、失敗時は data.error_message を確認します。\n\n`tripo-p2`, `tripo-v3.1`, `hyper-rodin-2.5`\n\n### 任意のパラメータ\n\nテクスチャが無効の場合、品質設定は無視されます。未対応のレベルには既定値を使います。滑らかさは Seed3D のみに適用されます。\n\n- `geometry_quality` · 形状の精度 · `detailed` → sd3d-3.0, tripo-v3.1 · `low`, `standard`, `detailed` · 既定値 `standard`\n- `texture` · テクスチャ · `true`, `false` · 既定値 `true`\n- `texture_quality` · テクスチャの品質 · `detailed` → sd3d-3.0, tripo-p2, tripo-v3.1 · `standard`, `detailed` · 既定値 `standard`\n- `smoothness` · 滑らかさ · sd3d-3.0 · `smooth`, `micro` · 既定値 `smooth`",
         "requestBody": {
           "required": true,
           "content": {
@@ -5225,12 +5225,48 @@
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 1024
+                  },
+                  "geometry_quality": {
+                    "type": "string",
+                    "enum": [
+                      "low",
+                      "standard",
+                      "detailed"
+                    ],
+                    "default": "standard",
+                    "description": "形状の精度 · `detailed` → sd3d-3.0, tripo-v3.1"
+                  },
+                  "texture": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "テクスチャ"
+                  },
+                  "texture_quality": {
+                    "type": "string",
+                    "enum": [
+                      "standard",
+                      "detailed"
+                    ],
+                    "default": "standard",
+                    "description": "テクスチャの品質 · `detailed` → sd3d-3.0, tripo-p2, tripo-v3.1"
+                  },
+                  "smoothness": {
+                    "type": "string",
+                    "enum": [
+                      "smooth",
+                      "micro"
+                    ],
+                    "default": "smooth",
+                    "description": "滑らかさ · sd3d-3.0"
                   }
                 }
               },
               "example": {
                 "model": "tripo-p2",
-                "prompt": "A matte ceramic fox with a curled tail"
+                "prompt": "A matte ceramic fox with a curled tail",
+                "geometry_quality": "standard",
+                "texture": true,
+                "texture_quality": "standard"
               }
             }
           }
@@ -5294,7 +5330,7 @@
         ],
         "summary": "画像から 3D",
         "operationId": "tripo_image_to_model",
-        "description": "公開 JPEG または PNG の URL を指定します。プロンプトは使えません。`sd3d-3.0` のみ、同じ被写体の画像 1〜6 枚を `input` オブジェクトで指定できます。`front` は必須、`back`、`left`、`right`、`top`、`bottom` は任意です。GLB を 1 個生成し、1 回分の料金がかかります。 同じアカウントで data.task_id を照会します。成功時は data.output.model_url から GLB を取得し、失敗時は data.error_message を確認します。\n\n`sd3d-3.0`, `tripo-p2`, `tripo-v3.1`, `hyper-rodin-2.5`\n\n```json\n{\n  \"model\": \"sd3d-3.0\",\n  \"input\": {\n    \"front\": \"https://example.org/front.png\",\n    \"left\": \"https://example.org/left.png\"\n  }\n}\n```",
+        "description": "公開 JPEG または PNG の URL を指定します。プロンプトは使えません。`sd3d-3.0` のみ、同じ被写体の画像 1〜6 枚を `input` オブジェクトで指定できます。`front` は必須、`back`、`left`、`right`、`top`、`bottom` は任意です。GLB を 1 個生成し、1 回分の料金がかかります。 同じアカウントで data.task_id を照会します。成功時は data.output.model_url から GLB を取得し、失敗時は data.error_message を確認します。\n\n`sd3d-3.0`, `tripo-p2`, `tripo-v3.1`, `hyper-rodin-2.5`\n\n```json\n{\n  \"model\": \"sd3d-3.0\",\n  \"input\": {\n    \"front\": \"https://example.org/front.png\",\n    \"left\": \"https://example.org/left.png\"\n  }\n}\n```\n\n### 任意のパラメータ\n\nテクスチャが無効の場合、品質設定は無視されます。未対応のレベルには既定値を使います。滑らかさは Seed3D のみに適用されます。\n\n- `geometry_quality` · 形状の精度 · `detailed` → sd3d-3.0, tripo-v3.1 · `low`, `standard`, `detailed` · 既定値 `standard`\n- `texture` · テクスチャ · `true`, `false` · 既定値 `true`\n- `texture_quality` · テクスチャの品質 · `detailed` → sd3d-3.0, tripo-p2, tripo-v3.1 · `standard`, `detailed` · 既定値 `standard`\n- `smoothness` · 滑らかさ · sd3d-3.0 · `smooth`, `micro` · 既定値 `smooth`",
         "requestBody": {
           "required": true,
           "content": {
@@ -5342,6 +5378,39 @@
                             }
                           }
                         ]
+                      },
+                      "geometry_quality": {
+                        "type": "string",
+                        "enum": [
+                          "low",
+                          "standard",
+                          "detailed"
+                        ],
+                        "default": "standard",
+                        "description": "形状の精度 · `detailed` → sd3d-3.0, tripo-v3.1"
+                      },
+                      "texture": {
+                        "type": "boolean",
+                        "default": true,
+                        "description": "テクスチャ"
+                      },
+                      "texture_quality": {
+                        "type": "string",
+                        "enum": [
+                          "standard",
+                          "detailed"
+                        ],
+                        "default": "standard",
+                        "description": "テクスチャの品質 · `detailed` → sd3d-3.0, tripo-p2, tripo-v3.1"
+                      },
+                      "smoothness": {
+                        "type": "string",
+                        "enum": [
+                          "smooth",
+                          "micro"
+                        ],
+                        "default": "smooth",
+                        "description": "滑らかさ · sd3d-3.0"
                       }
                     }
                   },
@@ -5403,6 +5472,39 @@
                             "maxLength": 8192
                           }
                         }
+                      },
+                      "geometry_quality": {
+                        "type": "string",
+                        "enum": [
+                          "low",
+                          "standard",
+                          "detailed"
+                        ],
+                        "default": "standard",
+                        "description": "形状の精度 · `detailed` → sd3d-3.0, tripo-v3.1"
+                      },
+                      "texture": {
+                        "type": "boolean",
+                        "default": true,
+                        "description": "テクスチャ"
+                      },
+                      "texture_quality": {
+                        "type": "string",
+                        "enum": [
+                          "standard",
+                          "detailed"
+                        ],
+                        "default": "standard",
+                        "description": "テクスチャの品質 · `detailed` → sd3d-3.0, tripo-p2, tripo-v3.1"
+                      },
+                      "smoothness": {
+                        "type": "string",
+                        "enum": [
+                          "smooth",
+                          "micro"
+                        ],
+                        "default": "smooth",
+                        "description": "滑らかさ · sd3d-3.0"
                       }
                     }
                   }
@@ -5410,7 +5512,10 @@
               },
               "example": {
                 "model": "sd3d-3.0",
-                "input": "https://example.org/fox.png"
+                "input": "https://example.org/fox.png",
+                "geometry_quality": "standard",
+                "texture": true,
+                "texture_quality": "standard"
               }
             }
           }
@@ -5551,6 +5656,203 @@
                     "output": {
                       "model_url": "https://example.org/fox.glb"
                     }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameters"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Task not found"
+          }
+        }
+      }
+    },
+    "/v3/generation/multiview-to-model": {
+      "post": {
+        "tags": [
+          "3D モデル"
+        ],
+        "summary": "複数視点から 3D を生成",
+        "operationId": "tripo_multiview_to_model",
+        "description": "同じ物体の正面を含む 2～6 枚を指定します。各要素に異なる視点を 1 つずつ指定するか、以下の順に 4 つの URL を指定します。画像がない位置には空文字列または `null` を指定します。 `[front, left, back, right]`\n\nfront, back, left, right, top, bottom 同じアカウントで data.task_id を照会します。成功時は data.output.model_url から GLB を取得し、失敗時は data.error_message を確認します。\n\n`sd3d-3.0`\n\n### 任意のパラメータ\n\nテクスチャが無効の場合、品質設定は無視されます。未対応のレベルには既定値を使います。滑らかさは Seed3D のみに適用されます。\n\n- `geometry_quality` · 形状の精度 · `detailed` → sd3d-3.0, tripo-v3.1 · `low`, `standard`, `detailed` · 既定値 `standard`\n- `texture` · テクスチャ · `true`, `false` · 既定値 `true`\n- `texture_quality` · テクスチャの品質 · `detailed` → sd3d-3.0, tripo-p2, tripo-v3.1 · `standard`, `detailed` · 既定値 `standard`\n- `smoothness` · 滑らかさ · sd3d-3.0 · `smooth`, `micro` · 既定値 `smooth`",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "model",
+                  "inputs"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "enum": [
+                      "sd3d-3.0"
+                    ]
+                  },
+                  "inputs": {
+                    "oneOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "minProperties": 1,
+                          "maxProperties": 1,
+                          "additionalProperties": false,
+                          "properties": {
+                            "front": {
+                              "type": "string",
+                              "format": "uri",
+                              "pattern": "^https?://",
+                              "maxLength": 8192
+                            },
+                            "back": {
+                              "type": "string",
+                              "format": "uri",
+                              "pattern": "^https?://",
+                              "maxLength": 8192
+                            },
+                            "left": {
+                              "type": "string",
+                              "format": "uri",
+                              "pattern": "^https?://",
+                              "maxLength": 8192
+                            },
+                            "right": {
+                              "type": "string",
+                              "format": "uri",
+                              "pattern": "^https?://",
+                              "maxLength": 8192
+                            },
+                            "top": {
+                              "type": "string",
+                              "format": "uri",
+                              "pattern": "^https?://",
+                              "maxLength": 8192
+                            },
+                            "bottom": {
+                              "type": "string",
+                              "format": "uri",
+                              "pattern": "^https?://",
+                              "maxLength": 8192
+                            }
+                          }
+                        },
+                        "minItems": 2,
+                        "maxItems": 6,
+                        "uniqueItems": true
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^https?://|^$",
+                          "maxLength": 8192,
+                          "nullable": true
+                        },
+                        "minItems": 4,
+                        "maxItems": 4
+                      }
+                    ],
+                    "description": "同じ物体の正面を含む 2～6 枚を指定します。各要素に異なる視点を 1 つずつ指定するか、以下の順に 4 つの URL を指定します。画像がない位置には空文字列または `null` を指定します。 `[front, left, back, right]`\n\nfront, back, left, right, top, bottom"
+                  },
+                  "geometry_quality": {
+                    "type": "string",
+                    "enum": [
+                      "low",
+                      "standard",
+                      "detailed"
+                    ],
+                    "default": "standard",
+                    "description": "形状の精度 · `detailed` → sd3d-3.0, tripo-v3.1"
+                  },
+                  "texture": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "テクスチャ"
+                  },
+                  "texture_quality": {
+                    "type": "string",
+                    "enum": [
+                      "standard",
+                      "detailed"
+                    ],
+                    "default": "standard",
+                    "description": "テクスチャの品質 · `detailed` → sd3d-3.0, tripo-p2, tripo-v3.1"
+                  },
+                  "smoothness": {
+                    "type": "string",
+                    "enum": [
+                      "smooth",
+                      "micro"
+                    ],
+                    "default": "smooth",
+                    "description": "滑らかさ · sd3d-3.0"
+                  }
+                }
+              },
+              "example": {
+                "model": "sd3d-3.0",
+                "inputs": [
+                  {
+                    "front": "https://example.org/front.png"
+                  },
+                  {
+                    "left": "https://example.org/left.png"
+                  }
+                ],
+                "geometry_quality": "detailed",
+                "texture": true,
+                "texture_quality": "standard",
+                "smoothness": "micro"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "data"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "enum": [
+                        0
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "task_id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "task_id"
+                      ]
+                    }
+                  }
+                },
+                "example": {
+                  "code": 0,
+                  "data": {
+                    "task_id": "task_example"
                   }
                 }
               }

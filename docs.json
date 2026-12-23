@@ -73,7 +73,8 @@
                 "pages": [
                   "api-reference/en/tripo/text-to-model",
                   "api-reference/en/tripo/image-to-model",
-                  "api-reference/en/tripo/task-status"
+                  "api-reference/en/tripo/task-status",
+                  "api-reference/en/tripo/multiview-to-model"
                 ]
               }
             ]
@@ -218,7 +219,8 @@
                 "pages": [
                   "api-reference/cn/tripo/text-to-model",
                   "api-reference/cn/tripo/image-to-model",
-                  "api-reference/cn/tripo/task-status"
+                  "api-reference/cn/tripo/task-status",
+                  "api-reference/cn/tripo/multiview-to-model"
                 ]
               }
             ]
@@ -363,7 +365,8 @@
                 "pages": [
                   "api-reference/zh-tw/tripo/text-to-model",
                   "api-reference/zh-tw/tripo/image-to-model",
-                  "api-reference/zh-tw/tripo/task-status"
+                  "api-reference/zh-tw/tripo/task-status",
+                  "api-reference/zh-tw/tripo/multiview-to-model"
                 ]
               }
             ]
@@ -508,7 +511,8 @@
                 "pages": [
                   "api-reference/fr/tripo/text-to-model",
                   "api-reference/fr/tripo/image-to-model",
-                  "api-reference/fr/tripo/task-status"
+                  "api-reference/fr/tripo/task-status",
+                  "api-reference/fr/tripo/multiview-to-model"
                 ]
               }
             ]
@@ -653,7 +657,8 @@
                 "pages": [
                   "api-reference/ja/tripo/text-to-model",
                   "api-reference/ja/tripo/image-to-model",
-                  "api-reference/ja/tripo/task-status"
+                  "api-reference/ja/tripo/task-status",
+                  "api-reference/ja/tripo/multiview-to-model"
                 ]
               }
             ]
@@ -798,7 +803,8 @@
                 "pages": [
                   "api-reference/ru/tripo/text-to-model",
                   "api-reference/ru/tripo/image-to-model",
-                  "api-reference/ru/tripo/task-status"
+                  "api-reference/ru/tripo/task-status",
+                  "api-reference/ru/tripo/multiview-to-model"
                 ]
               }
             ]
@@ -943,7 +949,8 @@
                 "pages": [
                   "api-reference/vi/tripo/text-to-model",
                   "api-reference/vi/tripo/image-to-model",
-                  "api-reference/vi/tripo/task-status"
+                  "api-reference/vi/tripo/task-status",
+                  "api-reference/vi/tripo/multiview-to-model"
                 ]
               }
             ]

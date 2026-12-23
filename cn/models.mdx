@@ -124,10 +124,21 @@ Muse Video 2 固定 720p，输出为 5～30 秒整数。支持文本与全能参
 
 [查询 3D 任务](/api-reference/cn/tripo/task-status) · `/v3/tasks/{task_id}`
 
-- `sd3d-3.0` · ByteDance Seed3D 3.0 · 图生 3D 模型 → GLB
+[多视图生成 3D](/api-reference/cn/tripo/multiview-to-model) · `/v3/generation/multiview-to-model`
+
+- `sd3d-3.0` · ByteDance Seed3D 3.0 · 图生 3D 模型 / 多视图生成 3D → GLB
 
 - `tripo-p2` · Tripo P2 · 文生 3D 模型 / 图生 3D 模型 → GLB
 
 - `tripo-v3.1` · Tripo v3.1 · 文生 3D 模型 / 图生 3D 模型 → GLB
 
 - `hyper-rodin-2.5` · Hyper3D Rodin 2.5 · 文生 3D 模型 / 图生 3D 模型 → GLB
+
+### 可选参数
+
+关闭纹理时忽略纹理精度。模型不支持的档位回到默认值。只有 Seed3D 使用平滑度。
+
+- `geometry_quality` · 几何精度 · `detailed` → sd3d-3.0, tripo-v3.1 · `low`, `standard`, `detailed` · 默认值 `standard`
+- `texture` · 纹理 · `true`, `false` · 默认值 `true`
+- `texture_quality` · 纹理精度 · `detailed` → sd3d-3.0, tripo-p2, tripo-v3.1 · `standard`, `detailed` · 默认值 `standard`
+- `smoothness` · 平滑度 · sd3d-3.0 · `smooth`, `micro` · 默认值 `smooth`

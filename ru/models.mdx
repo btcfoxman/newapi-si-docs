@@ -124,10 +124,21 @@ Muse Video 2: фиксированное 720p, целая длительност
 
 [Проверка задачи 3D](/api-reference/ru/tripo/task-status) · `/v3/tasks/{task_id}`
 
-- `sd3d-3.0` · ByteDance Seed3D 3.0 · Из изображения в 3D → GLB
+[3D по нескольким ракурсам](/api-reference/ru/tripo/multiview-to-model) · `/v3/generation/multiview-to-model`
+
+- `sd3d-3.0` · ByteDance Seed3D 3.0 · Из изображения в 3D / 3D по нескольким ракурсам → GLB
 
 - `tripo-p2` · Tripo P2 · Из текста в 3D / Из изображения в 3D → GLB
 
 - `tripo-v3.1` · Tripo v3.1 · Из текста в 3D / Из изображения в 3D → GLB
 
 - `hyper-rodin-2.5` · Hyper3D Rodin 2.5 · Из текста в 3D / Из изображения в 3D → GLB
+
+### Необязательные параметры
+
+При отключении текстуры её качество игнорируется. Для недоступных уровней используется значение по умолчанию. Сглаживание применяется только в Seed3D.
+
+- `geometry_quality` · Качество геометрии · `detailed` → sd3d-3.0, tripo-v3.1 · `low`, `standard`, `detailed` · По умолчанию `standard`
+- `texture` · Текстура · `true`, `false` · По умолчанию `true`
+- `texture_quality` · Качество текстуры · `detailed` → sd3d-3.0, tripo-p2, tripo-v3.1 · `standard`, `detailed` · По умолчанию `standard`
+- `smoothness` · Сглаживание · sd3d-3.0 · `smooth`, `micro` · По умолчанию `smooth`

@@ -124,10 +124,21 @@ Muse Video 2 は 720p 固定、出力は整数の 5～30 秒です。テキス�
 
 [3D タスクの照会](/api-reference/ja/tripo/task-status) · `/v3/tasks/{task_id}`
 
-- `sd3d-3.0` · ByteDance Seed3D 3.0 · 画像から 3D → GLB
+[複数視点から 3D を生成](/api-reference/ja/tripo/multiview-to-model) · `/v3/generation/multiview-to-model`
+
+- `sd3d-3.0` · ByteDance Seed3D 3.0 · 画像から 3D / 複数視点から 3D を生成 → GLB
 
 - `tripo-p2` · Tripo P2 · テキストから 3D / 画像から 3D → GLB
 
 - `tripo-v3.1` · Tripo v3.1 · テキストから 3D / 画像から 3D → GLB
 
 - `hyper-rodin-2.5` · Hyper3D Rodin 2.5 · テキストから 3D / 画像から 3D → GLB
+
+### 任意のパラメータ
+
+テクスチャが無効の場合、品質設定は無視されます。未対応のレベルには既定値を使います。滑らかさは Seed3D のみに適用されます。
+
+- `geometry_quality` · 形状の精度 · `detailed` → sd3d-3.0, tripo-v3.1 · `low`, `standard`, `detailed` · 既定値 `standard`
+- `texture` · テクスチャ · `true`, `false` · 既定値 `true`
+- `texture_quality` · テクスチャの品質 · `detailed` → sd3d-3.0, tripo-p2, tripo-v3.1 · `standard`, `detailed` · 既定値 `standard`
+- `smoothness` · 滑らかさ · sd3d-3.0 · `smooth`, `micro` · 既定値 `smooth`

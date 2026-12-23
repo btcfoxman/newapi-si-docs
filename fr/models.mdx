@@ -124,10 +124,21 @@ Envoyez une URL publique JPEG ou PNG sans texte. Seul `sd3d-3.0` accepte aussi u
 
 [Consulter la tâche 3D](/api-reference/fr/tripo/task-status) · `/v3/tasks/{task_id}`
 
-- `sd3d-3.0` · ByteDance Seed3D 3.0 · Image vers 3D → GLB
+[Vues multiples vers 3D](/api-reference/fr/tripo/multiview-to-model) · `/v3/generation/multiview-to-model`
+
+- `sd3d-3.0` · ByteDance Seed3D 3.0 · Image vers 3D / Vues multiples vers 3D → GLB
 
 - `tripo-p2` · Tripo P2 · Texte vers 3D / Image vers 3D → GLB
 
 - `tripo-v3.1` · Tripo v3.1 · Texte vers 3D / Image vers 3D → GLB
 
 - `hyper-rodin-2.5` · Hyper3D Rodin 2.5 · Texte vers 3D / Image vers 3D → GLB
+
+### Paramètres facultatifs
+
+Désactiver la texture annule le réglage de sa qualité. Les niveaux non pris en charge utilisent la valeur par défaut. Seul Seed3D utilise le lissage.
+
+- `geometry_quality` · Qualité géométrique · `detailed` → sd3d-3.0, tripo-v3.1 · `low`, `standard`, `detailed` · Par défaut `standard`
+- `texture` · Texture · `true`, `false` · Par défaut `true`
+- `texture_quality` · Qualité de texture · `detailed` → sd3d-3.0, tripo-p2, tripo-v3.1 · `standard`, `detailed` · Par défaut `standard`
+- `smoothness` · Lissage · sd3d-3.0 · `smooth`, `micro` · Par défaut `smooth`

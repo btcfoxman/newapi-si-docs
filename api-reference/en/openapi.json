@@ -5199,7 +5199,7 @@
         ],
         "summary": "Text to 3D",
         "operationId": "tripo_text_to_model",
-        "description": "Describe the subject, shape and materials in 1–1024 characters. Poll with data.task_id using the same account. Download the GLB from data.output.model_url on success. See data.error_message on failure.\n\n`tripo-p2`, `tripo-v3.1`, `hyper-rodin-2.5`",
+        "description": "Describe the subject, shape and materials in 1–1024 characters. Poll with data.task_id using the same account. Download the GLB from data.output.model_url on success. See data.error_message on failure.\n\n`tripo-p2`, `tripo-v3.1`, `hyper-rodin-2.5`\n\n### Optional parameters\n\nDisabling texture overrides texture quality. Unsupported levels use the default. Only Seed3D uses smoothness.\n\n- `geometry_quality` · Geometry quality · `detailed` → sd3d-3.0, tripo-v3.1 · `low`, `standard`, `detailed` · Default `standard`\n- `texture` · Texture · `true`, `false` · Default `true`\n- `texture_quality` · Texture quality · `detailed` → sd3d-3.0, tripo-p2, tripo-v3.1 · `standard`, `detailed` · Default `standard`\n- `smoothness` · Smoothness · sd3d-3.0 · `smooth`, `micro` · Default `smooth`",
         "requestBody": {
           "required": true,
           "content": {
@@ -5224,12 +5224,48 @@
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 1024
+                  },
+                  "geometry_quality": {
+                    "type": "string",
+                    "enum": [
+                      "low",
+                      "standard",
+                      "detailed"
+                    ],
+                    "default": "standard",
+                    "description": "Geometry quality · `detailed` → sd3d-3.0, tripo-v3.1"
+                  },
+                  "texture": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Texture"
+                  },
+                  "texture_quality": {
+                    "type": "string",
+                    "enum": [
+                      "standard",
+                      "detailed"
+                    ],
+                    "default": "standard",
+                    "description": "Texture quality · `detailed` → sd3d-3.0, tripo-p2, tripo-v3.1"
+                  },
+                  "smoothness": {
+                    "type": "string",
+                    "enum": [
+                      "smooth",
+                      "micro"
+                    ],
+                    "default": "smooth",
+                    "description": "Smoothness · sd3d-3.0"
                   }
                 }
               },
               "example": {
                 "model": "tripo-p2",
-                "prompt": "A matte ceramic fox with a curled tail"
+                "prompt": "A matte ceramic fox with a curled tail",
+                "geometry_quality": "standard",
+                "texture": true,
+                "texture_quality": "standard"
               }
             }
           }
@@ -5293,7 +5329,7 @@
         ],
         "summary": "Image to 3D",
         "operationId": "tripo_image_to_model",
-        "description": "Submit a public JPEG or PNG URL without a prompt. Only `sd3d-3.0` also accepts an `input` object with 1–6 views of the same object. Include `front` and optionally `back`, `left`, `right`, `top`, `bottom`. Omit missing views. All views produce one GLB and count as one generation. Poll with data.task_id using the same account. Download the GLB from data.output.model_url on success. See data.error_message on failure.\n\n`sd3d-3.0`, `tripo-p2`, `tripo-v3.1`, `hyper-rodin-2.5`\n\n```json\n{\n  \"model\": \"sd3d-3.0\",\n  \"input\": {\n    \"front\": \"https://example.org/front.png\",\n    \"left\": \"https://example.org/left.png\"\n  }\n}\n```",
+        "description": "Submit a public JPEG or PNG URL without a prompt. Only `sd3d-3.0` also accepts an `input` object with 1–6 views of the same object. Include `front` and optionally `back`, `left`, `right`, `top`, `bottom`. Omit missing views. All views produce one GLB and count as one generation. Poll with data.task_id using the same account. Download the GLB from data.output.model_url on success. See data.error_message on failure.\n\n`sd3d-3.0`, `tripo-p2`, `tripo-v3.1`, `hyper-rodin-2.5`\n\n```json\n{\n  \"model\": \"sd3d-3.0\",\n  \"input\": {\n    \"front\": \"https://example.org/front.png\",\n    \"left\": \"https://example.org/left.png\"\n  }\n}\n```\n\n### Optional parameters\n\nDisabling texture overrides texture quality. Unsupported levels use the default. Only Seed3D uses smoothness.\n\n- `geometry_quality` · Geometry quality · `detailed` → sd3d-3.0, tripo-v3.1 · `low`, `standard`, `detailed` · Default `standard`\n- `texture` · Texture · `true`, `false` · Default `true`\n- `texture_quality` · Texture quality · `detailed` → sd3d-3.0, tripo-p2, tripo-v3.1 · `standard`, `detailed` · Default `standard`\n- `smoothness` · Smoothness · sd3d-3.0 · `smooth`, `micro` · Default `smooth`",
         "requestBody": {
           "required": true,
           "content": {
@@ -5341,6 +5377,39 @@
                             }
                           }
                         ]
+                      },
+                      "geometry_quality": {
+                        "type": "string",
+                        "enum": [
+                          "low",
+                          "standard",
+                          "detailed"
+                        ],
+                        "default": "standard",
+                        "description": "Geometry quality · `detailed` → sd3d-3.0, tripo-v3.1"
+                      },
+                      "texture": {
+                        "type": "boolean",
+                        "default": true,
+                        "description": "Texture"
+                      },
+                      "texture_quality": {
+                        "type": "string",
+                        "enum": [
+                          "standard",
+                          "detailed"
+                        ],
+                        "default": "standard",
+                        "description": "Texture quality · `detailed` → sd3d-3.0, tripo-p2, tripo-v3.1"
+                      },
+                      "smoothness": {
+                        "type": "string",
+                        "enum": [
+                          "smooth",
+                          "micro"
+                        ],
+                        "default": "smooth",
+                        "description": "Smoothness · sd3d-3.0"
                       }
                     }
                   },
@@ -5402,6 +5471,39 @@
                             "maxLength": 8192
                           }
                         }
+                      },
+                      "geometry_quality": {
+                        "type": "string",
+                        "enum": [
+                          "low",
+                          "standard",
+                          "detailed"
+                        ],
+                        "default": "standard",
+                        "description": "Geometry quality · `detailed` → sd3d-3.0, tripo-v3.1"
+                      },
+                      "texture": {
+                        "type": "boolean",
+                        "default": true,
+                        "description": "Texture"
+                      },
+                      "texture_quality": {
+                        "type": "string",
+                        "enum": [
+                          "standard",
+                          "detailed"
+                        ],
+                        "default": "standard",
+                        "description": "Texture quality · `detailed` → sd3d-3.0, tripo-p2, tripo-v3.1"
+                      },
+                      "smoothness": {
+                        "type": "string",
+                        "enum": [
+                          "smooth",
+                          "micro"
+                        ],
+                        "default": "smooth",
+                        "description": "Smoothness · sd3d-3.0"
                       }
                     }
                   }
@@ -5409,7 +5511,10 @@
               },
               "example": {
                 "model": "sd3d-3.0",
-                "input": "https://example.org/fox.png"
+                "input": "https://example.org/fox.png",
+                "geometry_quality": "standard",
+                "texture": true,
+                "texture_quality": "standard"
               }
             }
           }
@@ -5550,6 +5655,203 @@
                     "output": {
                       "model_url": "https://example.org/fox.glb"
                     }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameters"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Task not found"
+          }
+        }
+      }
+    },
+    "/v3/generation/multiview-to-model": {
+      "post": {
+        "tags": [
+          "3D models"
+        ],
+        "summary": "Multi-view to 3D",
+        "operationId": "tripo_multiview_to_model",
+        "description": "Send 2–6 views of one object, one distinct view per entry, including the front. Alternatively send four URL slots in the order below. Use an empty string or `null` for missing views. `[front, left, back, right]`\n\nfront, back, left, right, top, bottom Poll with data.task_id using the same account. Download the GLB from data.output.model_url on success. See data.error_message on failure.\n\n`sd3d-3.0`\n\n### Optional parameters\n\nDisabling texture overrides texture quality. Unsupported levels use the default. Only Seed3D uses smoothness.\n\n- `geometry_quality` · Geometry quality · `detailed` → sd3d-3.0, tripo-v3.1 · `low`, `standard`, `detailed` · Default `standard`\n- `texture` · Texture · `true`, `false` · Default `true`\n- `texture_quality` · Texture quality · `detailed` → sd3d-3.0, tripo-p2, tripo-v3.1 · `standard`, `detailed` · Default `standard`\n- `smoothness` · Smoothness · sd3d-3.0 · `smooth`, `micro` · Default `smooth`",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "model",
+                  "inputs"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "enum": [
+                      "sd3d-3.0"
+                    ]
+                  },
+                  "inputs": {
+                    "oneOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "minProperties": 1,
+                          "maxProperties": 1,
+                          "additionalProperties": false,
+                          "properties": {
+                            "front": {
+                              "type": "string",
+                              "format": "uri",
+                              "pattern": "^https?://",
+                              "maxLength": 8192
+                            },
+                            "back": {
+                              "type": "string",
+                              "format": "uri",
+                              "pattern": "^https?://",
+                              "maxLength": 8192
+                            },
+                            "left": {
+                              "type": "string",
+                              "format": "uri",
+                              "pattern": "^https?://",
+                              "maxLength": 8192
+                            },
+                            "right": {
+                              "type": "string",
+                              "format": "uri",
+                              "pattern": "^https?://",
+                              "maxLength": 8192
+                            },
+                            "top": {
+                              "type": "string",
+                              "format": "uri",
+                              "pattern": "^https?://",
+                              "maxLength": 8192
+                            },
+                            "bottom": {
+                              "type": "string",
+                              "format": "uri",
+                              "pattern": "^https?://",
+                              "maxLength": 8192
+                            }
+                          }
+                        },
+                        "minItems": 2,
+                        "maxItems": 6,
+                        "uniqueItems": true
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^https?://|^$",
+                          "maxLength": 8192,
+                          "nullable": true
+                        },
+                        "minItems": 4,
+                        "maxItems": 4
+                      }
+                    ],
+                    "description": "Send 2–6 views of one object, one distinct view per entry, including the front. Alternatively send four URL slots in the order below. Use an empty string or `null` for missing views. `[front, left, back, right]`\n\nfront, back, left, right, top, bottom"
+                  },
+                  "geometry_quality": {
+                    "type": "string",
+                    "enum": [
+                      "low",
+                      "standard",
+                      "detailed"
+                    ],
+                    "default": "standard",
+                    "description": "Geometry quality · `detailed` → sd3d-3.0, tripo-v3.1"
+                  },
+                  "texture": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Texture"
+                  },
+                  "texture_quality": {
+                    "type": "string",
+                    "enum": [
+                      "standard",
+                      "detailed"
+                    ],
+                    "default": "standard",
+                    "description": "Texture quality · `detailed` → sd3d-3.0, tripo-p2, tripo-v3.1"
+                  },
+                  "smoothness": {
+                    "type": "string",
+                    "enum": [
+                      "smooth",
+                      "micro"
+                    ],
+                    "default": "smooth",
+                    "description": "Smoothness · sd3d-3.0"
+                  }
+                }
+              },
+              "example": {
+                "model": "sd3d-3.0",
+                "inputs": [
+                  {
+                    "front": "https://example.org/front.png"
+                  },
+                  {
+                    "left": "https://example.org/left.png"
+                  }
+                ],
+                "geometry_quality": "detailed",
+                "texture": true,
+                "texture_quality": "standard",
+                "smoothness": "micro"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "data"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "enum": [
+                        0
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "task_id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "task_id"
+                      ]
+                    }
+                  }
+                },
+                "example": {
+                  "code": 0,
+                  "data": {
+                    "task_id": "task_example"
                   }
                 }
               }
